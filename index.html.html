@@ -1,0 +1,3954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLARK.MX | Arquitectura Fotovoltaica &amp; Ingeniería Solar en México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg-void: #070708;
+      --bg-surface: #0e0e10;
+      --bg-elevated: #141418;
+      --bg-primary: #070708;
+      --bg-secondary: #0e0e10;
+      --bg-surface-elevated: #141418;
+      --gold: #d4af37;
+      --gold-bright: #f0d78c;
+      --gold-dim: rgba(212, 175, 55, 0.22);
+      --accent-gold: #d4af37;
+      --accent-gold-bright: #f0d78c;
+      --accent-gold-deep: #9a7b1c;
+      --accent-gold-dim: rgba(212, 175, 55, 0.14);
+      --text-main: #f3f1eb;
+      --text-primary: #f3f1eb;
+      --text-muted: #9e9a8f;
+      --border: rgba(212, 175, 55, 0.18);
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.44);
+      --grid-line: rgba(212, 175, 55, 0.045);
+      --shadow-glow: 0 24px 60px -18px rgba(0, 0, 0, 0.92), 0 0 32px rgba(212, 175, 55, 0.06);
+      --btn-text: #070708;
+      --radius: 0px;
+    }
+
+    *,
+    *::before,
+    *::after,
+    button,
+    input,
+    select,
+    textarea,
+    .btn-primary,
+    .btn-secondary,
+    .cart-trigger-btn,
+    .mobile-menu-btn,
+    .hero-telemetry-console,
+    .console-mini-stat,
+    .capability-card,
+    .capability-icon,
+    .schematic-card,
+    .featured-mini-card,
+    .filter-tab,
+    .hw-card,
+    .hw-badge,
+    .hw-specs,
+    .btn-add-cart,
+    .service-card,
+    .service-diagram-box,
+    .service-telemetry-pill,
+    .plans-panel,
+    .plan-card,
+    .project-card,
+    .calc-panel,
+    .quote-panel,
+    .tariff-btn,
+    .roi-stat-box,
+    .roi-chart-container,
+    .quote-summary-box,
+    .selected-tag,
+    .form-input,
+    .proposal-dossier,
+    .cart-item-row,
+    .qty-stepper,
+    .modal-card,
+    .toast-notification {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 72px 72px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.042;
+      mix-blend-mode: overlay;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .display-font {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding: 0 3rem;
+      }
+    }
+
+    .telemetry-strip {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 0.58rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 105;
+    }
+
+    .telemetry-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .telemetry-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .status-hairline {
+      width: 6px;
+      height: 6px;
+      background: var(--gold-bright);
+      opacity: 0.85;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 8, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.32rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-coord {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    @media (min-width: 1140px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      position: relative;
+      padding: 0.45rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-bright);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-bright);
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cart-trigger-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.66rem 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .cart-trigger-btn:hover {
+      border-color: var(--gold);
+      background: var(--bg-elevated);
+    }
+
+    .cart-badge {
+      background: var(--gold);
+      color: var(--btn-text);
+      font-weight: 700;
+      font-size: 0.72rem;
+      min-width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--btn-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      padding: 0.82rem 1.4rem;
+      border: 1px solid var(--gold-bright);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.24);
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: rgba(14, 14, 16, 0.86);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      padding: 0.82rem 1.4rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+    }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1140px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-drawer-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: block;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer-links a.active {
+      color: var(--gold-bright);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .spa-view {
+      display: none;
+      animation: viewFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .spa-view.active-view {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .monumental-hero {
+      position: relative;
+      min-height: clamp(580px, 82vh, 820px);
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg-void);
+    }
+
+    .hero-banner-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(7, 7, 8, 0.72) 0%, rgba(7, 7, 8, 0.42) 50%, rgba(7, 7, 8, 0.12) 100%),
+        linear-gradient(180deg, rgba(7, 7, 8, 0.18) 0%, rgba(7, 7, 8, 0.04) 55%, rgba(7, 7, 8, 0.78) 100%);
+    }
+
+    .hero-content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 4.25rem 0 3.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .hero-main-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: end;
+    }
+
+    @media (min-width: 1120px) {
+      .hero-main-row {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.65rem, 5.6vw, 4.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.35rem;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-title .gold-highlight {
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    .hero-subtitle {
+      color: var(--text-main);
+      opacity: 0.92;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      max-width: 56ch;
+      margin-bottom: 2rem;
+      line-height: 1.68;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+    }
+
+    .hero-telemetry-console {
+      background: rgba(14, 14, 16, 0.86);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .console-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .console-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .console-mini-stat {
+      background: rgba(7, 7, 8, 0.75);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.7rem;
+    }
+
+    .console-mini-stat span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .console-mini-stat strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+    }
+
+    .hero-bottom-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background: rgba(14, 14, 16, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 768px) {
+      .hero-bottom-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .hero-strip-cell {
+      padding: 1rem 1.1rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.85vw, 1.6rem);
+      color: var(--gold-bright);
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--gold-bright);
+      border: 2px solid var(--bg-void);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: var(--gold-bright);
+      border: 2px solid var(--bg-void);
+      cursor: pointer;
+    }
+
+    .section {
+      padding: 4.5rem 0 5.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 900px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 52ch;
+      font-size: 0.96rem;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .capability-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.28s ease, transform 0.28s ease;
+    }
+
+    .capability-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .capability-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .capability-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .capability-text {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .capability-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .home-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1060px) {
+      .home-preview-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .schematic-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .schematic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    .schematic-viewport {
+      padding: 1rem;
+      background: radial-gradient(circle at 65% 20%, var(--gold-dim), transparent 62%);
+    }
+
+    #solarSchematicSvg {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      display: block;
+    }
+
+    .featured-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .featured-mini-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.45rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease;
+    }
+
+    .featured-mini-card:hover {
+      border-color: var(--gold);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-tab {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    .filter-tab.active {
+      background: var(--gold);
+      color: var(--btn-text);
+      border-color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .hardware-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.65rem;
+    }
+
+    @media (min-width: 768px) {
+      .hardware-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1140px) {
+      .hardware-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hw-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hw-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hw-card.hidden-card {
+      display: none;
+    }
+
+    .hw-card-top {
+      padding: 1.05rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hw-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      padding: 0.24rem 0.55rem;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hw-sku {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .hw-vector-stage {
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at center, var(--gold-dim), transparent 72%);
+      position: relative;
+    }
+
+    .stock-pill {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hw-body {
+      padding: 1.4rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hw-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .hw-desc {
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hw-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+      padding: 0.72rem;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .hw-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hw-price {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hw-price small {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+    }
+
+    .hw-price span {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hw-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-spec-view {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.75rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.22s ease;
+    }
+
+    .btn-spec-view:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .btn-add-cart {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 0.58rem 0.85rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.22s ease;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--gold);
+      color: var(--btn-text);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .service-diagram-box {
+      height: 175px;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-diagram-box svg {
+      width: 92%;
+      height: 145px;
+    }
+
+    .draw-path {
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spa-view.active-view .draw-path,
+    .service-card:hover .draw-path {
+      stroke-dashoffset: 0;
+    }
+
+    .service-telemetry-pill {
+      position: absolute;
+      bottom: 0.6rem;
+      right: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 0.22rem 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+    }
+
+    .service-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      line-height: 1.22;
+    }
+
+    .service-text {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-checklist li {
+      font-size: 0.83rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .service-checklist li i {
+      color: var(--gold);
+      font-size: 0.72rem;
+    }
+
+    .plans-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .plans-panel {
+        padding: 2.35rem;
+      }
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.65rem;
+      margin-top: 1.65rem;
+    }
+
+    @media (min-width: 860px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .plan-card {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.featured-plan {
+      border-color: var(--gold);
+    }
+
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.95rem;
+      gap: 1rem;
+    }
+
+    .plan-price {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 860px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .project-blueprint-box {
+      height: 168px;
+      background: var(--bg-void);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 1rem;
+    }
+
+    .project-blueprint-box svg {
+      width: 100%;
+      height: 135px;
+    }
+
+    .project-body {
+      padding: 1.55rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .project-name {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-detail {
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-kpi-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1080px) {
+      .simulator-layout {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+      }
+    }
+
+    .calc-panel,
+    .quote-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.9rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    @media (min-width: 640px) {
+      .calc-panel,
+      .quote-panel {
+        padding: 2.25rem;
+      }
+    }
+
+    .calc-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .calc-label-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .calc-label-header label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .calc-big-readout {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .tariff-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+      .tariff-selector {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .zone-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 768px) {
+      .zone-selector {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .tariff-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.55rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.22s ease;
+    }
+
+    .tariff-btn strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-main);
+      margin-bottom: 0.16rem;
+    }
+
+    .tariff-btn span {
+      font-size: 0.66rem;
+      display: block;
+    }
+
+    .tariff-btn.active {
+      border-color: var(--gold-bright);
+      background: var(--gold-dim);
+    }
+
+    .tariff-btn.active strong {
+      color: var(--gold-bright);
+    }
+
+    .roi-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .roi-results-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .roi-stat-box {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+    }
+
+    .roi-stat-box .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.28rem;
+    }
+
+    .roi-stat-box .v {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .roi-chart-container {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 1.15rem;
+    }
+
+    .roi-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    #roiCurveSvg {
+      width: 100%;
+      height: 160px;
+      display: block;
+    }
+
+    .quote-summary-box {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 1.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .quote-summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .selected-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .selected-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-field {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 0.8rem 0.95rem;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.22s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .proposal-dossier {
+      display: none;
+      margin-top: 1.4rem;
+      padding: 1.25rem;
+      background: var(--bg-void);
+      border: 1px solid var(--gold);
+      font-size: 0.86rem;
+    }
+
+    .proposal-dossier.visible {
+      display: block;
+    }
+
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .cart-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-drawer-header {
+      padding: 1.25rem 1.45rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .cart-item-row {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .qty-stepper button {
+      background: none;
+      border: none;
+      color: var(--gold-bright);
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .qty-stepper span {
+      padding: 0 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .cart-drawer-footer {
+      padding: 1.25rem 1.45rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .totals-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .totals-line.grand {
+      color: var(--gold-bright);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      width: 100%;
+      max-width: 840px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .modal-header {
+      padding: 1.35rem 1.65rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-body {
+      padding: 1.65rem;
+    }
+
+    .datasheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.4rem;
+      font-size: 0.85rem;
+    }
+
+    .datasheet-table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    .datasheet-table td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-void);
+      width: 42%;
+    }
+
+    .datasheet-table td:last-child {
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-elevated);
+    }
+
+    .product-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 780px) {
+      .product-modal-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .toast-notification {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 0.75rem 1.25rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-notification.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      background: var(--bg-surface);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      }
+    }
+
+    .footer-col h4 {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .cert-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      margin-top: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .cert-line span i {
+      color: var(--gold);
+      margin-right: 0.35rem;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="architecturalGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#architecturalGrain)" />
+  </svg>
+
+  <div class="telemetry-strip">
+    <div class="container telemetry-strip-inner">
+      <div class="telemetry-tag">
+        <span class="status-hairline"></span>
+        <span>INTERCONEXIÓN CFE ACTIVA // MÉXICO</span>
+      </div>
+      <div class="telemetry-tag">
+        <span>IRRADIACIÓN PROMEDIO: 5.8 kWh/m²/DÍA</span>
+        <span>|</span>
+        <span>ESTÁNDAR NOM-001-SEDE &amp; UVIE</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" data-route="inicio" aria-label="SOLARK.MX Inicio">
+        <svg class="brand-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="40" height="40" stroke="var(--gold)" stroke-width="1.5" />
+          <path d="M11 29L22 12L33 29H11Z" stroke="var(--gold-bright)" stroke-width="1.6" />
+          <line x1="15.5" y1="22" x2="28.5" y2="22" stroke="var(--gold)" stroke-width="1.4" />
+          <circle cx="22" cy="12" r="2.5" fill="var(--gold-bright)" />
+        </svg>
+        <div>
+          <span class="brand-title">SOLARK<span>.MX</span></span>
+          <span class="brand-coord">INGENIERÍA FOTOVOLTAICA</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="desktopNavLinks">
+        <li><a href="#inicio" data-route="inicio" class="active">Inicio</a></li>
+        <li><a href="#productos" data-route="productos">Productos</a></li>
+        <li><a href="#servicios" data-route="servicios">Servicios</a></li>
+        <li><a href="#proyectos" data-route="proyectos">Proyectos</a></li>
+        <li><a href="#calculadora" data-route="calculadora">Simulador CFE</a></li>
+        <li><a href="#cotizar" data-route="cotizar">Cotizar</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Abrir lista de cotización">
+          <i class="fa-solid fa-layer-group" style="color: var(--gold);"></i>
+          <span>Lista</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <a href="#cotizar" data-route="cotizar" class="btn-primary nav-cta-desktop">
+          <span>Cotizar Proyecto</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú de navegación">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-drawer-links">
+        <li><a href="#inicio" data-route="inicio">Inicio</a></li>
+        <li><a href="#productos" data-route="productos">Productos</a></li>
+        <li><a href="#servicios" data-route="servicios">Servicios</a></li>
+        <li><a href="#proyectos" data-route="proyectos">Proyectos</a></li>
+        <li><a href="#calculadora" data-route="calculadora">Simulador CFE</a></li>
+        <li><a href="#cotizar" data-route="cotizar">Cotizar</a></li>
+      </ul>
+      <a href="#cotizar" data-route="cotizar" class="btn-primary" style="width: 100%;">
+        <span>Generar Expediente Técnico</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div id="view-inicio" class="spa-view active-view">
+      <section class="monumental-hero" id="monumentalHeroBanner">
+        <canvas class="hero-banner-canvas" id="heroSolarCanvas" aria-label="Escena arquitectónica de paneles solares monocristalinos al atardecer"></canvas>
+        <div class="hero-banner-overlay"></div>
+
+        <div class="container hero-content-layer">
+          <div class="hero-main-row">
+            <div>
+              <h1 class="hero-title">
+                Dominio Solar
+                <span class="gold-highlight">en Obra y Potencia</span>
+              </h1>
+
+              <p class="hero-subtitle">
+                Sistemas fotovoltaicos monocristalinos de grado arquitectónico, instalación certificada ante CFE, limpieza con agua desionizada 000 PPM y termografía aérea para residencias e industria en México.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#productos" data-route="productos" class="btn-primary">
+                  <i class="fa-solid fa-microchip"></i>
+                  <span>Ver Equipos y Kits</span>
+                </a>
+                <a href="#calculadora" data-route="calculadora" class="btn-secondary">
+                  <i class="fa-solid fa-calculator"></i>
+                  <span>Simular Ahorro CFE</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-telemetry-console">
+              <div class="console-top-bar">
+                <span>TELEMETRÍA DE ARREGLO // AZIMUT</span>
+                <span style="color: var(--gold-bright);" id="hudTimeDisplay">13:30 HRS</span>
+              </div>
+
+              <div class="console-metrics-row">
+                <div class="console-mini-stat">
+                  <span>Ángulo Solar</span>
+                  <strong id="hudAngleVal">48°</strong>
+                </div>
+                <div class="console-mini-stat">
+                  <span>Irradiación</span>
+                  <strong id="hudIrradianceVal">968 W/m²</strong>
+                </div>
+                <div class="console-mini-stat">
+                  <span>Salida Array</span>
+                  <strong id="liveWattageOutput">8.42 kW</strong>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--text-muted); margin-bottom: 0.45rem;">
+                <span>TRAYECTORIA SOLAR Y REFLEXIÓN</span>
+                <span style="color: var(--gold-bright);" id="azimuthPercentLabel">52% CENIT</span>
+              </div>
+              <input type="range" id="sunAngleSlider" min="5" max="95" value="52" aria-label="Control de ángulo solar en el banner">
+            </div>
+          </div>
+
+          <div class="hero-bottom-strip">
+            <div class="hero-strip-cell">
+              <div class="metric-val">22.8%</div>
+              <div class="metric-label">Eficiencia Celda N-Type</div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="metric-val">000 PPM</div>
+              <div class="metric-label">Limpieza Agua Ultrapura</div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="metric-val">2.8 AÑOS</div>
+              <div class="metric-label">Retorno Promedio CFE</div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="metric-val">25 AÑOS</div>
+              <div class="metric-label">Garantía de Generación</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal-item">
+            <div>
+              <h2 class="section-title">Venta Directa, Instalación y Ciclo Técnico</h2>
+            </div>
+            <p class="section-desc">
+              Cada etapa del proyecto se ejecuta bajo estándares eléctricos y estructurales verificables, desde el suministro de hardware hasta la inspección térmica periódica.
+            </p>
+          </div>
+
+          <div class="capabilities-grid">
+            <article class="capability-card reveal-item">
+              <div>
+                <div class="capability-icon"><i class="fa-solid fa-solar-panel"></i></div>
+                <h3 class="capability-title">Venta Directa</h3>
+                <p class="capability-text">
+                  Módulos N-Type bifaciales, inversores híbridos, bancos LiFePO4 y kits residenciales con disponibilidad verificada.
+                </p>
+              </div>
+              <a href="#productos" data-route="productos" class="capability-link">
+                <span>Ir a Productos</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+
+            <article class="capability-card reveal-item">
+              <div>
+                <div class="capability-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                <h3 class="capability-title">Instalación</h3>
+                <p class="capability-text">
+                  Montaje estructural en aluminio anodizado, protecciones AC/DC y gestión de interconexión bidireccional ante CFE.
+                </p>
+              </div>
+              <a href="#servicios" data-route="servicios" class="capability-link">
+                <span>Ver Instalación</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+
+            <article class="capability-card reveal-item">
+              <div>
+                <div class="capability-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h3 class="capability-title">Limpieza 000 PPM</h3>
+                <p class="capability-text">
+                  Remoción de sarro y polvo mineral con agua desionizada de cero sólidos disueltos sin dañar el vidrio antirreflejante.
+                </p>
+              </div>
+              <a href="#servicios" data-route="servicios" class="capability-link">
+                <span>Agendar Limpieza</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+
+            <article class="capability-card reveal-item">
+              <div>
+                <div class="capability-icon"><i class="fa-solid fa-wave-square"></i></div>
+                <h3 class="capability-title">Monitoreo y Mantenimiento</h3>
+                <p class="capability-text">
+                  Termografía aérea con dron, pruebas de aislamiento y pólizas anuales para sostener la eficiencia de generación.
+                </p>
+              </div>
+              <a href="#proyectos" data-route="proyectos" class="capability-link">
+                <span>Ver Obras y Casos</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <div class="home-preview-grid">
+            <div class="schematic-card reveal-item">
+              <div class="schematic-header">
+                <span>ESQUEMA VECTORIAL DE CAPTACIÓN &amp; INVERSIÓN</span>
+                <span class="mono" style="color: var(--gold-bright);" id="hudEffVal">22.6% EFICIENCIA</span>
+              </div>
+              <div class="schematic-viewport">
+                <svg id="solarSchematicSvg" viewBox="0 0 640 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="goldRayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--gold-bright)" stop-opacity="0.9" />
+                      <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.06" />
+                    </linearGradient>
+                    <linearGradient id="panelSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--bg-elevated)" />
+                      <stop offset="100%" stop-color="var(--bg-void)" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="40" y1="275" x2="600" y2="275" stroke="var(--border-strong)" stroke-dasharray="4 4" />
+                  <path d="M 115 220 A 215 155 0 0 1 525 220" stroke="var(--gold)" stroke-width="1.1" stroke-dasharray="5 5" fill="none" />
+                  <g id="solarRaysGroup"></g>
+                  <g id="sunOrbGroup" transform="translate(320, 65)">
+                    <circle r="22" fill="var(--gold-dim)" />
+                    <circle r="7" fill="var(--gold-bright)" />
+                  </g>
+                  <polygon points="155,222 320,162 485,222 320,282" fill="var(--bg-void)" stroke="var(--border-strong)" stroke-width="1.2" />
+                  <polygon points="186,216 264,187 312,206 234,235" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+                  <polygon points="244,238 322,209 370,228 292,257" fill="url(#panelSurfaceGrad)" stroke="var(--gold-bright)" stroke-width="1.5" />
+                  <polygon points="332,187 410,216 362,235 284,206" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+                  <polygon points="390,209 458,234 410,253 342,228" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+                  <polyline points="320,282 320,306 475,306" stroke="var(--gold)" stroke-width="1.2" fill="none" />
+                  <circle cx="475" cy="306" r="3.5" fill="var(--gold-bright)" />
+                  <text x="485" y="309" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9">INVERSOR HÍBRIDO DC/AC</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="featured-stack reveal-item">
+              <div class="featured-mini-card">
+                <div>
+                  <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.24rem; font-weight: 700; margin-bottom: 0.45rem;">Panel N-Type Bifacial 620W &amp; Kits DAC</h3>
+                  <p style="color: var(--text-muted); font-size: 0.87rem;">
+                    Hardware de alta densidad energética con garantía lineal de 25 años y cotización directa en MXN.
+                  </p>
+                </div>
+                <div style="margin-top: 1.15rem; display: flex; justify-content: space-between; align-items: center;">
+                  <span class="mono" style="color: var(--gold-bright); font-size: 0.88rem;">Desde $4,620 MXN</span>
+                  <a href="#productos" data-route="productos" class="capability-link"><span>Ver Catálogo</span> <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+
+              <div class="featured-mini-card">
+                <div>
+                  <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.24rem; font-weight: 700; margin-bottom: 0.45rem;">Portafolio Residencial, Comercial y Agro</h3>
+                  <p style="color: var(--text-muted); font-size: 0.87rem;">
+                    Inspecciona elevaciones arquitectónicas, métricas de ahorro CFE y configuración eléctrica de obras instaladas.
+                  </p>
+                </div>
+                <div style="margin-top: 1.15rem; display: flex; justify-content: space-between; align-items: center;">
+                  <span class="mono" style="color: var(--gold-bright); font-size: 0.82rem;">Expedientes Técnicos</span>
+                  <a href="#proyectos" data-route="proyectos" class="capability-link"><span>Abrir Proyectos</span> <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-productos" class="spa-view">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Equipos, Almacenamiento y Kits</h2>
+            </div>
+            <p class="section-desc">
+              Haz clic en cualquier equipo para inspeccionar su ficha técnica completa o agrégalo directamente a tu lista de cotización con subtotal e IVA del 16%.
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="productFilterTabs" role="tablist">
+            <button type="button" class="filter-tab active" data-filter="all">Todos</button>
+            <button type="button" class="filter-tab" data-filter="paneles">Paneles Tier-1</button>
+            <button type="button" class="filter-tab" data-filter="inversores">Inversores y Híbridos</button>
+            <button type="button" class="filter-tab" data-filter="baterias">Almacenamiento BESS</button>
+            <button type="button" class="filter-tab" data-filter="kits">Estructuras y Kits</button>
+          </div>
+
+          <div class="hardware-grid" id="productsCatalogGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-servicios" class="spa-view">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Instalación, Limpieza 000 PPM y Termografía</h2>
+            </div>
+            <p class="section-desc">
+              Servicios técnicos con esquemas vectoriales de operación y pólizas anuales para mantener la generación nominal de tu sistema.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-card">
+              <div>
+                <div class="service-diagram-box">
+                  <svg viewBox="0 0 280 140" fill="none">
+                    <line x1="20" y1="115" x2="260" y2="115" stroke="var(--border-strong)" stroke-width="1" />
+                    <polygon class="draw-path" points="45,115 115,52 215,52 245,115" stroke="var(--gold)" stroke-width="1.5" fill="none" />
+                    <rect class="draw-path" x="108" y="34" width="84" height="14" transform="rotate(-12 108 34)" stroke="var(--gold-bright)" stroke-width="1.6" fill="var(--gold-dim)" />
+                    <line class="draw-path" x1="125" y1="52" x2="125" y2="115" stroke="var(--border-strong)" stroke-dasharray="3 3" />
+                    <line class="draw-path" x1="190" y1="52" x2="190" y2="115" stroke="var(--border-strong)" stroke-dasharray="3 3" />
+                  </svg>
+                  <span class="service-telemetry-pill">NOM-001 // CFE</span>
+                </div>
+
+                <h3 class="service-title">Instalación &amp; Interconexión CFE</h3>
+                <p class="service-text">
+                  Montaje estructural, protecciones eléctricas y trámite completo de interconexión bidireccional ante CFE.
+                </p>
+
+                <ul class="service-checklist">
+                  <li><i class="fa-solid fa-check"></i><span>Estructura de aluminio anodizado y torque calibrado</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Gestión de contrato y medidor bidireccional CFE</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Tablero de protecciones AC/DC y tierra física</span></li>
+                </ul>
+              </div>
+
+              <button type="button" class="btn-secondary add-service-btn" data-sku="SRV-INST-01" data-name="Instalación & Trámite CFE" data-price="14500" style="width: 100%;">
+                <i class="fa-solid fa-plus"></i>
+                <span>Agregar ($14,500 MXN)</span>
+              </button>
+            </div>
+
+            <div class="service-card">
+              <div>
+                <div class="service-diagram-box">
+                  <svg viewBox="0 0 280 140" fill="none">
+                    <polygon class="draw-path" points="42,95 168,45 194,56 68,106" stroke="var(--gold)" stroke-width="1.6" fill="var(--bg-surface)" />
+                    <path class="draw-path" d="M 65 28 Q 92 48, 115 58" stroke="var(--gold-bright)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
+                    <circle cx="62" cy="26" r="3.5" fill="var(--gold-bright)" />
+                    <path class="draw-path" d="M 196 98 L 218 76 L 238 66 L 260 44" stroke="var(--gold-bright)" stroke-width="2" fill="none" />
+                    <line x1="196" y1="104" x2="260" y2="104" stroke="var(--border-strong)" />
+                  </svg>
+                  <span class="service-telemetry-pill">AGUA 000 PPM</span>
+                </div>
+
+                <h3 class="service-title">Limpieza con Agua Desionizada</h3>
+                <p class="service-text">
+                  Limpieza técnica sin residuos minerales ni abrasión mecánica para recuperar la captación de luz solar.
+                </p>
+
+                <ul class="service-checklist">
+                  <li><i class="fa-solid fa-check"></i><span>Agua desionizada 000 PPM sin manchas de sarro</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Cepillos suaves de grado fotovoltaico</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Reporte de desempeño previo y posterior</span></li>
+                </ul>
+              </div>
+
+              <button type="button" class="btn-secondary add-service-btn" data-sku="SRV-CLEAN-02" data-name="Limpieza Técnica 000 PPM (Hasta 24 paneles)" data-price="3200" style="width: 100%;">
+                <i class="fa-solid fa-plus"></i>
+                <span>Agregar ($3,200 MXN)</span>
+              </button>
+            </div>
+
+            <div class="service-card">
+              <div>
+                <div class="service-diagram-box">
+                  <svg viewBox="0 0 280 140" fill="none">
+                    <rect class="draw-path" x="70" y="76" width="140" height="44" stroke="var(--gold)" stroke-width="1.5" fill="var(--bg-surface)" />
+                    <rect x="118" y="88" width="22" height="18" fill="var(--gold-dim)" stroke="var(--gold-bright)" stroke-width="1.2" />
+                    <path class="draw-path" d="M 140 34 L 105 76 M 140 34 L 175 76" stroke="var(--gold-bright)" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <rect x="122" y="22" width="36" height="12" stroke="var(--gold-bright)" stroke-width="1.5" fill="var(--bg-void)" />
+                    <line x1="106" y1="22" x2="126" y2="22" stroke="var(--gold)" stroke-width="1.8" />
+                    <line x1="154" y1="22" x2="174" y2="22" stroke="var(--gold)" stroke-width="1.8" />
+                  </svg>
+                  <span class="service-telemetry-pill">TERMOGRAFÍA DRON</span>
+                </div>
+
+                <h3 class="service-title">Termografía Aérea &amp; Mantenimiento</h3>
+                <p class="service-text">
+                  Detección infrarroja de puntos calientes, medición de strings y revisión preventiva de inversores.
+                </p>
+
+                <ul class="service-checklist">
+                  <li><i class="fa-solid fa-check"></i><span>Inspección térmica aérea radiométrica</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Pruebas de continuidad, aislamiento y torque</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Dictamen técnico para respaldo de garantía</span></li>
+                </ul>
+              </div>
+
+              <button type="button" class="btn-secondary add-service-btn" data-sku="SRV-TERM-03" data-name="Termografía con Dron & Mantenimiento" data-price="4800" style="width: 100%;">
+                <i class="fa-solid fa-plus"></i>
+                <span>Agregar ($4,800 MXN)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="plans-panel">
+            <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 700;">Planes Anuales de Operación</h3>
+
+            <div class="plans-grid">
+              <div class="plan-card">
+                <div>
+                  <div class="plan-header">
+                    <div>
+                      <span class="hw-badge">RESIDENCIAL</span>
+                      <h4 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.24rem; font-weight: 700; margin-top: 0.6rem;">Plan Residencial Semestral</h4>
+                    </div>
+                    <div class="plan-price">$7,900 <small class="mono" style="font-size: 0.62rem; color: var(--text-muted);">MXN/AÑO</small></div>
+                  </div>
+                  <ul class="service-checklist">
+                    <li><i class="fa-solid fa-check"></i><span>2 limpiezas anuales con agua desionizada 000 PPM</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>1 revisión termográfica y eléctrica anual</span></li>
+                  </ul>
+                </div>
+                <button type="button" class="btn-secondary add-service-btn" data-sku="POL-RES-12M" data-name="Plan Residencial O&M Anual" data-price="7900" style="width: 100%;">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Agregar Plan Residencial</span>
+                </button>
+              </div>
+
+              <div class="plan-card featured-plan">
+                <div>
+                  <div class="plan-header">
+                    <div>
+                      <span class="hw-badge">COMERCIAL / INDUSTRIAL</span>
+                      <h4 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.24rem; font-weight: 700; margin-top: 0.6rem;">Plan Comercial Trimestral</h4>
+                    </div>
+                    <div class="plan-price">$24,500 <small class="mono" style="font-size: 0.62rem; color: var(--text-muted);">MXN/AÑO</small></div>
+                  </div>
+                  <ul class="service-checklist">
+                    <li><i class="fa-solid fa-check"></i><span>4 limpiezas trimestrales de alta eficiencia</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>2 inspecciones termográficas con dron y reporte técnico</span></li>
+                  </ul>
+                </div>
+                <button type="button" class="btn-primary add-service-btn" data-sku="POL-IND-12M" data-name="Plan Comercial O&M Anual" data-price="24500" style="width: 100%;">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Agregar Plan Comercial</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-proyectos" class="spa-view">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Obras y Despliegues Fotovoltaicos</h2>
+            </div>
+            <p class="section-desc">
+              Filtra por sector y abre el inspector de cada proyecto para revisar su elevación vectorial, configuración de hardware y ahorro estimado.
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="projectFilterTabs" role="tablist">
+            <button type="button" class="filter-tab active" data-filter="all">Todos</button>
+            <button type="button" class="filter-tab" data-filter="residencial">Residencial</button>
+            <button type="button" class="filter-tab" data-filter="comercial">Comercial</button>
+            <button type="button" class="filter-tab" data-filter="agroindustrial">Agroindustrial</button>
+          </div>
+
+          <div class="projects-grid" id="projectsPortfolioGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-calculadora" class="spa-view">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Dimensionamiento y Retorno a 25 Años</h2>
+            </div>
+            <p class="section-desc">
+              Ingresa tu recibo bimestral CFE, selecciona tu tarifa y zona de irradiación en México para proyectar la capacidad del sistema y transferirlo a cotización.
+            </p>
+          </div>
+
+          <div class="simulator-layout">
+            <div class="calc-panel">
+              <div class="calc-group">
+                <div class="calc-label-header">
+                  <label for="cfeBillSlider">RECIBO BIMESTRAL CFE (MXN)</label>
+                  <span class="calc-big-readout" id="cfeBillDisplay">$12,500 MXN</span>
+                </div>
+                <input type="range" id="cfeBillSlider" min="2500" max="120000" step="500" value="12500">
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label-header">
+                  <label>TARIFA CFE</label>
+                </div>
+                <div class="tariff-selector" id="tariffSelector">
+                  <button type="button" class="tariff-btn active" data-factor="1.0" data-tariff="Tarifa DAC">
+                    <strong>DAC</strong>
+                    <span>Alto Consumo</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-factor="1.06" data-tariff="Tarifa 1F">
+                    <strong>TARIFA 1F</strong>
+                    <span>Doméstica</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-factor="0.93" data-tariff="Tarifa PDBT">
+                    <strong>PDBT</strong>
+                    <span>Comercial</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-factor="0.86" data-tariff="Tarifa GDMTH">
+                    <strong>GDMTH</strong>
+                    <span>Industrial</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label-header">
+                  <label>ZONA DE IRRADIACIÓN EN MÉXICO</label>
+                </div>
+                <div class="zone-selector" id="zoneSelector">
+                  <button type="button" class="tariff-btn active" data-hsp="6.2" data-zone="Noroeste / Baja California">
+                    <strong>NOROESTE / BC</strong>
+                    <span>6.2 kWh/m²</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-hsp="5.9" data-zone="Norte">
+                    <strong>NORTE</strong>
+                    <span>5.9 kWh/m²</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-hsp="5.7" data-zone="Bajío">
+                    <strong>BAJÍO</strong>
+                    <span>5.7 kWh/m²</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-hsp="5.3" data-zone="Centro">
+                    <strong>CENTRO</strong>
+                    <span>5.3 kWh/m²</span>
+                  </button>
+                  <button type="button" class="tariff-btn" data-hsp="5.5" data-zone="Sur / Sureste">
+                    <strong>SUR / SURESTE</strong>
+                    <span>5.5 kWh/m²</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="roi-results-grid">
+                <div class="roi-stat-box">
+                  <div class="k">Potencia</div>
+                  <div class="v" id="resKwp">9.30 kWp</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="k">Módulos 620W</div>
+                  <div class="v" id="resPanels">15 Paneles</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="k">Ahorro Anual</div>
+                  <div class="v" id="resAnnualSavings">$72,000</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="k">Retorno (ROI)</div>
+                  <div class="v" id="resPayback">2.8 Años</div>
+                </div>
+              </div>
+
+              <div class="roi-chart-container">
+                <div class="roi-chart-header">
+                  <span>AHORRO ACUMULADO PROYECTADO (25 AÑOS)</span>
+                  <span style="color: var(--gold-bright);" id="res25YrSavings">AHORRO 25 AÑOS: $1,597,260 MXN</span>
+                </div>
+                <svg id="roiCurveSvg" viewBox="0 0 560 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="roiAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="36" y1="18" x2="36" y2="134" stroke="var(--border)" />
+                  <line x1="36" y1="134" x2="540" y2="134" stroke="var(--border-strong)" />
+                  <line x1="36" y1="96" x2="540" y2="96" stroke="var(--border)" stroke-dasharray="4 4" />
+                  <path id="roiAreaPath" d="" fill="url(#roiAreaGrad)" />
+                  <path id="roiLinePath" d="" stroke="var(--gold-bright)" stroke-width="2.4" fill="none" />
+                  <circle id="roiBreakevenDot" cx="135" cy="96" r="4.5" fill="var(--gold-bright)" stroke="var(--bg-void)" stroke-width="2" />
+                  <text id="roiBreakevenLabel" x="145" y="88" fill="var(--gold-bright)" font-family="JetBrains Mono, monospace" font-size="9">ROI 2.8 AÑOS</text>
+                  <text x="40" y="148" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5">AÑO 0</text>
+                  <text x="275" y="148" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5">AÑO 12</text>
+                  <text x="498" y="148" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5">AÑO 25</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="quote-panel">
+              <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.9rem;">Resumen de Sistema</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.4rem;">
+                Envía este dimensionamiento a la solicitud de cotización para recibir propuesta técnica con desglose de equipos e instalación.
+              </p>
+
+              <div class="quote-summary-box">
+                <div class="quote-summary-header">
+                  <span>DIMENSIONAMIENTO</span>
+                  <span id="calcZoneBadge">6.2 HSP</span>
+                </div>
+                <div class="selected-tags">
+                  <div class="selected-tag">
+                    <span>Capacidad</span>
+                    <strong style="color: var(--gold-bright);" id="summaryKwpLine">9.30 kWp (15 paneles)</strong>
+                  </div>
+                  <div class="selected-tag">
+                    <span>Inversión Estimada</span>
+                    <strong style="color: var(--gold-bright);" id="summaryCostLine">$202,740 MXN</strong>
+                  </div>
+                  <div class="selected-tag">
+                    <span>CO₂ Evitado</span>
+                    <strong style="color: var(--gold-bright);" id="summaryCo2Line">6.7 Ton / Año</strong>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="transferCalcToQuoteBtn" class="btn-primary" style="width: 100%; padding: 0.95rem;">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Transferir a Cotización</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-cotizar" class="spa-view">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Expediente Técnico y Propuesta</h2>
+            </div>
+            <p class="section-desc">
+              Revisa tus equipos, servicios, pólizas o cálculos CFE seleccionados y envía tus datos para emitir la cotización.
+            </p>
+          </div>
+
+          <div class="simulator-layout">
+            <div class="calc-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+                <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 700;">Partidas Seleccionadas</h3>
+                <a href="#productos" data-route="productos" class="btn-secondary" style="padding: 0.55rem 0.95rem; font-size: 0.76rem;">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Agregar Equipos</span>
+                </a>
+              </div>
+
+              <div id="quotePageItemsContainer" style="display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.4rem;"></div>
+
+              <div class="quote-summary-box" style="margin-bottom: 0;">
+                <div class="totals-line">
+                  <span>SUBTOTAL</span>
+                  <span id="quoteSubtotalDisplay">$0 MXN</span>
+                </div>
+                <div class="totals-line">
+                  <span>IVA (16%)</span>
+                  <span id="quoteIvaDisplay">$0 MXN</span>
+                </div>
+                <div class="totals-line grand" style="margin-bottom: 0;">
+                  <span>TOTAL ESTIMADO</span>
+                  <span id="quoteGrandTotalDisplay">$0 MXN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quote-panel">
+              <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.2rem;">Enviar Solicitud</h3>
+
+              <form id="quoteForm">
+                <div class="form-field">
+                  <label for="clientName">Nombre Completo o Empresa</label>
+                  <input type="text" id="clientName" class="form-input" placeholder="Ej. Carlos Navarro" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="clientEmail">Correo Electrónico</label>
+                  <input type="email" id="clientEmail" class="form-input" placeholder="contacto@solark.mx" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="clientPhone">Teléfono / WhatsApp</label>
+                  <input type="tel" id="clientPhone" class="form-input" placeholder="+52 (664) 000 0000" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="clientCity">Ciudad y Estado</label>
+                  <input type="text" id="clientCity" class="form-input" placeholder="Ej. Tijuana, B.C." required>
+                </div>
+
+                <div class="form-field">
+                  <label for="clientNotes">Notas del Proyecto o Cubierta</label>
+                  <input type="text" id="clientNotes" class="form-input" placeholder="Tipo de techo, consumo o servicio requerido">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 0.95rem;">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Solicitar Cotización Formal</span>
+                </button>
+              </form>
+
+              <div class="proposal-dossier" id="quoteFeedback" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Lista de cotización">
+    <div class="cart-drawer-header">
+      <div>
+        <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 700;">Lista de Selección</h3>
+      </div>
+      <button type="button" id="closeCartBtn" style="background: none; border: 1px solid var(--border); color: var(--text-main); width: 34px; height: 34px; cursor: pointer;" aria-label="Cerrar lista">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="totals-line">
+        <span>SUBTOTAL</span>
+        <span id="drawerSubtotal">$0 MXN</span>
+      </div>
+      <div class="totals-line">
+        <span>IVA (16%)</span>
+        <span id="drawerIva">$0 MXN</span>
+      </div>
+      <div class="totals-line grand">
+        <span>TOTAL ESTIMADO</span>
+        <span id="drawerTotal">$0 MXN</span>
+      </div>
+      <button type="button" id="proceedToQuoteBtn" class="btn-primary" style="width: 100%;">
+        <span>Ir a Cotizar</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 700;" id="modalProjectTitle">Detalle de Proyecto</h3>
+        </div>
+        <button type="button" id="closeProjectModalBtn" style="background: none; border: 1px solid var(--border); color: var(--text-main); width: 36px; height: 36px; cursor: pointer;" aria-label="Cerrar detalle">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalProjectBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.38rem; font-weight: 700;" id="modalProductTitle">Ficha Técnica de Equipo</h3>
+        </div>
+        <button type="button" id="closeProductModalBtn" style="background: none; border: 1px solid var(--border); color: var(--text-main); width: 36px; height: 36px; cursor: pointer;" aria-label="Cerrar ficha técnica">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalProductBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-notification" id="toastBanner" role="status">
+    <i class="fa-solid fa-circle-check" style="color: var(--gold-bright);"></i>
+    <span id="toastText">Elemento agregado a la cotización</span>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#inicio" data-route="inicio" class="brand" style="margin-bottom: 1rem;">
+            <svg class="brand-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="40" height="40" stroke="var(--gold)" stroke-width="1.5" />
+              <path d="M11 29L22 12L33 29H11Z" stroke="var(--gold-bright)" stroke-width="1.6" />
+              <line x1="15.5" y1="22" x2="28.5" y2="22" stroke="var(--gold)" stroke-width="1.4" />
+            </svg>
+            <div>
+              <span class="brand-title">SOLARK<span>.MX</span></span>
+              <span class="brand-coord">INGENIERÍA FOTOVOLTAICA</span>
+            </div>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.86rem; max-width: 36ch;">
+            Venta de hardware solar Tier-1, instalación certificada, limpieza con agua desionizada 000 PPM y mantenimiento técnico en México.
+          </p>
+          <div class="cert-line">
+            <span><i class="fa-solid fa-shield-halved"></i>CFE INTERCONEXIÓN</span>
+            <span><i class="fa-solid fa-certificate"></i>NOM-001-SEDE</span>
+            <span><i class="fa-solid fa-award"></i>TIER-1</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Secciones</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio" data-route="inicio">Inicio</a></li>
+            <li><a href="#productos" data-route="productos">Productos</a></li>
+            <li><a href="#servicios" data-route="servicios">Servicios</a></li>
+            <li><a href="#proyectos" data-route="proyectos">Proyectos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Cotización y Cálculo</h4>
+          <ul class="footer-links">
+            <li><a href="#calculadora" data-route="calculadora">Simulador CFE</a></li>
+            <li><a href="#cotizar" data-route="cotizar">Solicitar Cotización</a></li>
+            <li><a href="#servicios" data-route="servicios">Limpieza 000 PPM</a></li>
+            <li><a href="#productos" data-route="productos">Almacenamiento BESS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:ingenieria@solark.mx"><i class="fa-solid fa-envelope" style="color: var(--gold); margin-right: 0.5rem;"></i>ingenieria@solark.mx</a></li>
+            <li><a href="tel:+526644168900"><i class="fa-solid fa-phone" style="color: var(--gold); margin-right: 0.5rem;"></i>+52 (664) 416 8900</a></li>
+            <li style="color: var(--text-muted); font-size: 0.84rem;"><i class="fa-solid fa-location-dot" style="color: var(--gold); margin-right: 0.5rem;"></i>Tijuana // Monterrey // CDMX</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 SOLARK.MX — TODOS LOS DERECHOS RESERVADOS.</span>
+        <span>OBSIDIAN GOLD // INGENIERÍA SOLAR</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRODUCTS_DATA = [
+        {
+          sku: 'SLK-N620-PRO',
+          category: 'paneles',
+          badge: 'PANEL TIER-1',
+          stock: 'EN STOCK',
+          manufacturer: 'SOLARK // TIER-1 TOPCON SERIES',
+          title: 'Módulo Monocristalino N-Type 620W',
+          desc: 'Celda TOPCon bifacial con doble vidrio templado antirreflejante para máxima producción en cubierta residencial e industrial.',
+          specs: [
+            { k: 'Eficiencia', v: '22.8%' },
+            { k: 'Potencia', v: '620 Wp' },
+            { k: 'Garantía', v: '25 Años' }
+          ],
+          datasheet: [
+            ['Tecnología de Celda', 'N-Type TOPCon Monocristalina Bifacial (132 medias celdas)'],
+            ['Potencia Nominal (STC)', '620 Wp (Tolerancia positiva 0 ~ +5W)'],
+            ['Eficiencia del Módulo', '22.8% / Bifacialidad 80% ± 5%'],
+            ['Dimensiones y Peso', '2382 × 1134 × 30 mm // 32.6 kg (Doble Vidrio 2.0 mm)'],
+            ['Temperatura Operativa', '-40°C a +85°C // Coeficiente Pmax -0.29%/°C'],
+            ['Grado de Protección', 'IP68 Caja de Conexiones con 3 Diodos Bypass'],
+            ['Certificaciones', 'IEC 61215, IEC 61730, UL 61730, FIDE & NOM-001-SEDE'],
+            ['Garantía Lineal', '12 años producto // 30 años potencia lineal (87.4% al año 30)']
+          ],
+          highlights: [
+            'Degradación ultra baja menor al 1% durante el primer año de operación.',
+            'Resistencia certificada a carga de viento de 2400 Pa y granizo de 25 mm.',
+            'Marco de aluminio anodizado negro de alta rigidez torsional.'
+          ],
+          compatibility: 'Compatible con inversores híbridos y de cadena de 1000V/1500V DC, así como microinversores de alta corriente de entrada (hasta 20A).',
+          price: 4890,
+          svg: `
+            <svg width="215" height="122" viewBox="0 0 215 122" fill="none">
+              <rect x="22" y="12" width="171" height="98" fill="var(--bg-void)" stroke="var(--gold)" stroke-width="1.5" />
+              <line x1="79" y1="12" x2="79" y2="110" stroke="var(--border-strong)" stroke-width="1" />
+              <line x1="136" y1="12" x2="136" y2="110" stroke="var(--border-strong)" stroke-width="1" />
+              <line x1="22" y1="45" x2="193" y2="45" stroke="var(--border)" stroke-width="1" />
+              <line x1="22" y1="77" x2="193" y2="77" stroke="var(--border)" stroke-width="1" />
+            </svg>
+          `
+        },
+        {
+          sku: 'SLK-BLK-550',
+          category: 'paneles',
+          badge: 'FULL-BLACK',
+          stock: 'EN STOCK',
+          manufacturer: 'SOLARK // ARCHITECTURAL OBISIDIAN LINE',
+          title: 'Panel Arquitectónico Full-Black 550W',
+          desc: 'Acabado negro mate uniforme diseñado para residencias donde se prioriza integración arquitectónica y estética limpia.',
+          specs: [
+            { k: 'Eficiencia', v: '22.3%' },
+            { k: 'Potencia', v: '550 Wp' },
+            { k: 'Acabado', v: 'Mate' }
+          ],
+          datasheet: [
+            ['Tecnología de Celda', 'Monocristalina N-Type Full-Black (144 medias celdas)'],
+            ['Potencia Nominal (STC)', '550 Wp'],
+            ['Eficiencia del Módulo', '22.3% con recubrimiento antirreflejante AR'],
+            ['Dimensiones y Peso', '2278 × 1134 × 30 mm // 27.8 kg'],
+            ['Temperatura Operativa', '-40°C a +85°C // Coeficiente Pmax -0.30%/°C'],
+            ['Grado de Protección', 'IP68 sellado hermético con conectores MC4 EVO2'],
+            ['Certificaciones', 'IEC 61215, IEC 61730, NOM-001-SEDE'],
+            ['Garantía Lineal', '15 años producto // 25 años potencia lineal']
+          ],
+          highlights: [
+            'Backsheet y busbars oscurecidos para una superficie monolítica continua.',
+            'Excelente respuesta espectral en condiciones de baja irradiación matutina.',
+            'Compatible con sistemas de montaje coplanar oculto.'
+          ],
+          compatibility: 'Ideal para cubiertas inclinadas residenciales y pérgolas arquitectónicas con microinversores o inversores híbridos.',
+          price: 4620,
+          svg: `
+            <svg width="215" height="122" viewBox="0 0 215 122" fill="none">
+              <rect x="28" y="14" width="159" height="94" fill="var(--bg-elevated)" stroke="var(--gold-bright)" stroke-width="1.5" />
+              <polygon points="28,14 114,14 70,108 28,108" fill="var(--gold-dim)" />
+            </svg>
+          `
+        },
+        {
+          sku: 'SLK-HYB-12K',
+          category: 'inversores',
+          badge: 'INVERSOR HÍBRIDO',
+          stock: 'EN STOCK',
+          manufacturer: 'SOLARK // HYBRID POWER ELECTRONICS',
+          title: 'Inversor Híbrido 12 kW Dual MPPT',
+          desc: 'Operación interconectada y con respaldo en batería, conmutación rápida y monitoreo remoto continuo.',
+          specs: [
+            { k: 'Eficiencia', v: '98.4%' },
+            { k: 'MPPT', v: 'Dual 26A' },
+            { k: 'Protección', v: 'IP65' }
+          ],
+          datasheet: [
+            ['Potencia Nominal AC', '12,000 W (Bifásico 120/240V o Trifásico 208/220V)'],
+            ['Máxima Entrada Fotovoltaica', '15,600 Wp DC // 2 Seguidores MPPT Independientes'],
+            ['Eficiencia Máxima', '98.4% // Eficiencia MPPT 99.9%'],
+            ['Tiempo de Transferencia', '< 10 ms (Grado UPS para cargas críticas)'],
+            ['Dimensiones y Peso', '460 × 680 × 220 mm // 34.5 kg'],
+            ['Grado de Protección', 'IP65 Interior / Exterior con disipación térmica inteligente'],
+            ['Certificaciones', 'UL 1741 SA/SB, IEEE 1547, Interconexión CFE'],
+            ['Garantía de Fábrica', '10 años estándar']
+          ],
+          highlights: [
+            'Permite operar con o sin banco de baterías e integrar generador de respaldo.',
+            'Gestión horaria programable para optimización de tarifas CFE.',
+            'Telemetría en tiempo real vía Wi-Fi / RS485 / CAN.'
+          ],
+          compatibility: 'Compatible con baterías LiFePO4 de bajo y alto voltaje (48V / HV) y arreglos de paneles de hasta 650W por unidad.',
+          price: 38500,
+          svg: `
+            <svg width="215" height="122" viewBox="0 0 215 122" fill="none">
+              <rect x="60" y="12" width="95" height="98" fill="var(--bg-void)" stroke="var(--gold)" stroke-width="1.5" />
+              <rect x="76" y="26" width="63" height="34" stroke="var(--gold-bright)" stroke-width="1.2" />
+              <path d="M84 45 Q 95 33, 107.5 45 T 131 45" stroke="var(--gold-bright)" stroke-width="1.5" fill="none" />
+              <circle cx="88" cy="84" r="4" fill="var(--gold)" />
+              <circle cx="107.5" cy="84" r="4" fill="var(--gold-bright)" />
+              <circle cx="127" cy="84" r="4" stroke="var(--gold)" stroke-width="1.2" />
+            </svg>
+          `
+        },
+        {
+          sku: 'SLK-MIC-2000',
+          category: 'inversores',
+          badge: 'MICROINVERSOR',
+          stock: 'EN STOCK',
+          manufacturer: 'SOLARK // MLPE MODULE-LEVEL POWER',
+          title: 'Microinversor Quad MPPT 2000W',
+          desc: 'Seguimiento independiente por módulo para cubiertas con distintas orientaciones o sombras parciales.',
+          specs: [
+            { k: 'Canales', v: '4 MPPT' },
+            { k: 'Protección', v: 'IP67' },
+            { k: 'Garantía', v: '25 Años' }
+          ],
+          datasheet: [
+            ['Potencia Nominal Salida', '2,000 VA (4 entradas independientes de hasta 670W c/u)'],
+            ['Rango Voltaje MPPT', '16V – 60V DC // Corriente máx. 20A por canal'],
+            ['Eficiencia CEC', '96.7%'],
+            ['Dimensiones y Peso', '331 × 218 × 36.6 mm // 4.7 kg'],
+            ['Temperatura Operativa', '-40°C a +65°C'],
+            ['Grado de Protección', 'IP67 encapsulado contra humedad y polvo extremo'],
+            ['Certificaciones', 'UL 1741, NEC 2020 Rapid Shutdown integrado'],
+            ['Garantía de Fábrica', '25 años']
+          ],
+          highlights: [
+            'Elimina el punto único de falla al operar cada panel de forma autónoma.',
+            'Cumple nativamente con apagado rápido (Rapid Shutdown) de seguridad eléctrica.',
+            'Monitoreo individual panel por panel en plataforma móvil y web.'
+          ],
+          compatibility: 'Diseñado para módulos de 450W a 670W en redes monofásicas 127V o bifásicas 220/240V.',
+          price: 7650,
+          svg: `
+            <svg width="215" height="122" viewBox="0 0 215 122" fill="none">
+              <rect x="44" y="34" width="127" height="54" fill="var(--bg-void)" stroke="var(--gold)" stroke-width="1.5" />
+              <line x1="20" y1="48" x2="44" y2="48" stroke="var(--gold-bright)" stroke-width="1.5" />
+              <line x1="20" y1="74" x2="44" y2="74" stroke="var(--gold-bright)" stroke-width="1.5" />
+              <line x1="171" y1="61" x2="195" y2="61" stroke="var(--gold-bright)" stroke-width="2" />
+            </svg>
+          `
+        },
+        {
+          sku: 'SLK-LFP-15KWH',
+          category: 'baterias',
+          badge: 'BESS LIFEPO4',
+          stock: 'EN STOCK',
+          manufacturer: 'SOLARK // LITHIUM IRON PHOSPHATE BESS',
+          title: 'Batería Modular LiFePO4 15.3 kWh',
+          desc: 'Almacenamiento de fosfato de hierro y litio con gestión térmica y BMS integrado para respaldo de cargas.',
+          specs: [
+            { k: 'Ciclos', v: '8,000+' },
+            { k: 'Profundidad', v: '95% DoD' },
+            { k: 'Garantía', v: '10 Años' }
+          ],
+          datasheet: [
+            ['Química de Celda', 'LiFePO4 (Fosfato de Hierro y Litio grado automotriz)'],
+            ['Capacidad Energética', '15.36 kWh Nominales (14.59 kWh Útiles al 95% DoD)'],
+            ['Voltaje Nominal', '51.2 V DC (Escalable en paralelo hasta 15 unidades)'],
+            ['Ciclos de Vida Útil', '> 8,000 ciclos al 80% de retención de capacidad'],
+            ['Dimensiones y Peso', '580 × 760 × 195 mm // 128 kg (Montaje piso o muro)'],
+            ['Grado de Protección', 'IP65 con interruptor termomagnético integrado'],
+            ['Certificaciones', 'UN38.3, UL 1973, UL 9540A, IEC 62619'],
+            ['Garantía de Fábrica', '10 años']
+          ],
+          highlights: [
+            'Química térmicamente estable sin riesgo de embalamiento térmico.',
+            'BMS inteligente con balanceo activo de celdas y protección contra sobrecorriente.',
+            'Ideal para respaldo residencial completo y recorte de picos de demanda.'
+          ],
+          compatibility: 'Comunicación directa CAN/RS485 con inversores híbridos SOLARK y principales marcas híbridas del mercado.',
+          price: 64900,
+          svg: `
+            <svg width="215" height="122" viewBox="0 0 215 122" fill="none">
+              <rect x="48" y="18" width="119" height="86" fill="var(--bg-void)" stroke="var(--gold)" stroke-width="1.5" />
+              <rect x="64" y="33" width="87" height="13" fill="var(--gold-dim)" stroke="var(--gold-bright)" stroke-width="1" />
+              <rect x="64" y="53" width="87" height="13" fill="var(--gold-dim)" stroke="var(--gold)" stroke-width="1" />
+              <rect x="64" y="73" width="62" height="13" fill="var(--gold)" />
+            </svg>
+          `
+        },
+        {
+          sku: 'SLK-KIT-8KWP',
+          category: 'kits',
+          badge: 'KIT COMPLETO',
+          stock: 'DISPONIBLE',
+          manufacturer: 'SOLARK // ENGINEERED TURNKEY PACKAGE',
+          title: 'Kit Residencial 8.68 kWp + Estructura',
+          desc: '14 módulos N-Type 620W, inversor híbrido, rieles de aluminio anodizado, tornillería y protecciones DC/AC.',
+          specs: [
+            { k: 'Potencia', v: '8.68 kWp' },
+            { k: 'Módulos', v: '14x 620W' },
+            { k: 'Estructura', v: 'Aluminio' }
+          ],
+          datasheet: [
+            ['Generación Estimada', '1,250 – 1,520 kWh mensuales (según irradiación local)'],
+            ['Módulos Incluidos', '14 × Módulo Monocristalino N-Type 620W Tier-1'],
+            ['Inversor Incluido', '1 × Inversor Híbrido 10 kW Dual MPPT con monitoreo'],
+            ['Sistema de Montaje', 'Rieles aluminio 6005-T5 anodizado + tornillería inox 304'],
+            ['Protecciones Eléctricas', 'Gabinete IP65 con supresores SPD Tipo II y fusibles DC/AC'],
+            ['Cableado Fotovoltaico', '100 m cable solar calibre 10 AWG doble aislamiento UV'],
+            ['Cumplimiento Normativo', 'Diseñado conforme a NOM-001-SEDE-2012'],
+            ['Garantía Integral', '25 años en módulos // 10 años en inversor y estructura']
+          ],
+          highlights: [
+            'Paquete pre-ingenierizado listo para reducir recibos CFE en tarifa DAC o 1F.',
+            'Incluye memoria de cálculo básica y diagrama unifilar para trámite CFE.',
+            'Preparado para agregar banco de baterías LiFePO4 en cualquier momento.'
+          ],
+          compatibility: 'Apto para losa de concreto plana o inclinada; incluye anclajes químicos y selladores poliuretánicos.',
+          price: 168900,
+          svg: `
+            <svg width="215" height="122" viewBox="0 0 215 122" fill="none">
+              <polygon points="30,82 107.5,42 185,82 107.5,110" fill="var(--bg-void)" stroke="var(--gold)" stroke-width="1.5" />
+              <polygon points="62,74 107.5,50 153,74 107.5,95" fill="var(--gold-dim)" stroke="var(--gold-bright)" stroke-width="1.2" />
+            </svg>
+          `
+        }
+      ];
+
+      const PROJECTS_DATA = [
+        {
+          id: 'PRJ-BC-01',
+          sector: 'residencial',
+          sectorLabel: 'RESIDENCIAL // TIJUANA, B.C.',
+          kwp: '14.88 kWp',
+          title: 'Residencia Lomas del Pacífico',
+          summary: '24 paneles monocristalinos con rieles coplanares y almacenamiento LiFePO4 de 15.3 kWh en cubierta plana.',
+          kpiLabel: 'AHORRO CFE',
+          kpiValue: '97.5% (-$21,400/BIM)',
+          co2: '10.7 Ton CO₂ / año',
+          equipment: '24x Panel 620W + Inversor Híbrido 15kW + Batería LiFePO4 15.3kWh',
+          engineering: 'Fijación con lastre arquitectónico calculado para viento regional y canalización oculta.',
+          svg: `
+            <svg viewBox="0 0 320 135" fill="none">
+              <line x1="20" y1="114" x2="300" y2="114" stroke="var(--border-strong)" />
+              <rect x="48" y="62" width="224" height="52" stroke="var(--border-strong)" fill="var(--bg-surface)" />
+              <polygon points="40,62 160,30 280,62" stroke="var(--gold)" stroke-width="1.5" fill="var(--bg-elevated)" />
+              <line x1="88" y1="50" x2="232" y2="50" stroke="var(--gold-bright)" stroke-width="2.4" />
+            </svg>
+          `
+        },
+        {
+          id: 'PRJ-NL-02',
+          sector: 'comercial',
+          sectorLabel: 'COMERCIAL // MONTERREY, N.L.',
+          kwp: '148.8 kWp',
+          title: 'Centro Logístico Apodaca',
+          summary: '240 módulos bifaciales sobre cubierta engargolada con inversores trifásicos y limpieza programada.',
+          kpiLabel: 'RETORNO',
+          kpiValue: '2.6 AÑOS',
+          co2: '107.1 Ton CO₂ / año',
+          equipment: '240x Panel Bifacial 620W + 3x Inversor Trifásico 50kW',
+          engineering: 'Montaje sin perforación en lámina KR-18 con clips de aluminio y acero inoxidable.',
+          svg: `
+            <svg viewBox="0 0 320 135" fill="none">
+              <line x1="20" y1="114" x2="300" y2="114" stroke="var(--border-strong)" />
+              <polygon points="36,114 36,60 160,40 284,60 284,114" stroke="var(--border-strong)" fill="var(--bg-surface)" />
+              <line x1="56" y1="52" x2="152" y2="37" stroke="var(--gold-bright)" stroke-width="2.4" />
+              <line x1="168" y1="37" x2="264" y2="52" stroke="var(--gold-bright)" stroke-width="2.4" />
+            </svg>
+          `
+        },
+        {
+          id: 'PRJ-JAL-03',
+          sector: 'agroindustrial',
+          sectorLabel: 'AGROINDUSTRIAL // ZAPOPAN, JAL.',
+          kwp: '86.8 kWp',
+          title: 'Planta de Conservación Los Altos',
+          summary: '140 paneles orientados al sur para soporte de refrigeración y bombeo en tarifa industrial.',
+          kpiLabel: 'AHORRO ANUAL',
+          kpiValue: '$694,000 MXN',
+          co2: '62.5 Ton CO₂ / año',
+          equipment: '140x Panel N-Type 620W + 2x Inversor Trifásico 40kW',
+          engineering: 'Estructura inclinada a 21° con protecciones contra sobretensión y monitoreo continuo.',
+          svg: `
+            <svg viewBox="0 0 320 135" fill="none">
+              <line x1="20" y1="114" x2="300" y2="114" stroke="var(--border-strong)" />
+              <rect x="44" y="72" width="60" height="42" stroke="var(--gold)" fill="var(--bg-surface)" />
+              <line x1="124" y1="82" x2="164" y2="64" stroke="var(--gold-bright)" stroke-width="2.4" />
+              <line x1="184" y1="82" x2="224" y2="64" stroke="var(--gold-bright)" stroke-width="2.4" />
+              <line x1="244" y1="82" x2="284" y2="64" stroke="var(--gold-bright)" stroke-width="2.4" />
+            </svg>
+          `
+        }
+      ];
+
+      const state = {
+        activeRoute: 'inicio',
+        sunPercent: 52,
+        pointerOffsetX: 0,
+        pointerOffsetY: 0,
+        cfeBill: 12500,
+        tariffFactor: 1.0,
+        tariffName: 'Tarifa DAC',
+        zoneHsp: 6.2,
+        zoneName: 'Noroeste / Baja California',
+        calcKwp: 9.3,
+        calcPanels: 15,
+        calcEstCost: 202740,
+        calcCo2: '6.7',
+        cart: new Map()
+      };
+
+      function formatMXN(value) {
+        return `$${Math.round(value).toLocaleString('es-MX')} MXN`;
+      }
+
+      function showToast(message) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastText');
+        textEl.textContent = message;
+        banner.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          banner.classList.remove('show');
+        }, 2600);
+      }
+
+      function observeReveals() {
+        const items = document.querySelectorAll('.reveal-item');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        items.forEach(el => {
+          el.classList.remove('is-visible');
+          observer.observe(el);
+        });
+      }
+
+      function navigateToRoute(routeKey) {
+        const validRoutes = ['inicio', 'productos', 'servicios', 'proyectos', 'calculadora', 'cotizar'];
+        const target = validRoutes.includes(routeKey) ? routeKey : 'inicio';
+        state.activeRoute = target;
+
+        document.querySelectorAll('.spa-view').forEach(view => {
+          view.classList.toggle('active-view', view.id === `view-${target}`);
+        });
+
+        document.querySelectorAll('[data-route]').forEach(link => {
+          link.classList.toggle('active', link.dataset.route === target);
+        });
+
+        document.getElementById('mobileDrawer').classList.remove('open');
+
+        if (target === 'cotizar') {
+          renderQuotePageItems();
+        }
+        if (target === 'inicio') {
+          resizeHeroCanvas();
+        }
+
+        observeReveals();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function initRouter() {
+        document.querySelectorAll('[data-route]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const route = el.dataset.route;
+            if (window.location.hash !== `#${route}`) {
+              history.pushState(null, '', `#${route}`);
+            }
+            navigateToRoute(route);
+          });
+        });
+
+        window.addEventListener('hashchange', () => {
+          const hashRoute = window.location.hash.replace('#', '') || 'inicio';
+          navigateToRoute(hashRoute);
+        });
+
+        const initialHash = window.location.hash.replace('#', '') || 'inicio';
+        navigateToRoute(initialHash);
+      }
+
+      function initMobileMenu() {
+        const btn = document.getElementById('mobileMenuBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        btn.addEventListener('click', () => {
+          drawer.classList.toggle('open');
+        });
+      }
+
+      const heroCanvas = document.getElementById('heroSolarCanvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+
+      function resizeHeroCanvas() {
+        const banner = document.getElementById('monumentalHeroBanner');
+        if (!banner || !heroCanvas) return;
+        const rect = banner.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = Math.max(320, rect.width);
+        canvasHeight = Math.max(460, rect.height);
+        heroCanvas.width = Math.round(canvasWidth * dpr);
+        heroCanvas.height = Math.round(canvasHeight * dpr);
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawSolarBannerScene(timeMs) {
+        if (state.activeRoute !== 'inicio' || canvasWidth === 0 || canvasHeight === 0) {
+          requestAnimationFrame(drawSolarBannerScene);
+          return;
+        }
+
+        const ctx = heroCtx;
+        const t = state.sunPercent / 100;
+        const zenith = Math.sin(t * Math.PI);
+        const sunX = canvasWidth * (0.28 + t * 0.56) + state.pointerOffsetX * 26;
+        const sunY = canvasHeight * (0.52 - zenith * 0.36) + state.pointerOffsetY * 14;
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
+        skyGrad.addColorStop(0, '#0b0a07');
+        skyGrad.addColorStop(0.52, '#1d170c');
+        skyGrad.addColorStop(1, '#0b0a08');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        const bloomRadius = Math.max(canvasWidth, canvasHeight) * 0.48;
+        const sunBloom = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, bloomRadius);
+        sunBloom.addColorStop(0, `rgba(240, 215, 140, ${0.42 + zenith * 0.22})`);
+        sunBloom.addColorStop(0.32, `rgba(212, 175, 55, ${0.22 + zenith * 0.14})`);
+        sunBloom.addColorStop(1, 'rgba(7, 7, 8, 0)');
+        ctx.fillStyle = sunBloom;
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        const horizonY = canvasHeight * 0.62;
+        ctx.strokeStyle = 'rgba(240, 215, 140, 0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        ctx.lineTo(canvasWidth, horizonY);
+        ctx.stroke();
+
+        const roofLeftX = canvasWidth * 0.22 + state.pointerOffsetX * 10;
+        const roofRightX = canvasWidth * 0.97 + state.pointerOffsetX * 10;
+        const roofTopY = canvasHeight * 0.50;
+        const roofBottomY = canvasHeight * 0.94;
+
+        ctx.fillStyle = '#151419';
+        ctx.strokeStyle = 'rgba(240, 215, 140, 0.52)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(roofLeftX, roofBottomY);
+        ctx.lineTo(roofLeftX + canvasWidth * 0.18, roofTopY);
+        ctx.lineTo(roofRightX, roofTopY);
+        ctx.lineTo(roofRightX - canvasWidth * 0.08, roofBottomY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        const rows = 4;
+        const cols = 6;
+        const sweepPhase = ((timeMs * 0.00018) + t) % 1;
+
+        for (let r = 0; r < rows; r++) {
+          const v0 = r / rows;
+          const v1 = (r + 0.85) / rows;
+          const yRowTop = roofTopY + 18 + v0 * (roofBottomY - roofTopY - 38);
+          const yRowBot = roofTopY + 18 + v1 * (roofBottomY - roofTopY - 38);
+          const xRowStartTop = (roofLeftX + canvasWidth * 0.18) * (1 - v0 * 0.72) + roofLeftX * (v0 * 0.72) + 24;
+          const xRowEndTop = roofRightX - 24;
+
+          for (let c = 0; c < cols; c++) {
+            const u0 = c / cols;
+            const u1 = (c + 0.91) / cols;
+            const x0 = xRowStartTop + u0 * (xRowEndTop - xRowStartTop);
+            const x1 = xRowStartTop + u1 * (xRowEndTop - xRowStartTop);
+
+            const panelGrad = ctx.createLinearGradient(x0, yRowTop, x1, yRowBot);
+            panelGrad.addColorStop(0, '#26231a');
+            panelGrad.addColorStop(0.5, '#14141a');
+            panelGrad.addColorStop(1, '#241e11');
+
+            ctx.fillStyle = panelGrad;
+            ctx.strokeStyle = 'rgba(240, 215, 140, 0.62)';
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            ctx.moveTo(x0, yRowTop);
+            ctx.lineTo(x1, yRowTop);
+            ctx.lineTo(x1 - 8, yRowBot);
+            ctx.lineTo(x0 - 8, yRowBot);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(240, 215, 140, 0.28)';
+            ctx.lineWidth = 0.85;
+            const midX0 = (x0 + x1) * 0.5;
+            const midX1 = midX0 - 8;
+            ctx.beginPath();
+            ctx.moveTo(midX0, yRowTop);
+            ctx.lineTo(midX1, yRowBot);
+            ctx.stroke();
+
+            const cellCenterX = (x0 + x1) * 0.5;
+            const normX = cellCenterX / Math.max(1, canvasWidth);
+            const distFromSweep = Math.abs(normX - sweepPhase);
+            if (distFromSweep < 0.16) {
+              const glowAlpha = (1 - distFromSweep / 0.16) * (0.22 + zenith * 0.22);
+              ctx.fillStyle = `rgba(240, 215, 140, ${glowAlpha.toFixed(3)})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        ctx.strokeStyle = `rgba(240, 215, 140, ${(0.22 + zenith * 0.22).toFixed(3)})`;
+        ctx.lineWidth = 1.3;
+        for (let i = 0; i < 4; i++) {
+          const targetX = roofLeftX + canvasWidth * (0.28 + i * 0.15);
+          const targetY = roofTopY + 26;
+          ctx.beginPath();
+          ctx.moveTo(sunX, sunY);
+          ctx.lineTo(targetX, targetY);
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(drawSolarBannerScene);
+      }
+
+      function updateSolarTelemetry(percent) {
+        state.sunPercent = Math.max(5, Math.min(95, Number(percent)));
+        const t = state.sunPercent / 100;
+        const zenithProximity = Math.sin(t * Math.PI);
+        const solarAngleDeg = Math.round(14 + zenithProximity * 68);
+        const irradiance = Math.round(310 + zenithProximity * 725);
+        const cellEff = (20.4 + zenithProximity * 2.4).toFixed(1);
+        const liveKw = (1.85 + zenithProximity * 7.65).toFixed(2);
+
+        const hourFloat = 7 + t * 11;
+        const hrs = Math.floor(hourFloat);
+        const mins = Math.round((hourFloat - hrs) * 60);
+
+        document.getElementById('hudAngleVal').textContent = `${solarAngleDeg}°`;
+        document.getElementById('hudIrradianceVal').textContent = `${irradiance} W/m²`;
+        document.getElementById('hudEffVal').textContent = `${cellEff}% EFICIENCIA`;
+        document.getElementById('liveWattageOutput').textContent = `${liveKw} kW`;
+        document.getElementById('hudTimeDisplay').textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')} HRS`;
+        document.getElementById('azimuthPercentLabel').textContent =
+          zenithProximity > 0.85 ? `${state.sunPercent}% CENIT` : `${state.sunPercent}% TRAYECTORIA`;
+
+        const angleRad = Math.PI * (1 - t);
+        const sunX = 320 + 205 * Math.cos(angleRad);
+        const sunY = 205 - 140 * Math.sin(angleRad);
+
+        const sunOrb = document.getElementById('sunOrbGroup');
+        if (sunOrb) {
+          sunOrb.setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
+        }
+
+        const raysGroup = document.getElementById('solarRaysGroup');
+        if (raysGroup) {
+          const targets = [
+            { x: 249, y: 211 },
+            { x: 307, y: 233 },
+            { x: 347, y: 211 },
+            { x: 400, y: 231 }
+          ];
+          raysGroup.innerHTML = targets.map(pt =>
+            `<line x1="${sunX.toFixed(1)}" y1="${sunY.toFixed(1)}" x2="${pt.x}" y2="${pt.y}" stroke="url(#goldRayGrad)" stroke-width="1.5" stroke-dasharray="5 4" />`
+          ).join('');
+        }
+      }
+
+      function initSolarControls() {
+        const slider = document.getElementById('sunAngleSlider');
+        const banner = document.getElementById('monumentalHeroBanner');
+
+        slider.addEventListener('input', (e) => {
+          updateSolarTelemetry(e.target.value);
+        });
+
+        banner.addEventListener('mousemove', (e) => {
+          const rect = banner.getBoundingClientRect();
+          state.pointerOffsetX = ((e.clientX - rect.left) / rect.width) - 0.5;
+          state.pointerOffsetY = ((e.clientY - rect.top) / rect.height) - 0.5;
+        });
+
+        banner.addEventListener('mouseleave', () => {
+          state.pointerOffsetX = 0;
+          state.pointerOffsetY = 0;
+        });
+
+        window.addEventListener('resize', resizeHeroCanvas);
+        resizeHeroCanvas();
+        updateSolarTelemetry(state.sunPercent);
+        requestAnimationFrame(drawSolarBannerScene);
+      }
+
+      function addToCart(sku, name, price, qty = 1) {
+        if (state.cart.has(sku)) {
+          state.cart.get(sku).qty += qty;
+        } else {
+          state.cart.set(sku, { sku, name, price, qty });
+        }
+        updateCartUI();
+        showToast(`Agregado: ${name}`);
+      }
+
+      function updateCartQuantity(sku, delta) {
+        if (!state.cart.has(sku)) return;
+        const item = state.cart.get(sku);
+        item.qty += delta;
+        if (item.qty <= 0) {
+          state.cart.delete(sku);
+        }
+        updateCartUI();
+      }
+
+      function getCartTotals() {
+        let count = 0;
+        let subtotal = 0;
+        state.cart.forEach(item => {
+          count += item.qty;
+          subtotal += item.price * item.qty;
+        });
+        const iva = subtotal * 0.16;
+        const total = subtotal + iva;
+        return { count, subtotal, iva, total };
+      }
+
+      function updateCartUI() {
+        const { count, subtotal, iva, total } = getCartTotals();
+        document.getElementById('cartCountBadge').textContent = count;
+
+        const drawerBody = document.getElementById('cartDrawerBody');
+        if (state.cart.size === 0) {
+          drawerBody.innerHTML = `
+            <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+              <i class="fa-solid fa-layer-group" style="font-size: 1.8rem; color: var(--gold); margin-bottom: 0.9rem;"></i>
+              <p style="font-size: 0.88rem;">Tu lista de cotización está vacía. Selecciona equipos en Productos, servicios o transfiere tu cálculo CFE.</p>
+            </div>
+          `;
+        } else {
+          drawerBody.innerHTML = Array.from(state.cart.values()).map(item => `
+            <div class="cart-item-row">
+              <div class="cart-item-top">
+                <div>
+                  <span class="mono" style="font-size: 0.64rem; color: var(--gold);">${item.sku}</span>
+                  <div style="font-weight: 600; font-size: 0.88rem;">${item.name}</div>
+                </div>
+                <button type="button" data-remove-sku="${item.sku}" style="background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Eliminar partida">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+              <div class="cart-item-controls">
+                <div class="qty-stepper">
+                  <button type="button" data-step-sku="${item.sku}" data-delta="-1">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-step-sku="${item.sku}" data-delta="1">+</button>
+                </div>
+                <span class="mono" style="font-size: 0.84rem; color: var(--gold-bright); font-weight: 600;">
+                  ${formatMXN(item.price * item.qty)}
+                </span>
+              </div>
+            </div>
+          `).join('');
+
+          drawerBody.querySelectorAll('[data-step-sku]').forEach(btn => {
+            btn.addEventListener('click', () => updateCartQuantity(btn.dataset.stepSku, Number(btn.dataset.delta)));
+          });
+
+          drawerBody.querySelectorAll('[data-remove-sku]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.cart.delete(btn.dataset.removeSku);
+              updateCartUI();
+            });
+          });
+        }
+
+        document.getElementById('drawerSubtotal').textContent = formatMXN(subtotal);
+        document.getElementById('drawerIva').textContent = formatMXN(iva);
+        document.getElementById('drawerTotal').textContent = formatMXN(total);
+
+        if (state.activeRoute === 'cotizar') {
+          renderQuotePageItems();
+        }
+      }
+
+      function renderQuotePageItems() {
+        const container = document.getElementById('quotePageItemsContainer');
+        const { subtotal, iva, total } = getCartTotals();
+
+        if (state.cart.size === 0) {
+          container.innerHTML = `
+            <div class="quote-summary-box" style="margin-bottom: 0; color: var(--text-muted); font-size: 0.88rem;">
+              No hay partidas agregadas. Puedes enviar tu solicitud directa o seleccionar equipos y servicios.
+            </div>
+          `;
+        } else {
+          container.innerHTML = Array.from(state.cart.values()).map(item => `
+            <div class="cart-item-row">
+              <div class="cart-item-top">
+                <div>
+                  <span class="mono" style="font-size: 0.64rem; color: var(--gold);">${item.sku}</span>
+                  <div style="font-weight: 600; font-size: 0.92rem;">${item.name}</div>
+                </div>
+                <span class="mono" style="color: var(--gold-bright); font-weight: 600;">${formatMXN(item.price * item.qty)}</span>
+              </div>
+              <div class="cart-item-controls">
+                <div class="qty-stepper">
+                  <button type="button" data-qpage-sku="${item.sku}" data-delta="-1">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-qpage-sku="${item.sku}" data-delta="1">+</button>
+                </div>
+                <span class="mono" style="font-size: 0.7rem; color: var(--text-muted);">P.U. ${formatMXN(item.price)}</span>
+              </div>
+            </div>
+          `).join('');
+
+          container.querySelectorAll('[data-qpage-sku]').forEach(btn => {
+            btn.addEventListener('click', () => updateCartQuantity(btn.dataset.qpageSku, Number(btn.dataset.delta)));
+          });
+        }
+
+        document.getElementById('quoteSubtotalDisplay').textContent = formatMXN(subtotal);
+        document.getElementById('quoteIvaDisplay').textContent = formatMXN(iva);
+        document.getElementById('quoteGrandTotalDisplay').textContent = formatMXN(total);
+      }
+
+      function initCartDrawer() {
+        const drawer = document.getElementById('cartDrawer');
+        const backdrop = document.getElementById('cartBackdrop');
+
+        function openCart() {
+          drawer.classList.add('open');
+          backdrop.classList.add('open');
+        }
+
+        function closeCart() {
+          drawer.classList.remove('open');
+          backdrop.classList.remove('open');
+        }
+
+        document.getElementById('openCartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        backdrop.addEventListener('click', closeCart);
+
+        document.getElementById('proceedToQuoteBtn').addEventListener('click', () => {
+          closeCart();
+          history.pushState(null, '', '#cotizar');
+          navigateToRoute('cotizar');
+        });
+
+        updateCartUI();
+      }
+
+      function initProductsCatalog() {
+        const grid = document.getElementById('productsCatalogGrid');
+        grid.innerHTML = PRODUCTS_DATA.map(prod => `
+          <article class="hw-card" data-category="${prod.category}" data-card-sku="${prod.sku}">
+            <div class="hw-card-top">
+              <span class="hw-badge">${prod.badge}</span>
+              <span class="hw-sku">${prod.sku}</span>
+            </div>
+            <div class="hw-vector-stage">
+              <span class="stock-pill"><span class="status-hairline" style="width:5px;height:5px;"></span>${prod.stock}</span>
+              ${prod.svg}
+            </div>
+            <div class="hw-body">
+              <div>
+                <h3 class="hw-title">${prod.title}</h3>
+                <p class="hw-desc">${prod.desc}</p>
+                <div class="hw-specs">
+                  ${prod.specs.map(s => `
+                    <div class="spec-item">
+                      <span class="spec-k">${s.k}</span>
+                      <span class="spec-v">${s.v}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="hw-footer">
+                <div class="hw-price">
+                  <small>PRECIO MXN</small>
+                  <span>${formatMXN(prod.price)}</span>
+                </div>
+                <div class="hw-card-actions">
+                  <button type="button" class="btn-spec-view" data-inspect-sku="${prod.sku}" title="Ver ficha técnica completa">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Ficha</span>
+                  </button>
+                  <button type="button" class="btn-add-cart" data-prod-sku="${prod.sku}">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Agregar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        const productModalBackdrop = document.getElementById('productModalBackdrop');
+        const productModalBody = document.getElementById('modalProductBody');
+
+        function openProductModal(sku) {
+          const product = PRODUCTS_DATA.find(p => p.sku === sku);
+          if (!product) return;
+          let modalQty = 1;
+
+          document.getElementById('modalProductTitle').textContent = product.title;
+          productModalBody.innerHTML = `
+            <div class="product-modal-grid" style="margin-bottom: 1.5rem;">
+              <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="background: var(--bg-void); border: 1px solid var(--border); padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 190px; position: relative;">
+                  <span class="hw-badge" style="position: absolute; top: 0.75rem; left: 0.75rem;">${product.badge}</span>
+                  <span class="stock-pill">${product.stock}</span>
+                  ${product.svg}
+                </div>
+
+                <div class="quote-summary-box" style="margin-bottom: 0;">
+                  <div class="quote-summary-header">
+                    <span>IDENTIFICACIÓN</span>
+                    <span>${product.sku}</span>
+                  </div>
+                  <p class="mono" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">${product.manufacturer}</p>
+                  <p style="font-size: 0.88rem; color: var(--text-main);">${product.desc}</p>
+                </div>
+
+                <div class="quote-summary-box" style="margin-bottom: 0;">
+                  <div class="quote-summary-header"><span>DESTACADOS DE INGENIERÍA</span></div>
+                  <ul class="service-checklist" style="border-top: none; padding-top: 0; margin-bottom: 0;">
+                    ${product.highlights.map(item => `<li><i class="fa-solid fa-check"></i><span>${item}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <table class="datasheet-table">
+                  <tbody>
+                    ${product.datasheet.map(row => `
+                      <tr>
+                        <td>${row[0]}</td>
+                        <td>${row[1]}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+
+                <div class="quote-summary-box" style="margin-bottom: 1.25rem;">
+                  <div class="quote-summary-header"><span>COMPATIBILIDAD DE SISTEMA</span></div>
+                  <p style="font-size: 0.84rem; color: var(--text-muted);">${product.compatibility}</p>
+                </div>
+
+                <div style="background: var(--bg-void); border: 1px solid var(--border-strong); padding: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+                  <div>
+                    <span class="mono" style="font-size: 0.64rem; color: var(--text-muted); display: block;">PRECIO UNITARIO</span>
+                    <strong style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; color: var(--gold-bright);">${formatMXN(product.price)}</strong>
+                  </div>
+
+                  <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div class="qty-stepper">
+                      <button type="button" id="modalQtyMinus">-</button>
+                      <span id="modalQtyValue">1</span>
+                      <button type="button" id="modalQtyPlus">+</button>
+                    </div>
+                    <button type="button" id="modalAddProductBtn" class="btn-primary">
+                      <i class="fa-solid fa-plus"></i>
+                      <span>Agregar al Expediente</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const qtyValEl = document.getElementById('modalQtyValue');
+          document.getElementById('modalQtyMinus').addEventListener('click', () => {
+            modalQty = Math.max(1, modalQty - 1);
+            qtyValEl.textContent = modalQty;
+          });
+          document.getElementById('modalQtyPlus').addEventListener('click', () => {
+            modalQty += 1;
+            qtyValEl.textContent = modalQty;
+          });
+          document.getElementById('modalAddProductBtn').addEventListener('click', () => {
+            addToCart(product.sku, product.title, product.price, modalQty);
+            productModalBackdrop.classList.remove('open');
+          });
+
+          productModalBackdrop.classList.add('open');
+        }
+
+        grid.querySelectorAll('.hw-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-prod-sku]')) return;
+            openProductModal(card.dataset.cardSku);
+          });
+        });
+
+        grid.querySelectorAll('[data-inspect-sku]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openProductModal(btn.dataset.inspectSku);
+          });
+        });
+
+        grid.querySelectorAll('[data-prod-sku]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const product = PRODUCTS_DATA.find(p => p.sku === btn.dataset.prodSku);
+            if (product) addToCart(product.sku, product.title, product.price, 1);
+          });
+        });
+
+        document.getElementById('closeProductModalBtn').addEventListener('click', () => {
+          productModalBackdrop.classList.remove('open');
+        });
+        productModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === productModalBackdrop) productModalBackdrop.classList.remove('open');
+        });
+
+        const tabs = document.querySelectorAll('#productFilterTabs .filter-tab');
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            grid.querySelectorAll('.hw-card').forEach(card => {
+              card.classList.toggle('hidden-card', filter !== 'all' && card.dataset.category !== filter);
+            });
+          });
+        });
+      }
+
+      function initServicesButtons() {
+        document.querySelectorAll('.add-service-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            addToCart(btn.dataset.sku, btn.dataset.name, Number(btn.dataset.price), 1);
+          });
+        });
+      }
+
+      function initProjectsPortfolio() {
+        const grid = document.getElementById('projectsPortfolioGrid');
+        grid.innerHTML = PROJECTS_DATA.map(prj => `
+          <article class="project-card" data-sector="${prj.sector}">
+            <div class="project-blueprint-box">
+              <span class="stock-pill" style="left: 0.8rem; right: auto;">${prj.id}</span>
+              ${prj.svg}
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta">
+                  <span>${prj.sectorLabel}</span>
+                  <span>${prj.kwp}</span>
+                </div>
+                <h3 class="project-name">${prj.title}</h3>
+                <p class="project-detail">${prj.summary}</p>
+              </div>
+              <div>
+                <div class="project-kpi-bar">
+                  <span style="color: var(--text-muted);">${prj.kpiLabel}</span>
+                  <span style="color: var(--gold-bright); font-weight: 600;">${prj.kpiValue}</span>
+                </div>
+                <button type="button" class="btn-secondary inspect-project-btn" data-prj-id="${prj.id}" style="width: 100%;">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span>Ver Detalle Técnico</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        const modalBackdrop = document.getElementById('projectModalBackdrop');
+        const modalBody = document.getElementById('modalProjectBody');
+
+        grid.querySelectorAll('.inspect-project-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const project = PROJECTS_DATA.find(p => p.id === btn.dataset.prjId);
+            if (!project) return;
+            document.getElementById('modalProjectTitle').textContent = `${project.title} (${project.id})`;
+            modalBody.innerHTML = `
+              <div style="background: var(--bg-void); border: 1px solid var(--border); padding: 1.15rem; margin-bottom: 1.4rem;">
+                ${project.svg}
+              </div>
+              <div class="roi-results-grid" style="margin-bottom: 1.4rem;">
+                <div class="roi-stat-box">
+                  <div class="k">Potencia</div>
+                  <div class="v">${project.kwp}</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="k">${project.kpiLabel}</div>
+                  <div class="v" style="font-size: 0.92rem;">${project.kpiValue}</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="k">CO₂ Evitado</div>
+                  <div class="v" style="font-size: 0.92rem;">${project.co2}</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="k">Norma</div>
+                  <div class="v" style="font-size: 0.92rem;">NOM-001</div>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem;">
+                <div class="quote-summary-box" style="margin-bottom: 0;">
+                  <div class="quote-summary-header"><span>EQUIPAMIENTO</span></div>
+                  <p style="font-size: 0.88rem; color: var(--text-main);">${project.equipment}</p>
+                </div>
+                <div class="quote-summary-box" style="margin-bottom: 0;">
+                  <div class="quote-summary-header"><span>INGENIERÍA</span></div>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">${project.engineering}</p>
+                </div>
+              </div>
+              <button type="button" id="modalQuoteSimilarBtn" class="btn-primary" style="width: 100%;">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Cotizar Sistema Similar (${project.kwp})</span>
+              </button>
+            `;
+
+            document.getElementById('modalQuoteSimilarBtn').addEventListener('click', () => {
+              modalBackdrop.classList.remove('open');
+              addToCart(`REF-${project.id}`, `Referencia ${project.title} (${project.kwp})`, 185000, 1);
+              history.pushState(null, '', '#cotizar');
+              navigateToRoute('cotizar');
+            });
+
+            modalBackdrop.classList.add('open');
+          });
+        });
+
+        document.getElementById('closeProjectModalBtn').addEventListener('click', () => {
+          modalBackdrop.classList.remove('open');
+        });
+        modalBackdrop.addEventListener('click', (e) => {
+          if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+        });
+
+        const tabs = document.querySelectorAll('#projectFilterTabs .filter-tab');
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            grid.querySelectorAll('.project-card').forEach(card => {
+              card.classList.toggle('hidden-card', filter !== 'all' && card.dataset.sector !== filter);
+            });
+          });
+        });
+      }
+
+      function updateCfeCalculator() {
+        const bill = state.cfeBill;
+        const hspEfficiency = 5.8 / state.zoneHsp;
+        const panelsNeeded = Math.max(4, Math.ceil((bill / 820) * state.tariffFactor * hspEfficiency));
+        const kwp = panelsNeeded * 0.62;
+        const annualSavings = Math.round(bill * 6 * 0.96);
+        const estCost = Math.round(kwp * 21800);
+        const paybackYears = Math.max(2.1, estCost / Math.max(1, annualSavings));
+        const savings25Yr = Math.round(annualSavings * 25 - estCost);
+        const co2Tons = (kwp * 0.72).toFixed(1);
+
+        state.calcKwp = kwp;
+        state.calcPanels = panelsNeeded;
+        state.calcEstCost = estCost;
+        state.calcCo2 = co2Tons;
+
+        document.getElementById('cfeBillDisplay').textContent = formatMXN(bill);
+        document.getElementById('resKwp').textContent = `${kwp.toFixed(2)} kWp`;
+        document.getElementById('resPanels').textContent = `${panelsNeeded} Paneles`;
+        document.getElementById('resAnnualSavings').textContent = `$${annualSavings.toLocaleString('es-MX')}`;
+        document.getElementById('resPayback').textContent = `${paybackYears.toFixed(1)} Años`;
+        document.getElementById('res25YrSavings').textContent = `AHORRO 25 AÑOS: ${formatMXN(savings25Yr)}`;
+
+        document.getElementById('calcZoneBadge').textContent = `${state.zoneHsp} HSP`;
+        document.getElementById('summaryKwpLine').textContent = `${kwp.toFixed(2)} kWp (${panelsNeeded} paneles)`;
+        document.getElementById('summaryCostLine').textContent = formatMXN(estCost);
+        document.getElementById('summaryCo2Line').textContent = `${co2Tons} Ton / Año`;
+
+        const startX = 36;
+        const endX = 535;
+        const zeroY = 96;
+        const bottomY = 128;
+        const topY = 20;
+
+        const breakevenRatio = Math.min(0.45, Math.max(0.1, paybackYears / 25));
+        const breakevenX = startX + (endX - startX) * breakevenRatio;
+
+        const lineD = `M ${startX} ${bottomY} L ${breakevenX.toFixed(1)} ${zeroY} L ${endX} ${topY}`;
+        const areaD = `${lineD} L ${endX} ${zeroY} L ${breakevenX.toFixed(1)} ${zeroY} Z`;
+
+        document.getElementById('roiLinePath').setAttribute('d', lineD);
+        document.getElementById('roiAreaPath').setAttribute('d', areaD);
+
+        const dot = document.getElementById('roiBreakevenDot');
+        const label = document.getElementById('roiBreakevenLabel');
+        dot.setAttribute('cx', breakevenX.toFixed(1));
+        dot.setAttribute('cy', zeroY);
+        label.setAttribute('x', (breakevenX + 10).toFixed(1));
+        label.setAttribute('y', zeroY - 8);
+        label.textContent = `ROI ${paybackYears.toFixed(1)} AÑOS`;
+      }
+
+      function initCfeSimulator() {
+        document.getElementById('cfeBillSlider').addEventListener('input', (e) => {
+          state.cfeBill = Number(e.target.value);
+          updateCfeCalculator();
+        });
+
+        document.querySelectorAll('#tariffSelector .tariff-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#tariffSelector .tariff-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.tariffFactor = Number(btn.dataset.factor);
+            state.tariffName = btn.dataset.tariff;
+            updateCfeCalculator();
+          });
+        });
+
+        document.querySelectorAll('#zoneSelector .tariff-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#zoneSelector .tariff-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.zoneHsp = Number(btn.dataset.hsp);
+            state.zoneName = btn.dataset.zone;
+            updateCfeCalculator();
+          });
+        });
+
+        document.getElementById('transferCalcToQuoteBtn').addEventListener('click', () => {
+          const sku = `SYS-CFE-${state.calcKwp.toFixed(1)}KW`;
+          const label = `Sistema Fotovoltaico ${state.calcKwp.toFixed(2)} kWp (${state.calcPanels} paneles) - ${state.tariffName}`;
+          state.cart.set(sku, { sku, name: label, price: state.calcEstCost, qty: 1 });
+          updateCartUI();
+          history.pushState(null, '', '#cotizar');
+          navigateToRoute('cotizar');
+        });
+
+        updateCfeCalculator();
+      }
+
+      function initQuoteForm() {
+        const form = document.getElementById('quoteForm');
+        const feedback = document.getElementById('quoteFeedback');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('clientName').value.trim();
+          const email = document.getElementById('clientEmail').value.trim();
+          const city = document.getElementById('clientCity').value.trim();
+          const folio = `SLK-${Math.floor(100000 + Math.random() * 900000)}`;
+          const { count, total } = getCartTotals();
+
+          const summaryLine = count > 0
+            ? `Se registraron <strong>${count} partida(s)</strong> por un total estimado de <strong>${formatMXN(total)}</strong> (IVA incluido).`
+            : `Se registró tu solicitud de propuesta solar para <strong>${city}</strong>.`;
+
+          feedback.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem;">
+              <strong style="color: var(--gold-bright); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;">
+                <i class="fa-solid fa-circle-check" style="margin-right: 0.4rem;"></i>FOLIO // ${folio}
+              </strong>
+              <span class="mono" style="font-size: 0.66rem; color: var(--text-muted);">SOLARK.MX</span>
+            </div>
+            <p style="margin-bottom: 0.45rem;">Gracias, <strong>${name}</strong>. ${summaryLine}</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem;">
+              Enviaremos los detalles técnicos a <strong>${email}</strong>.
+            </p>
+          `;
+          feedback.classList.add('visible');
+          showToast(`Solicitud registrada (${folio})`);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        initMobileMenu();
+        initSolarControls();
+        initProductsCatalog();
+        initServicesButtons();
+        initProjectsPortfolio();
+        initCfeSimulator();
+        initCartDrawer();
+        initQuoteForm();
+        initRouter();
+      });
+    })();
+  </script>
+</body>
+</html>
