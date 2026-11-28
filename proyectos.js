@@ -3,14 +3,14 @@
     {
       id: 'PRJ-BC-01',
       sector: 'residencial',
-      sectorLabel: 'RESIDENCIAL // TIJUANA, B.C.',
+      sectorLabel: 'Residencial, Tijuana, B.C.',
       kwp: '14.88 kWp',
       title: 'Residencia Lomas del Pacífico',
       summary: '24 paneles monocristalinos con rieles coplanares y almacenamiento LiFePO4 de 15.3 kWh en cubierta plana.',
-      kpiLabel: 'AHORRO CFE',
-      kpiValue: '97.5% (-$21,400/BIM)',
-      co2: '10.7 Ton CO₂ / año',
-      equipment: '24x Panel 620W + Inversor Híbrido 15kW + Batería LiFePO4 15.3kWh',
+      kpiLabel: 'Ahorro CFE',
+      kpiValue: '97.5% (-$21,400/bim)',
+      co2: '10.7 Ton CO₂/año',
+      equipment: '24× Panel 620W + Inversor Híbrido 15kW + Batería LiFePO4 15.3kWh',
       engineering: 'Fijación con lastre arquitectónico calculado para viento regional y canalización oculta.',
       svg: `
         <svg viewBox="0 0 320 135" fill="none">
@@ -24,14 +24,14 @@
     {
       id: 'PRJ-NL-02',
       sector: 'comercial',
-      sectorLabel: 'COMERCIAL // MONTERREY, N.L.',
+      sectorLabel: 'Comercial, Monterrey, N.L.',
       kwp: '148.8 kWp',
       title: 'Centro Logístico Apodaca',
       summary: '240 módulos bifaciales sobre cubierta engargolada con inversores trifásicos y limpieza programada.',
-      kpiLabel: 'RETORNO',
-      kpiValue: '2.6 AÑOS',
-      co2: '107.1 Ton CO₂ / año',
-      equipment: '240x Panel Bifacial 620W + 3x Inversor Trifásico 50kW',
+      kpiLabel: 'Retorno',
+      kpiValue: '2.6 años',
+      co2: '107.1 Ton CO₂/año',
+      equipment: '240× Panel Bifacial 620W + 3× Inversor Trifásico 50kW',
       engineering: 'Montaje sin perforación en lámina KR-18 con clips de aluminio y acero inoxidable.',
       svg: `
         <svg viewBox="0 0 320 135" fill="none">
@@ -45,14 +45,14 @@
     {
       id: 'PRJ-JAL-03',
       sector: 'agroindustrial',
-      sectorLabel: 'AGROINDUSTRIAL // ZAPOPAN, JAL.',
+      sectorLabel: 'Agroindustrial, Zapopan, Jal.',
       kwp: '86.8 kWp',
       title: 'Planta de Conservación Los Altos',
       summary: '140 paneles orientados al sur para soporte de refrigeración y bombeo en tarifa industrial.',
-      kpiLabel: 'AHORRO ANUAL',
+      kpiLabel: 'Ahorro anual',
       kpiValue: '$694,000 MXN',
-      co2: '62.5 Ton CO₂ / año',
-      equipment: '140x Panel N-Type 620W + 2x Inversor Trifásico 40kW',
+      co2: '62.5 Ton CO₂/año',
+      equipment: '140× Panel N-Type 620W + 2× Inversor Trifásico 40kW',
       engineering: 'Estructura inclinada a 21° con protecciones contra sobretensión y monitoreo continuo.',
       svg: `
         <svg viewBox="0 0 320 135" fill="none">
@@ -73,7 +73,7 @@
           <div class="container">
             <div class="section-header">
               <div>
-                <h2 class="section-title">Obras y Despliegues Fotovoltaicos</h2>
+                <h2 class="section-title">Obras y despliegues fotovoltaicos</h2>
               </div>
               <p class="section-desc">
                 Filtra por sector y abre el inspector de cada proyecto para revisar su elevación vectorial, configuración de hardware y ahorro estimado.
@@ -91,7 +91,7 @@
               ${PROJECTS_DATA.map(prj => `
                 <article class="project-card" data-sector="${prj.sector}">
                   <div class="project-blueprint-box">
-                    <span class="stock-pill" style="left: 0.8rem; right: auto;">${prj.id}</span>
+                    <span class="stock-pill mono-code" style="left: 0.8rem; right: auto;">${prj.id}</span>
                     ${prj.svg}
                   </div>
                   <div class="project-body">
@@ -108,9 +108,9 @@
                         <span style="color: var(--text-muted);">${prj.kpiLabel}</span>
                         <span style="color: var(--gold-bright); font-weight: 600;">${prj.kpiValue}</span>
                       </div>
-                      <button type="button" class="btn-secondary inspect-project-btn" data-prj-id="${prj.id}" style="width: 100%;">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span>Ver Detalle Técnico</span>
+                      <button type="button" class="btn-secondary inspect-project-btn btn-block" data-prj-id="${prj.id}">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <span>Ver detalle técnico</span>
                       </button>
                     </div>
                   </div>
@@ -142,30 +142,29 @@
               </div>
               <div class="roi-stat-box">
                 <div class="k">${project.kpiLabel}</div>
-                <div class="v" style="font-size: 0.92rem;">${project.kpiValue}</div>
+                <div class="v" style="font-size: 1.15rem;">${project.kpiValue}</div>
               </div>
               <div class="roi-stat-box">
-                <div class="k">CO₂ Evitado</div>
-                <div class="v" style="font-size: 0.92rem;">${project.co2}</div>
+                <div class="k">CO₂ evitado</div>
+                <div class="v" style="font-size: 1.15rem;">${project.co2}</div>
               </div>
               <div class="roi-stat-box">
                 <div class="k">Norma</div>
-                <div class="v" style="font-size: 0.92rem;">NOM-001</div>
+                <div class="v" style="font-size: 1.15rem;">NOM-001</div>
               </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem;">
-              <div class="quote-summary-box" style="margin-bottom: 0;">
-                <div class="quote-summary-header"><span>EQUIPAMIENTO</span></div>
-                <p style="font-size: 0.88rem; color: var(--text-main);">${project.equipment}</p>
+            <div class="summary-list">
+              <div class="summary-row">
+                <span>Equipamiento</span>
+                <strong style="color: var(--text-main); text-align: right;">${project.equipment}</strong>
               </div>
-              <div class="quote-summary-box" style="margin-bottom: 0;">
-                <div class="quote-summary-header"><span>INGENIERÍA</span></div>
-                <p style="font-size: 0.88rem; color: var(--text-muted);">${project.engineering}</p>
+              <div class="summary-row">
+                <span>Ingeniería</span>
+                <span style="color: var(--text-muted); text-align: right;">${project.engineering}</span>
               </div>
             </div>
-            <button type="button" id="modalQuoteSimilarBtn" class="btn-primary" style="width: 100%;">
-              <i class="fa-solid fa-file-signature"></i>
-              <span>Cotizar Sistema Similar (${project.kwp})</span>
+            <button type="button" id="modalQuoteSimilarBtn" class="btn-primary btn-block">
+              <span>Cotizar sistema similar (${project.kwp})</span>
             </button>
           `;
 

@@ -5,7 +5,7 @@ function renderQuotePageItems() {
 
   if (state.cart.size === 0) {
     container.innerHTML = `
-      <div class="quote-summary-box" style="margin-bottom: 0; color: var(--text-muted); font-size: 0.88rem;">
+      <div style="border-top: 1px solid var(--border); padding: 1rem 0; color: var(--text-muted); font-size: 0.88rem;">
         No hay partidas agregadas. Puedes enviar tu solicitud directa o seleccionar equipos y servicios.
       </div>
     `;
@@ -14,18 +14,18 @@ function renderQuotePageItems() {
       <div class="cart-item-row">
         <div class="cart-item-top">
           <div>
-            <span class="mono" style="font-size: 0.64rem; color: var(--gold);">${item.sku}</span>
+            <span class="mono-code" style="font-size: 0.72rem; color: var(--gold);">${item.sku}</span>
             <div style="font-weight: 600; font-size: 0.92rem;">${item.name}</div>
           </div>
-          <span class="mono" style="color: var(--gold-bright); font-weight: 600;">${formatMXN(item.price * item.qty)}</span>
+          <span style="color: var(--gold-bright); font-weight: 600;">${formatMXN(item.price * item.qty)}</span>
         </div>
         <div class="cart-item-controls">
           <div class="qty-stepper">
-            <button type="button" data-qpage-sku="${item.sku}" data-delta="-1">-</button>
+            <button type="button" data-qpage-sku="${item.sku}" data-delta="-1" aria-label="Disminuir cantidad">-</button>
             <span>${item.qty}</span>
-            <button type="button" data-qpage-sku="${item.sku}" data-delta="1">+</button>
+            <button type="button" data-qpage-sku="${item.sku}" data-delta="1" aria-label="Aumentar cantidad">+</button>
           </div>
-          <span class="mono" style="font-size: 0.7rem; color: var(--text-muted);">P.U. ${formatMXN(item.price)}</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">P.U. ${formatMXN(item.price)}</span>
         </div>
       </div>
     `).join('');
@@ -48,7 +48,7 @@ function renderQuotePageItems() {
           <div class="container">
             <div class="section-header">
               <div>
-                <h2 class="section-title">Expediente Técnico y Propuesta</h2>
+                <h2 class="section-title">Expediente técnico y propuesta</h2>
               </div>
               <p class="section-desc">
                 Revisa tus equipos, servicios, pólizas o cálculos CFE seleccionados y envía tus datos para emitir la cotización.
@@ -58,18 +58,17 @@ function renderQuotePageItems() {
             <div class="simulator-layout">
               <div class="calc-panel">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
-                  <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 700;">Partidas Seleccionadas</h3>
-                  <a href="#productos" data-route="productos" class="btn-secondary" style="padding: 0.55rem 0.95rem; font-size: 0.76rem;">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>Agregar Equipos</span>
+                  <h3 class="card-title-md">Partidas seleccionadas</h3>
+                  <a href="#productos" data-route="productos" class="btn-secondary btn-compact">
+                    <span>Agregar equipos</span>
                   </a>
                 </div>
 
-                <div id="quotePageItemsContainer" style="display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.4rem;"></div>
+                <div id="quotePageItemsContainer" style="display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.35rem;"></div>
 
-                <div class="quote-summary-box" style="margin-bottom: 0;">
+                <div style="border-top: 1px solid var(--border); padding-top: 0.9rem;">
                   <div class="totals-line">
-                    <span>SUBTOTAL</span>
+                    <span>Subtotal</span>
                     <span id="quoteSubtotalDisplay">$0 MXN</span>
                   </div>
                   <div class="totals-line">
@@ -77,23 +76,23 @@ function renderQuotePageItems() {
                     <span id="quoteIvaDisplay">$0 MXN</span>
                   </div>
                   <div class="totals-line grand" style="margin-bottom: 0;">
-                    <span>TOTAL ESTIMADO</span>
+                    <span>Total estimado</span>
                     <span id="quoteGrandTotalDisplay">$0 MXN</span>
                   </div>
                 </div>
               </div>
 
               <div class="quote-panel">
-                <h3 style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.2rem;">Enviar Solicitud</h3>
+                <h3 class="card-title-md" style="margin-bottom: 1.15rem;">Enviar solicitud</h3>
 
                 <form id="quoteForm">
                   <div class="form-field">
-                    <label for="clientName">Nombre Completo o Empresa</label>
+                    <label for="clientName">Nombre completo o empresa</label>
                     <input type="text" id="clientName" class="form-input" placeholder="Ej. Carlos Navarro" required>
                   </div>
 
                   <div class="form-field">
-                    <label for="clientEmail">Correo Electrónico</label>
+                    <label for="clientEmail">Correo electrónico</label>
                     <input type="email" id="clientEmail" class="form-input" placeholder="contacto@solark.mx" required>
                   </div>
 
@@ -103,18 +102,17 @@ function renderQuotePageItems() {
                   </div>
 
                   <div class="form-field">
-                    <label for="clientCity">Ciudad y Estado</label>
+                    <label for="clientCity">Ciudad y estado</label>
                     <input type="text" id="clientCity" class="form-input" placeholder="Ej. Tijuana, B.C." required>
                   </div>
 
                   <div class="form-field">
-                    <label for="clientNotes">Notas del Proyecto o Cubierta</label>
+                    <label for="clientNotes">Notas del proyecto o cubierta</label>
                     <input type="text" id="clientNotes" class="form-input" placeholder="Tipo de techo, consumo o servicio requerido">
                   </div>
 
-                  <button type="submit" class="btn-primary" style="width: 100%; padding: 0.95rem;">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Solicitar Cotización Formal</span>
+                  <button type="submit" class="btn-primary btn-block" style="padding: 0.92rem;">
+                    <span>Solicitar cotización formal</span>
                   </button>
                 </form>
 
@@ -145,13 +143,13 @@ function renderQuotePageItems() {
 
         feedback.innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem;">
-            <strong style="color: var(--gold-bright); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;">
-              <i class="fa-solid fa-circle-check" style="margin-right: 0.4rem;"></i>FOLIO // ${folio}
+            <strong class="mono-code" style="color: var(--gold-bright); font-size: 0.78rem;">
+              <i class="fa-solid fa-circle-check" style="margin-right: 0.4rem;" aria-hidden="true"></i>Folio ${folio}
             </strong>
-            <span class="mono" style="font-size: 0.66rem; color: var(--text-muted);">SOLARK.MX</span>
+            <span style="font-size: 0.76rem; color: var(--grid-teal);">SolarK</span>
           </div>
           <p style="margin-bottom: 0.45rem;">Gracias, <strong>${name}</strong>. ${summaryLine}</p>
-          <p style="color: var(--text-muted); font-size: 0.8rem;">
+          <p style="color: var(--text-muted); font-size: 0.84rem;">
             Enviaremos los detalles técnicos a <strong>${email}</strong>.
           </p>
         `;

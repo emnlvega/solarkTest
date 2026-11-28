@@ -38,33 +38,8 @@ function showToast(message) {
   }, 2600);
 }
 
-function observeReveals() {
-  const items = document.querySelectorAll('.reveal-item');
-  if (!items.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(el => el.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.05 });
-
-  items.forEach(el => {
-    el.classList.remove('is-visible');
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      el.classList.add('is-visible');
-    } else {
-      observer.observe(el);
-    }
-  });
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function bindRouteLinks(root = document) {
@@ -107,8 +82,7 @@ function navigateToRoute(routeKey) {
     mobileDrawer.classList.remove('open');
   }
 
-  observeReveals();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
 function initRouter() {
@@ -174,7 +148,7 @@ function updateCartUI() {
     if (state.cart.size === 0) {
       drawerBody.innerHTML = `
         <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          <i class="fa-solid fa-layer-group" style="font-size: 1.8rem; color: var(--gold); margin-bottom: 0.9rem;"></i>
+          <i class="fa-solid fa-layer-group" style="font-size: 1.75rem; color: var(--gold); margin-bottom: 0.9rem;" aria-hidden="true"></i>
           <p style="font-size: 0.88rem;">Tu lista de cotización está vacía. Selecciona equipos en Productos, servicios o transfiere tu cálculo CFE.</p>
         </div>
       `;
@@ -183,20 +157,20 @@ function updateCartUI() {
         <div class="cart-item-row">
           <div class="cart-item-top">
             <div>
-              <span class="mono" style="font-size: 0.64rem; color: var(--gold);">${item.sku}</span>
+              <span class="mono-code" style="font-size: 0.72rem; color: var(--gold);">${item.sku}</span>
               <div style="font-weight: 600; font-size: 0.88rem;">${item.name}</div>
             </div>
             <button type="button" data-remove-sku="${item.sku}" style="background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Eliminar partida">
-              <i class="fa-solid fa-trash-can"></i>
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
             </button>
           </div>
           <div class="cart-item-controls">
             <div class="qty-stepper">
-              <button type="button" data-step-sku="${item.sku}" data-delta="-1">-</button>
+              <button type="button" data-step-sku="${item.sku}" data-delta="-1" aria-label="Disminuir cantidad">-</button>
               <span>${item.qty}</span>
-              <button type="button" data-step-sku="${item.sku}" data-delta="1">+</button>
+              <button type="button" data-step-sku="${item.sku}" data-delta="1" aria-label="Aumentar cantidad">+</button>
             </div>
-            <span class="mono" style="font-size: 0.84rem; color: var(--gold-bright); font-weight: 600;">
+            <span style="font-size: 0.86rem; color: var(--gold-bright); font-weight: 600;">
               ${formatMXN(item.price * item.qty)}
             </span>
           </div>
@@ -276,7 +250,20 @@ function initModals() {
   }
 }
 
+function initPinnedHeaderScroll() {
+  const navbar = document.querySelector('.navbar');
+  if (!navbar) return;
+
+  const updateScrollState = () => {
+    navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  initPinnedHeaderScroll();
   initMobileMenu();
   initCartDrawer();
   initModals();
