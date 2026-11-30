@@ -57,14 +57,6 @@
     ctx.fillStyle = sunBloom;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-    const horizonY = canvasHeight * 0.62;
-    ctx.strokeStyle = 'rgba(240, 215, 140, 0.24)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, horizonY);
-    ctx.lineTo(canvasWidth, horizonY);
-    ctx.stroke();
-
     const roofLeftX = canvasWidth * 0.22 + (appState.pointerOffsetX || 0) * 10;
     const roofRightX = canvasWidth * 0.97 + (appState.pointerOffsetX || 0) * 10;
     const roofTopY = canvasHeight * 0.50;
@@ -91,8 +83,8 @@
       const v1 = (r + 0.85) / rows;
       const yRowTop = roofTopY + 18 + v0 * (roofBottomY - roofTopY - 38);
       const yRowBot = roofTopY + 18 + v1 * (roofBottomY - roofTopY - 38);
-      const xRowStartTop = (roofLeftX + canvasWidth * 0.18) * (1 - v0 * 0.72) + roofLeftX * (v0 * 0.72) + 24;
-      const xRowEndTop = roofRightX - 24;
+      const xRowStartTop = (roofLeftX + canvasWidth * 0.18) * (1 - v0 * 0.72) + roofLeftX * (v0 * 0.50);
+      const xRowEndTop = roofRightX - 130;
 
       for (let c = 0; c < cols; c++) {
         const u0 = c / cols;
@@ -233,7 +225,6 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <p class="hero-kicker">Ingeniería fotovoltaica y almacenamiento BESS en México</p>
                 <h1 class="hero-title">Dominio solar en obra y potencia</h1>
 
                 <p class="hero-subtitle">

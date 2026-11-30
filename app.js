@@ -258,7 +258,7 @@ function initPinnedHeaderScroll() {
     navbar.classList.toggle('is-scrolled', window.scrollY > 24);
   };
 
-  window.addEventListener('scroll', updateScrollState, { passive: true });
+  window.addEventListener('scroll', updateScrollState, { passive: false });
   updateScrollState();
 }
 

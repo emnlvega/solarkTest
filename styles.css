@@ -449,10 +449,9 @@ main {
   top: 0;
   left: 0;
   right: 0;
+  background: var(--color-transparent);
   z-index: 100;
-  background: var(--color-navbar-bg);
-  border-bottom: 1px solid var(--border-gold);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+
 }
 
 .navbar.is-scrolled {
@@ -821,11 +820,8 @@ main {
 }
 
 .hero-telemetry-console {
-  background: var(--surface-translucent);
+  background: color-mix(in srgb, var(--bg-surface) 70%, transparent);
   position: relative;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, var(--color-transparent) 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, var(--color-transparent) 1px);
   background-size: 72px 72px;
   z-index: 3;
   border: 1px solid var(--border-gold);
@@ -857,7 +853,7 @@ main {
 }
 
 .console-mini-stat {
-  background: var(--bg-void);
+  background: color-mix(in srgb, var(--bg-surface) 50%, transparent);
   border: 1px solid var(--border);
   padding: 0.65rem 0.7rem;
 }
@@ -889,6 +885,7 @@ main {
   grid-template-columns: repeat(2, 1fr);
   border-top: 1px solid var(--border-gold);
   background: var(--color-hero-spec-bar-bg);
+  background: color-mix(in srgb, var(--bg-surface) 50%, transparent);
 }
 
 @media (min-width: 768px) {
@@ -1109,6 +1106,7 @@ input[type="range"]::-moz-range-thumb {
 
 .schematic-card {
   background: var(--surface-translucent);
+  background: color-mix(in srgb, var(--bg-surface) 50%, transparent);
   border: 1px solid var(--border-gold);
   overflow: hidden;
   display: flex;
@@ -1134,9 +1132,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .schematic-viewport {
-  padding: 1rem;
-  background: var(--bg-void);
-  
+  padding: 1rem; 
 }
 
 #solarSchematicSvg {
@@ -1150,7 +1146,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-gold);
-  background: var(--surface-translucent);
+background: color-mix(in srgb, var(--bg-surface) 50%, transparent);
   margin-bottom: 50px;
 }
 
@@ -1447,6 +1443,11 @@ input[type="range"]::-moz-range-thumb {
   .hardware-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.bess-hero-console {
+  background: var(--surface-translucent);
+  background: color-mix(in srgb, var(--bg-surface) 50%, transparent);
 }
 
 .hw-card {

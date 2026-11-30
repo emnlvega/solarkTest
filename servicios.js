@@ -33,9 +33,9 @@
                   </p>
 
                   <ul class="service-checklist">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Estructura de aluminio anodizado y torque calibrado</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Gestión de contrato y medidor bidireccional CFE</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Tablero de protecciones AC/DC y tierra física</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Estructura de aluminio anodizado y torque calibrado</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Gestión de contrato y medidor bidireccional CFE</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Tablero de protecciones AC/DC y tierra física</span></li>
                   </ul>
                 </div>
 
@@ -63,9 +63,9 @@
                   </p>
 
                   <ul class="service-checklist">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Agua desionizada 000 PPM sin manchas de sarro</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Cepillos suaves de grado fotovoltaico</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Reporte de desempeño previo y posterior</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Agua desionizada 000 PPM sin manchas de sarro</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Cepillos suaves de grado fotovoltaico</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Reporte de desempeño previo y posterior</span></li>
                   </ul>
                 </div>
 
@@ -94,9 +94,9 @@
                   </p>
 
                   <ul class="service-checklist">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Inspección térmica aérea radiométrica</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Pruebas de continuidad, aislamiento y torque</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Dictamen técnico para respaldo de garantía</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Inspección térmica aérea radiométrica</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Pruebas de continuidad, aislamiento y torque</span></li>
+                    <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>Dictamen técnico para respaldo de garantía</span></li>
                   </ul>
                 </div>
 
@@ -120,8 +120,8 @@
                       <div class="plan-price">$7,900 <small>MXN/año</small></div>
                     </div>
                     <ul class="service-checklist">
-                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>2 limpiezas anuales con agua desionizada 000 PPM</span></li>
-                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>1 revisión termográfica y eléctrica anual</span></li>
+                      <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>2 limpiezas anuales con agua desionizada 000 PPM</span></li>
+                      <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>1 revisión termográfica y eléctrica anual</span></li>
                     </ul>
                   </div>
                   <button type="button" class="btn-secondary add-service-btn btn-block" data-sku="POL-RES-12M" data-name="Plan Residencial O&M Anual" data-price="7900">
@@ -139,8 +139,8 @@
                       <div class="plan-price">$24,500 <small>MXN/año</small></div>
                     </div>
                     <ul class="service-checklist">
-                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>4 limpiezas trimestrales de alta eficiencia</span></li>
-                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>2 inspecciones termográficas con dron y reporte técnico</span></li>
+                      <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>4 limpiezas trimestrales de alta eficiencia</span></li>
+                      <li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>2 inspecciones termográficas con dron y reporte técnico</span></li>
                     </ul>
                   </div>
                   <button type="button" class="btn-primary add-service-btn btn-block" data-sku="POL-IND-12M" data-name="Plan Comercial O&M Anual" data-price="24500">

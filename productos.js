@@ -337,7 +337,7 @@
               <div>
                 <div class="summary-section-head"><span>Destacados de ingeniería</span></div>
                 <ul class="service-checklist" style="padding-top: 0.6rem; margin-bottom: 0;">
-                  ${product.highlights.map(item => `<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>${item}</span></li>`).join('')}
+                  ${product.highlights.map(item => `<li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>${item}</span></li>`).join('')}
                 </ul>
               </div>
             </div>

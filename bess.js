@@ -637,11 +637,11 @@
       ? stageTop + stageHeight * 0.72
       : canvasHeight * (isDesktop ? 0.66 : 0.72);
     ctx.strokeStyle = floorLine;
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 0;
     ctx.beginPath();
     ctx.moveTo(0, floorY);
     ctx.lineTo(canvasWidth, floorY);
-    ctx.stroke();
+
 
     const unitCount = 4;
     const unitW = isDesktop
@@ -698,7 +698,7 @@
     const homeLineY = homeY + homeH * 0.45;
 
     ctx.strokeStyle = homeAccent;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(homeX + homeW, homeLineY);
     ctx.lineTo(startX, homeLineY);
@@ -790,8 +790,8 @@
       }
     }
 
-    const busLeft = Math.max(10, startX - 10);
-    const busRight = Math.min(canvasWidth - 10, startX + totalW + 10);
+    const busLeft = Math.max(10, startX - 570);
+    const busRight = Math.min(canvasWidth);
     ctx.strokeStyle = tariff.stateKey === 'charging'
       ? busMainCharge
       : busMainDischarge;
@@ -1182,9 +1182,9 @@
                   </p>
                 </div>
                 <ul class="service-checklist">
-                  <li><i class="fa-solid fa-check"></i><span>Aguanta cargas disparejas</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Prende solo si se va la luz</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Casi no pierde energía y resiste afuera</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Aguanta cargas disparejas</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Prende solo si se va la luz</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Casi no pierde energía y resiste afuera</span></li>
                 </ul>
               </div>
 
@@ -1209,9 +1209,9 @@
                   </p>
                 </div>
                 <ul class="service-checklist">
-                  <li><i class="fa-solid fa-check"></i><span>DH200F: se enfría con aire</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>DH200Y: se enfría con líquido</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Se cuida sola para no calentarse</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>DH200F: se enfría con aire</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>DH200Y: se enfría con líquido</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Se cuida sola para no calentarse</span></li>
                 </ul>
               </div>
 
@@ -1234,9 +1234,9 @@
                   </p>
                 </div>
                 <ul class="service-checklist">
-                  <li><i class="fa-solid fa-check"></i><span>Guarda muchísima energía por caja</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Crece si tu planta crece</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Hecho para trabajo pesado</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Guarda muchísima energía por caja</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Crece si tu planta crece</span></li>
+                  <li><i class="fa-solid fa-circle"></i><span>Hecho para trabajo pesado</span></li>
                 </ul>
               </div>
             </div>
@@ -1262,9 +1262,9 @@
                       <span class="bess-tag-gold">3 opciones</span>
                     </div>
                     <ul class="service-checklist bess-plan-list">
-                      <li><i class="fa-solid fa-check"></i><span><strong>Comprarlo directo:</strong> Todo el ahorro es tuyo desde el primer día.</span></li>
-                      <li><i class="fa-solid fa-check"></i><span><strong>Pagar por energía:</strong> Sin poner todo el dinero de entrada.</span></li>
-                      <li><i class="fa-solid fa-check"></i><span><strong>Con financiamiento:</strong> 70% de anticipo y se va pagando con lo que ahorras.</span></li>
+                      <li><i class="fa-solid fa-circle"></i><span><strong>Comprarlo directo:</strong> Todo el ahorro es tuyo desde el primer día.</span></li>
+                      <li><i class="fa-solid fa-circle"></i><span><strong>Pagar por energía:</strong> Sin poner todo el dinero de entrada.</span></li>
+                      <li><i class="fa-solid fa-circle"></i><span><strong>Con financiamiento:</strong> 70% de anticipo y se va pagando con lo que ahorras.</span></li>
                     </ul>
                   </div>
                   <a href="#cotizar" data-route="cotizar" class="btn-secondary btn-block">
