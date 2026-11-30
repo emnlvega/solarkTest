@@ -26,13 +26,360 @@
   let bessUsagePct = 100;
   let pointerOffsetX = 0;
   let pointerOffsetY = 0;
+  let rootStyleCache = null;
+
+  function isOnBessRoute() {
+    if (typeof window === 'undefined') return false;
+    if (window.state && typeof window.state.activeRoute === 'string') {
+      return window.state.activeRoute === 'bess';
+    }
+    return Boolean(document.getElementById('bessHeroBanner'));
+  }
+
+  function getRootVar(name, fallback) {
+    if (!rootStyleCache && typeof document !== 'undefined' && document.documentElement) {
+      rootStyleCache = getComputedStyle(document.documentElement);
+    }
+    if (!rootStyleCache) return fallback;
+    const val = rootStyleCache.getPropertyValue(name).trim();
+    return val || fallback;
+  }
+
+  function resolveColorToken(name, fallback) {
+    const raw = getRootVar(name, fallback);
+    if (!raw) return fallback;
+    if (!raw.includes('var(')) return raw;
+    const match = raw.match(/var\(\s*(--[\w-]+)\s*(?:,\s*([^)]+))?\)/);
+    if (match) {
+      return resolveColorToken(match[1], match[2] ? match[2].trim() : fallback);
+    }
+    return fallback;
+  }
 
   function isReducedMotion() {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   function isMobileViewport() {
     return window.innerWidth < 768;
+  }
+
+  function applyMobileHeroLayout() {
+    const banner = document.getElementById('bessHeroBanner');
+    const heroInner = banner ? banner.querySelector('.bess-hero-inner') : null;
+    const mainRow = banner ? banner.querySelector('.hero-main-row') : null;
+    const textCol = mainRow ? mainRow.firstElementChild : null;
+    const consoleBox = banner ? banner.querySelector('.bess-hero-console') : null;
+    const stageEl = document.getElementById('bessMobileAnimStage');
+    const mobileMount = document.getElementById('bessMobileCanvasMount');
+    const desktopMount = document.getElementById('bessDesktopCanvasMount');
+    const overlayEl = banner ? banner.querySelector('.bess-hero-overlay') : null;
+    const canvas = document.getElementById('bessHeroCanvas');
+    const specBar = banner ? banner.querySelector('.hero-spec-bar') : null;
+    const stripCells = banner ? banner.querySelectorAll('.hero-strip-cell') : [];
+    const heroTitle = banner ? banner.querySelector('.hero-title') : null;
+    const heroSubtitle = banner ? banner.querySelector('.hero-subtitle') : null;
+    const ctaRow = banner ? banner.querySelector('.hero-cta-row') : null;
+    const sliderMeta = consoleBox ? consoleBox.querySelector('.console-slider-meta') : null;
+    const hourSlider = document.getElementById('bessHourSlider');
+    const hourLabel = document.getElementById('bessHourLabel');
+    const metricsRow = consoleBox ? consoleBox.querySelector('.console-metrics-row') : null;
+    const seasonRow = consoleBox ? consoleBox.querySelector('.bess-season-row') : null;
+    const topBar = consoleBox ? consoleBox.querySelector('.console-top-bar') : null;
+
+    if (!banner) return;
+
+    if (isMobileViewport()) {
+      banner.style.setProperty('position', 'relative', 'important');
+      banner.style.setProperty('min-height', 'auto', 'important');
+      banner.style.setProperty('height', 'auto', 'important');
+      banner.style.setProperty('overflow', 'hidden', 'important');
+      banner.style.setProperty('background', 'var(--bg-void)', 'important');
+
+      if (desktopMount) {
+        desktopMount.style.setProperty('display', 'block', 'important');
+        desktopMount.style.setProperty('position', 'absolute', 'important');
+        desktopMount.style.setProperty('inset', '0', 'important');
+        desktopMount.style.setProperty('width', '100%', 'important');
+        desktopMount.style.setProperty('height', '100%', 'important');
+        desktopMount.style.setProperty('z-index', '0', 'important');
+        desktopMount.style.setProperty('pointer-events', 'none', 'important');
+      }
+
+      if (overlayEl) {
+        overlayEl.style.setProperty('display', 'none', 'important');
+      }
+
+      if (heroInner) {
+        heroInner.style.setProperty('padding', '0.5rem 1.25rem 1.75rem', 'important');
+        heroInner.style.setProperty('gap', '1.15rem', 'important');
+        heroInner.style.setProperty('justify-content', 'flex-start', 'important');
+        heroInner.style.setProperty('position', 'relative', 'important');
+        heroInner.style.setProperty('z-index', '2', 'important');
+      }
+
+      if (mainRow) {
+        mainRow.style.setProperty('display', 'flex', 'important');
+        mainRow.style.setProperty('flex-direction', 'column', 'important');
+        mainRow.style.setProperty('gap', '1.15rem', 'important');
+        mainRow.style.setProperty('align-items', 'stretch', 'important');
+      }
+
+      if (textCol) {
+        textCol.style.setProperty('display', 'flex', 'important');
+        textCol.style.setProperty('flex-direction', 'column', 'important');
+        textCol.style.setProperty('order', '1', 'important');
+      }
+
+      if (heroTitle) {
+        heroTitle.style.setProperty('display', 'block', 'important');
+        heroTitle.style.setProperty('visibility', 'visible', 'important');
+        heroTitle.style.setProperty('opacity', '1', 'important');
+        heroTitle.style.setProperty('max-width', '100%', 'important');
+        heroTitle.style.setProperty('margin-top', '0', 'important');
+        heroTitle.style.setProperty('margin-bottom', '0.65rem', 'important');
+        heroTitle.style.setProperty('order', '1', 'important');
+      }
+
+      if (heroSubtitle) {
+        heroSubtitle.style.setProperty('display', 'block', 'important');
+        heroSubtitle.style.setProperty('visibility', 'visible', 'important');
+        heroSubtitle.style.setProperty('opacity', '0.9', 'important');
+        heroSubtitle.style.setProperty('max-width', '100%', 'important');
+        heroSubtitle.style.setProperty('margin-bottom', '1.1rem', 'important');
+        heroSubtitle.style.setProperty('order', '2', 'important');
+      }
+
+      if (ctaRow) {
+        ctaRow.style.setProperty('order', '3', 'important');
+        ctaRow.style.setProperty('margin-bottom', '0', 'important');
+      }
+
+      if (stageEl) {
+        stageEl.style.setProperty('display', 'block', 'important');
+        stageEl.style.setProperty('width', '100%', 'important');
+        stageEl.style.setProperty('height', '195px', 'important');
+        stageEl.style.setProperty('margin', '0', 'important');
+        stageEl.style.setProperty('border', 'none', 'important');
+        stageEl.style.setProperty('background', 'transparent', 'important');
+        stageEl.style.setProperty('overflow', 'visible', 'important');
+        stageEl.style.setProperty('position', 'relative', 'important');
+        stageEl.style.setProperty('order', '2', 'important');
+        stageEl.style.setProperty('pointer-events', 'none', 'important');
+      }
+
+      if (mobileMount) {
+        mobileMount.style.setProperty('display', 'none', 'important');
+      }
+
+      if (canvas) {
+        canvas.style.setProperty('position', 'absolute', 'important');
+        canvas.style.setProperty('inset', '0', 'important');
+        canvas.style.setProperty('display', 'block', 'important');
+        canvas.style.setProperty('width', '100%', 'important');
+        canvas.style.setProperty('height', '100%', 'important');
+        canvas.style.setProperty('z-index', '0', 'important');
+        canvas.style.setProperty('pointer-events', 'none', 'important');
+      }
+
+      if (consoleBox) {
+        consoleBox.style.setProperty('background', 'var(--bg-surface)', 'important');
+        consoleBox.style.setProperty('background-image', 'none', 'important');
+        consoleBox.style.setProperty('border', '1px solid var(--border)', 'important');
+        consoleBox.style.setProperty('box-shadow', 'none', 'important');
+        consoleBox.style.setProperty('padding', '1rem', 'important');
+        consoleBox.style.setProperty('display', 'flex', 'important');
+        consoleBox.style.setProperty('flex-direction', 'column', 'important');
+        consoleBox.style.setProperty('order', '3', 'important');
+      }
+
+      if (sliderMeta) {
+        sliderMeta.style.setProperty('order', '1', 'important');
+        sliderMeta.style.setProperty('margin-top', '0', 'important');
+      }
+
+      if (hourSlider) {
+        hourSlider.style.setProperty('order', '2', 'important');
+        hourSlider.style.setProperty('margin-bottom', '0.6rem', 'important');
+      }
+
+      if (hourLabel) {
+        hourLabel.style.setProperty('order', '3', 'important');
+        hourLabel.style.setProperty('margin-bottom', '1rem', 'important');
+      }
+
+      if (topBar) {
+        topBar.style.setProperty('order', '4', 'important');
+      }
+
+      if (metricsRow) {
+        metricsRow.style.setProperty('order', '5', 'important');
+      }
+
+      if (seasonRow) {
+        seasonRow.style.setProperty('order', '6', 'important');
+      }
+
+      if (specBar) {
+        specBar.style.setProperty('display', 'grid', 'important');
+        specBar.style.setProperty('grid-template-columns', 'repeat(2, minmax(0, 1fr))', 'important');
+        specBar.style.setProperty('visibility', 'visible', 'important');
+        specBar.style.setProperty('opacity', '1', 'important');
+      }
+
+      stripCells.forEach((cell) => {
+        cell.style.setProperty('display', 'block', 'important');
+        cell.style.setProperty('visibility', 'visible', 'important');
+        cell.style.setProperty('opacity', '1', 'important');
+      });
+    } else {
+      banner.style.removeProperty('position');
+      banner.style.removeProperty('min-height');
+      banner.style.removeProperty('height');
+      banner.style.removeProperty('overflow');
+      banner.style.removeProperty('background');
+
+      if (desktopMount) {
+        desktopMount.style.setProperty('display', 'block', 'important');
+        desktopMount.style.setProperty('position', 'absolute', 'important');
+        desktopMount.style.setProperty('inset', '0', 'important');
+        desktopMount.style.setProperty('width', '100%', 'important');
+        desktopMount.style.setProperty('height', '100%', 'important');
+        desktopMount.style.setProperty('z-index', '0', 'important');
+        desktopMount.style.setProperty('pointer-events', 'none', 'important');
+      }
+
+      if (overlayEl) {
+        overlayEl.style.removeProperty('display');
+      }
+
+      if (heroInner) {
+        heroInner.style.removeProperty('padding');
+        heroInner.style.removeProperty('gap');
+        heroInner.style.removeProperty('justify-content');
+        heroInner.style.removeProperty('position');
+        heroInner.style.removeProperty('z-index');
+      }
+
+      if (mainRow) {
+        mainRow.style.removeProperty('display');
+        mainRow.style.removeProperty('flex-direction');
+        mainRow.style.removeProperty('gap');
+        mainRow.style.removeProperty('align-items');
+      }
+
+      if (textCol) {
+        textCol.style.removeProperty('display');
+        textCol.style.removeProperty('flex-direction');
+        textCol.style.removeProperty('order');
+      }
+
+      if (heroTitle) {
+        heroTitle.style.removeProperty('display');
+        heroTitle.style.removeProperty('visibility');
+        heroTitle.style.removeProperty('opacity');
+        heroTitle.style.removeProperty('max-width');
+        heroTitle.style.removeProperty('margin-top');
+        heroTitle.style.removeProperty('margin-bottom');
+        heroTitle.style.removeProperty('order');
+      }
+
+      if (heroSubtitle) {
+        heroSubtitle.style.removeProperty('display');
+        heroSubtitle.style.removeProperty('visibility');
+        heroSubtitle.style.removeProperty('opacity');
+        heroSubtitle.style.removeProperty('max-width');
+        heroSubtitle.style.removeProperty('margin-bottom');
+        heroSubtitle.style.removeProperty('order');
+      }
+
+      if (ctaRow) {
+        ctaRow.style.removeProperty('order');
+        ctaRow.style.removeProperty('margin-bottom');
+      }
+
+      if (consoleBox) {
+        consoleBox.style.removeProperty('background');
+        consoleBox.style.removeProperty('background-image');
+        consoleBox.style.removeProperty('border');
+        consoleBox.style.removeProperty('box-shadow');
+        consoleBox.style.removeProperty('padding');
+        consoleBox.style.removeProperty('display');
+        consoleBox.style.removeProperty('flex-direction');
+        consoleBox.style.removeProperty('order');
+      }
+
+      if (stageEl) {
+        stageEl.style.setProperty('display', 'none', 'important');
+        stageEl.style.removeProperty('width');
+        stageEl.style.removeProperty('height');
+        stageEl.style.removeProperty('margin');
+        stageEl.style.removeProperty('border');
+        stageEl.style.removeProperty('background');
+        stageEl.style.removeProperty('overflow');
+        stageEl.style.removeProperty('position');
+        stageEl.style.removeProperty('order');
+        stageEl.style.removeProperty('pointer-events');
+      }
+
+      if (mobileMount) {
+        mobileMount.style.removeProperty('display');
+        mobileMount.style.removeProperty('position');
+        mobileMount.style.removeProperty('width');
+        mobileMount.style.removeProperty('height');
+        mobileMount.style.removeProperty('overflow');
+      }
+
+      if (canvas) {
+        canvas.style.setProperty('position', 'absolute', 'important');
+        canvas.style.setProperty('inset', '0', 'important');
+        canvas.style.setProperty('display', 'block', 'important');
+        canvas.style.setProperty('width', '100%', 'important');
+        canvas.style.setProperty('height', '100%', 'important');
+        canvas.style.setProperty('z-index', '0', 'important');
+        canvas.style.removeProperty('pointer-events');
+      }
+
+      if (sliderMeta) {
+        sliderMeta.style.removeProperty('order');
+        sliderMeta.style.removeProperty('margin-top');
+      }
+
+      if (hourSlider) {
+        hourSlider.style.removeProperty('order');
+        hourSlider.style.removeProperty('margin-bottom');
+      }
+
+      if (hourLabel) {
+        hourLabel.style.removeProperty('order');
+        hourLabel.style.removeProperty('margin-bottom');
+      }
+
+      if (topBar) {
+        topBar.style.removeProperty('order');
+      }
+
+      if (metricsRow) {
+        metricsRow.style.removeProperty('order');
+      }
+
+      if (seasonRow) {
+        seasonRow.style.removeProperty('order');
+      }
+
+      if (specBar) {
+        specBar.style.removeProperty('display');
+        specBar.style.removeProperty('grid-template-columns');
+        specBar.style.removeProperty('visibility');
+        specBar.style.removeProperty('opacity');
+      }
+
+      stripCells.forEach((cell) => {
+        cell.style.removeProperty('display');
+        cell.style.removeProperty('visibility');
+        cell.style.removeProperty('opacity');
+      });
+    }
   }
 
   function stopAutoClock() {
@@ -49,7 +396,7 @@
     isAutoAdvancing = true;
     clockTimerId = setInterval(() => {
       if (!isAutoAdvancing) return;
-      if (!window.state || window.state.activeRoute !== 'bess') return;
+      if (!isOnBessRoute()) return;
       const nextHour = (bessHour + 0.5) >= 24 ? 0 : bessHour + 0.5;
       updateBessTelemetry(nextHour);
     }, 1400);
@@ -62,20 +409,21 @@
     bessCtx = bessCanvas.getContext('2d');
     if (!bessCtx) return;
 
-    const stageEl = document.getElementById('bessMobileAnimStage');
+    applyMobileHeroLayout();
+
     const mobileMode = isMobileViewport();
-    const targetRect = (mobileMode && stageEl)
-      ? stageEl.getBoundingClientRect()
-      : banner.getBoundingClientRect();
+    const targetRect = banner.getBoundingClientRect();
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvasWidth = Math.max(280, Math.round(targetRect.width));
+    canvasWidth = Math.max(260, Math.round(targetRect.width || (mobileMode ? 320 : 1200)));
     canvasHeight = mobileMode
       ? Math.max(210, Math.round(targetRect.height || 230))
-      : Math.max(460, Math.round(targetRect.height));
+      : Math.max(460, Math.round(targetRect.height || 540));
 
     bessCanvas.width = Math.round(canvasWidth * dpr);
     bessCanvas.height = Math.round(canvasHeight * dpr);
+    bessCanvas.style.setProperty('width', `${canvasWidth}px`, 'important');
+    bessCanvas.style.setProperty('height', `${canvasHeight}px`, 'important');
     bessCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -145,8 +493,14 @@
   function drawHomeStructure(ctx, hx, hy, hw, hh, isActiveLoad, accentColor, timeMs) {
     const roofPeakY = hy - hh * 0.45;
     const roofOverhang = Math.max(8, hw * 0.14);
+    const wallFill = resolveColorToken('--house-wall-fill', resolveColorToken('--bg-surface', '#121212'));
+    const roofFill = resolveColorToken('--house-roof-fill', resolveColorToken('--bg-elevated', '#1c1c1c'));
+    const doorFill = resolveColorToken('--house-door-fill', resolveColorToken('--bg-void', '#080808'));
+    const doorStroke = resolveColorToken('--house-door-stroke', resolveColorToken('--border-strong', '#444444'));
+    const goldBright = resolveColorToken('--gold-bright', resolveColorToken('--gold', '#f5b82e'));
+    const bgSurface = resolveColorToken('--bg-surface', resolveColorToken('--bg-void', '#121212'));
 
-    ctx.fillStyle = '#12151b';
+    ctx.fillStyle = wallFill;
     ctx.strokeStyle = accentColor;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -154,7 +508,7 @@
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#181c24';
+    ctx.fillStyle = roofFill;
     ctx.beginPath();
     ctx.moveTo(hx - roofOverhang, hy);
     ctx.lineTo(hx + hw * 0.5, roofPeakY);
@@ -172,8 +526,8 @@
 
     [win1X, win2X].forEach((wx) => {
       ctx.fillStyle = isActiveLoad
-        ? `rgba(240, 215, 140, ${glow.toFixed(2)})`
-        : 'rgba(26, 29, 36, 0.75)';
+        ? `color-mix(in srgb, ${goldBright} ${Math.round(glow * 100)}%, transparent)`
+        : `color-mix(in srgb, ${bgSurface} 75%, transparent)`;
       ctx.strokeStyle = accentColor;
       ctx.lineWidth = 1.1;
       ctx.fillRect(wx, winY, winW, winH);
@@ -182,15 +536,14 @@
 
     const doorW = hw * 0.22;
     const doorH = hh * 0.36;
-    ctx.fillStyle = '#0e1116';
-    ctx.strokeStyle = 'rgba(243, 241, 235, 0.28)';
+    ctx.fillStyle = doorFill;
+    ctx.strokeStyle = doorStroke;
     ctx.fillRect(hx + hw * 0.39, hy + hh - doorH, doorW, doorH);
     ctx.strokeRect(hx + hw * 0.39, hy + hh - doorH, doorW, doorH);
   }
 
   function renderBessFrame(timeMs) {
-    const appState = window.state;
-    if (appState && appState.activeRoute !== 'bess') return;
+    if (!isOnBessRoute()) return;
 
     if (!bessCtx || canvasWidth === 0 || canvasHeight === 0) {
       resizeBessCanvas();
@@ -204,30 +557,86 @@
     const isDesktop = canvasWidth >= 1080;
     const isCompact = canvasWidth < 768;
 
+    let stageTop = 0;
+    let stageHeight = canvasHeight;
+    if (isCompact) {
+      const bannerEl = document.getElementById('bessHeroBanner');
+      const stageEl = document.getElementById('bessMobileAnimStage');
+      if (bannerEl && stageEl) {
+        const bRect = bannerEl.getBoundingClientRect();
+        const sRect = stageEl.getBoundingClientRect();
+        if (sRect.height > 0) {
+          stageTop = Math.max(0, sRect.top - bRect.top);
+          stageHeight = sRect.height;
+        }
+      }
+    }
+
+    const bgDeep = resolveColorToken('--canvas-bg-deep', resolveColorToken('--bg-void', '#080808'));
+    const bgDischarge = resolveColorToken('--canvas-bg-discharge', resolveColorToken('--bg-elevated', '#1c1c1c'));
+    const bgCharge = resolveColorToken('--canvas-bg-charge', resolveColorToken('--bg-surface', '#121212'));
+    const bgPeak = resolveColorToken('--canvas-bg-peak', resolveColorToken('--bg-surface', '#121212'));
+    const goldBright = resolveColorToken('--gold-bright', resolveColorToken('--gold', '#f5b82e'));
+    const gridTeal = resolveColorToken('--grid-teal', resolveColorToken('--gold', '#14b8a6'));
+    const gold = resolveColorToken('--gold', resolveColorToken('--gold-bright', '#eab308'));
+    const glowEnd = resolveColorToken('--canvas-glow-end', 'transparent');
+    const floorLine = resolveColorToken('--canvas-floor-line', resolveColorToken('--border-gold', '#555555'));
+    const homeAccentDischarge = resolveColorToken('--canvas-home-accent-discharge', goldBright);
+    const homeAccentDefault = resolveColorToken('--canvas-home-accent-default', gridTeal);
+    const labelMuted = resolveColorToken('--canvas-label-muted', resolveColorToken('--text-muted', '#a3a3a3'));
+    const fontBody = resolveColorToken('--font-body', 'sans-serif');
+    const wallFill = resolveColorToken('--house-wall-fill', resolveColorToken('--bg-surface', '#121212'));
+    const unitStrokeDischarge = resolveColorToken('--canvas-unit-stroke-discharge', goldBright);
+    const unitStrokeCharging = resolveColorToken('--canvas-unit-stroke-charging', gridTeal);
+    const unitStrokePeak = resolveColorToken('--canvas-unit-stroke-peak', gold);
+    const unitTrimStroke = resolveColorToken('--canvas-unit-trim-stroke', resolveColorToken('--border-strong', '#444444'));
+    const cellTopCharge = resolveColorToken('--canvas-cell-top-charge', gridTeal);
+    const cellTopDischarge = resolveColorToken('--canvas-cell-top-discharge', goldBright);
+    const cellActiveDischarge = resolveColorToken('--canvas-cell-active-discharge', resolveColorToken('--gold-dim', '#7c5812'));
+    const cellActiveCharge = resolveColorToken('--canvas-cell-active-charge', resolveColorToken('--grid-teal-dim', '#115e59'));
+    const cellInactiveFill = resolveColorToken('--canvas-cell-inactive-fill', resolveColorToken('--bg-surface', '#121212'));
+    const cellActiveStrokeDischarge = resolveColorToken('--canvas-cell-active-stroke-discharge', goldBright);
+    const cellActiveStrokeCharge = resolveColorToken('--canvas-cell-active-stroke-charge', gridTeal);
+    const cellInactiveStroke = resolveColorToken('--canvas-cell-inactive-stroke', resolveColorToken('--border', '#2a2a2a'));
+    const busLineCharge = resolveColorToken('--canvas-bus-line-charge', gridTeal);
+    const busLineDischarge = resolveColorToken('--canvas-bus-line-discharge', goldBright);
+    const busMainCharge = resolveColorToken('--canvas-bus-main-charge', gridTeal);
+    const busMainDischarge = resolveColorToken('--canvas-bus-main-discharge', goldBright);
+    const railStroke = resolveColorToken('--canvas-rail-stroke', resolveColorToken('--border', '#2a2a2a'));
+    const railFillCharge = resolveColorToken('--canvas-rail-fill-charge', resolveColorToken('--grid-teal-dim', '#115e59'));
+    const railFillDefault = resolveColorToken('--canvas-rail-fill-default', resolveColorToken('--gold-dim', '#7c5812'));
+
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
     const bgGrad = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
-    bgGrad.addColorStop(0, '#090a0c');
-    bgGrad.addColorStop(0.5, tariff.stateKey === 'discharging' ? '#1c170d' : tariff.stateKey === 'charging' ? '#0b191f' : '#151519');
-    bgGrad.addColorStop(1, '#090a0c');
+    bgGrad.addColorStop(0, bgDeep);
+    bgGrad.addColorStop(0.5, tariff.stateKey === 'discharging' ? bgDischarge : tariff.stateKey === 'charging' ? bgCharge : bgPeak);
+    bgGrad.addColorStop(1, bgDeep);
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-    const coreX = canvasWidth * (isDesktop ? 0.56 : isCompact ? 0.58 : 0.58) + pointerOffsetX * 16;
-    const coreY = canvasHeight * (isDesktop ? 0.42 : isCompact ? 0.52 : 0.46) + pointerOffsetY * 10;
+    const offsetX = isCompact ? 0 : pointerOffsetX * 16;
+    const offsetY = isCompact ? 0 : pointerOffsetY * 10;
+    const coreX = canvasWidth * (isDesktop ? 0.56 : isCompact ? 0.5 : 0.58) + offsetX;
+    const coreY = isCompact
+      ? stageTop + stageHeight * 0.48
+      : canvasHeight * (isDesktop ? 0.42 : 0.46) + offsetY;
+    const glowPct = Math.round((0.2 + pulseWave * 0.12) * 100);
     const glowColor = tariff.stateKey === 'discharging'
-      ? `rgba(240, 215, 140, ${(0.2 + pulseWave * 0.1).toFixed(3)})`
+      ? `color-mix(in srgb, ${goldBright} ${glowPct}%, transparent)`
       : tariff.stateKey === 'charging'
-        ? `rgba(88, 180, 209, ${(0.2 + pulseWave * 0.12).toFixed(3)})`
-        : 'rgba(212, 175, 55, 0.16)';
-    const coreBloom = ctx.createRadialGradient(coreX, coreY, 14, coreX, coreY, Math.max(canvasWidth, canvasHeight) * 0.46);
+        ? `color-mix(in srgb, ${gridTeal} ${glowPct}%, transparent)`
+        : `color-mix(in srgb, ${gold} 16%, transparent)`;
+    const coreBloom = ctx.createRadialGradient(coreX, coreY, 14, coreX, coreY, Math.max(canvasWidth, canvasHeight) * 0.55);
     coreBloom.addColorStop(0, glowColor);
-    coreBloom.addColorStop(1, 'rgba(9, 10, 12, 0)');
+    coreBloom.addColorStop(1, glowEnd);
     ctx.fillStyle = coreBloom;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-    const floorY = canvasHeight * (isDesktop ? 0.66 : isCompact ? 0.74 : 0.72);
-    ctx.strokeStyle = 'rgba(240, 215, 140, 0.24)';
+    const floorY = isCompact
+      ? stageTop + stageHeight * 0.72
+      : canvasHeight * (isDesktop ? 0.66 : 0.72);
+    ctx.strokeStyle = floorLine;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, floorY);
@@ -238,20 +647,40 @@
     const unitW = isDesktop
       ? Math.min(112, canvasWidth * 0.088)
       : isCompact
-        ? Math.min(54, canvasWidth * 0.13)
+        ? Math.max(32, Math.min(46, Math.floor((canvasWidth - 116) / 4.5)))
         : Math.min(68, canvasWidth * 0.14);
     const unitH = isDesktop
       ? Math.min(250, canvasHeight * 0.41)
       : isCompact
-        ? Math.min(112, canvasHeight * 0.46)
+        ? Math.min(92, Math.max(74, stageHeight * 0.47))
         : Math.min(175, canvasHeight * 0.32);
     const gap = isDesktop
       ? Math.min(20, canvasWidth * 0.018)
       : isCompact
-        ? Math.min(7, canvasWidth * 0.018)
+        ? Math.max(4, Math.min(7, canvasWidth * 0.015))
         : Math.min(10, canvasWidth * 0.02);
     const totalW = unitCount * unitW + (unitCount - 1) * gap;
-    const startX = coreX - totalW * 0.42;
+
+    const homeW = isDesktop
+      ? Math.min(136, canvasWidth * 0.11)
+      : isCompact
+        ? Math.max(44, Math.min(58, canvasWidth * 0.15))
+        : Math.min(82, canvasWidth * 0.18);
+    const homeH = isDesktop
+      ? Math.min(108, canvasHeight * 0.18)
+      : isCompact
+        ? Math.min(44, stageHeight * 0.23)
+        : Math.min(72, canvasHeight * 0.13);
+    const homeGap = isDesktop
+      ? Math.max(48, canvasWidth * 0.045)
+      : isCompact
+        ? Math.max(12, Math.min(18, canvasWidth * 0.038))
+        : Math.max(18, canvasWidth * 0.035);
+
+    const groupW = homeW + homeGap + totalW;
+    const startX = isCompact
+      ? Math.max(16 + homeW + homeGap, (canvasWidth - groupW) * 0.5 + homeW + homeGap)
+      : coreX - totalW * 0.42;
     const topY = floorY - unitH;
 
     const chargeProgress = isReducedMotion() ? 0.5 : (timeMs * 0.00014) % 1;
@@ -262,22 +691,10 @@
       socRatio = 0.2 + 0.78 * chargeProgress;
     }
 
-    const busY = Math.max(24, topY - (isCompact ? 18 : 26));
-
-    const homeW = isDesktop
-      ? Math.min(136, canvasWidth * 0.11)
-      : isCompact
-        ? Math.min(64, canvasWidth * 0.17)
-        : Math.min(82, canvasWidth * 0.18);
-    const homeH = isDesktop
-      ? Math.min(108, canvasHeight * 0.18)
-      : isCompact
-        ? Math.min(52, canvasHeight * 0.22)
-        : Math.min(72, canvasHeight * 0.13);
-    const homeGap = isDesktop ? Math.max(48, canvasWidth * 0.045) : isCompact ? Math.max(12, canvasWidth * 0.03) : Math.max(18, canvasWidth * 0.035);
-    const homeX = Math.max(12, startX - homeGap - homeW);
+    const busY = Math.max(stageTop + 12, topY - (isCompact ? 14 : 26));
+    const homeX = isCompact ? (startX - homeGap - homeW) : Math.max(12, startX - homeGap - homeW);
     const homeY = floorY - homeH;
-    const homeAccent = tariff.stateKey === 'discharging' ? 'rgba(240, 215, 140, 0.78)' : 'rgba(88, 180, 209, 0.65)';
+    const homeAccent = tariff.stateKey === 'discharging' ? homeAccentDischarge : homeAccentDefault;
     const homeLineY = homeY + homeH * 0.45;
 
     ctx.strokeStyle = homeAccent;
@@ -289,7 +706,7 @@
 
     const homePulsePos = tariff.flowDir < 0 ? (1 - phase) : phase;
     const homePulseX = (homeX + homeW) + homePulsePos * (startX - (homeX + homeW));
-    ctx.fillStyle = tariff.stateKey === 'discharging' ? '#f0d78c' : '#58b4d1';
+    ctx.fillStyle = tariff.stateKey === 'discharging' ? goldBright : gridTeal;
     ctx.fillRect(homePulseX - 7, homeLineY - 2.5, 14, 5);
 
     drawHomeStructure(
@@ -303,17 +720,17 @@
       timeMs
     );
 
-    ctx.fillStyle = 'rgba(243, 241, 235, 0.72)';
-    ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = labelMuted;
+    ctx.font = `600 ${isCompact ? '8.5px' : '10px'} ${fontBody}`;
     ctx.textAlign = 'left';
-    ctx.fillText('CASA / CARGA', homeX, floorY + 14);
+    ctx.fillText('CASA / CARGA', homeX, floorY + 12);
 
     const cells = 6;
-    const padX = isCompact ? 5 : 8;
-    const headerPad = isCompact ? 24 : 34;
+    const padX = isCompact ? 3.5 : 8;
+    const headerPad = isCompact ? 18 : 34;
     const cellAreaTop = topY + headerPad;
-    const cellAreaH = Math.max(24, unitH - headerPad - 10);
-    const cellGap = isCompact ? 3 : 5;
+    const cellAreaH = Math.max(22, unitH - headerPad - 8);
+    const cellGap = isCompact ? 2.5 : 5;
     const cellH = (cellAreaH - cellGap * (cells - 1)) / cells;
     const activeCells = Math.max(1, Math.min(cells, Math.round(cells * socRatio)));
     const topActiveIndex = activeCells - 1;
@@ -321,19 +738,19 @@
     for (let i = 0; i < unitCount; i++) {
       const ux = startX + i * (unitW + gap);
 
-      ctx.fillStyle = '#12151b';
+      ctx.fillStyle = wallFill;
       ctx.strokeStyle = tariff.stateKey === 'discharging'
-        ? 'rgba(240, 215, 140, 0.72)'
+        ? unitStrokeDischarge
         : tariff.stateKey === 'charging'
-          ? 'rgba(88, 180, 209, 0.72)'
-          : 'rgba(212, 175, 55, 0.45)';
+          ? unitStrokeCharging
+          : unitStrokePeak;
       ctx.lineWidth = 1.6;
       ctx.fillRect(ux, topY, unitW, unitH);
       ctx.strokeRect(ux, topY, unitW, unitH);
 
-      ctx.strokeStyle = 'rgba(243, 241, 235, 0.18)';
+      ctx.strokeStyle = unitTrimStroke;
       ctx.lineWidth = 1;
-      ctx.strokeRect(ux + padX, topY + 7, unitW - padX * 2, isCompact ? 12 : 20);
+      ctx.strokeRect(ux + padX, topY + 6, unitW - padX * 2, isCompact ? 9 : 20);
 
       for (let c = 0; c < cells; c++) {
         const cellIndexFromBottom = cells - 1 - c;
@@ -342,21 +759,21 @@
         const isTopActive = isActive && cellIndexFromBottom === topActiveIndex && (tariff.stateKey === 'charging' || tariff.stateKey === 'discharging');
 
         ctx.fillStyle = isTopActive
-          ? (tariff.stateKey === 'charging' ? 'rgba(88, 180, 209, 0.65)' : 'rgba(240, 215, 140, 0.65)')
+          ? (tariff.stateKey === 'charging' ? cellTopCharge : cellTopDischarge)
           : isActive
-            ? (tariff.stateKey === 'discharging' ? 'rgba(212, 175, 55, 0.34)' : 'rgba(88, 180, 209, 0.3)')
-            : 'rgba(26, 29, 36, 0.75)';
+            ? (tariff.stateKey === 'discharging' ? cellActiveDischarge : cellActiveCharge)
+            : cellInactiveFill;
         ctx.strokeStyle = (isTopActive || isActive)
-          ? (tariff.stateKey === 'discharging' ? 'rgba(240, 215, 140, 0.9)' : 'rgba(88, 180, 209, 0.88)')
-          : 'rgba(243, 241, 235, 0.14)';
+          ? (tariff.stateKey === 'discharging' ? cellActiveStrokeDischarge : cellActiveStrokeCharge)
+          : cellInactiveStroke;
         ctx.lineWidth = 1;
         ctx.fillRect(ux + padX, cy, unitW - padX * 2, cellH);
         ctx.strokeRect(ux + padX, cy, unitW - padX * 2, cellH);
       }
 
       ctx.strokeStyle = tariff.stateKey === 'charging'
-        ? 'rgba(88, 180, 209, 0.65)'
-        : 'rgba(240, 215, 140, 0.56)';
+        ? busLineCharge
+        : busLineDischarge;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(ux + unitW * 0.5, topY);
@@ -368,16 +785,16 @@
         const dropY = tariff.stateKey === 'charging'
           ? busY + phase * travel
           : topY - phase * travel;
-        ctx.fillStyle = tariff.stateKey === 'charging' ? '#58b4d1' : '#f0d78c';
+        ctx.fillStyle = tariff.stateKey === 'charging' ? gridTeal : goldBright;
         ctx.fillRect(ux + unitW * 0.5 - 2.5, dropY - 2.5, 5, 5);
       }
     }
 
-    const busLeft = startX - 18;
-    const busRight = startX + totalW + 18;
+    const busLeft = Math.max(10, startX - 10);
+    const busRight = Math.min(canvasWidth - 10, startX + totalW + 10);
     ctx.strokeStyle = tariff.stateKey === 'charging'
-      ? 'rgba(88, 180, 209, 0.75)'
-      : 'rgba(240, 215, 140, 0.72)';
+      ? busMainCharge
+      : busMainDischarge;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(busLeft, busY);
@@ -389,26 +806,30 @@
         const pPhase = (phase + p / 3) % 1;
         const dirPos = tariff.flowDir >= 0 ? pPhase : (1 - pPhase);
         const pulseX = busLeft + dirPos * (busRight - busLeft);
-        ctx.fillStyle = tariff.stateKey === 'charging' ? '#58b4d1' : '#f0d78c';
+        ctx.fillStyle = tariff.stateKey === 'charging' ? gridTeal : goldBright;
         ctx.fillRect(pulseX - 8, busY - 2.5, 16, 5);
       }
     } else {
-      const capX = (busLeft + busRight) * 0.5 + Math.sin(timeMs * 0.004) * 18;
-      ctx.fillStyle = '#f0d78c';
+      const capX = (busLeft + busRight) * 0.5 + Math.sin(timeMs * 0.004) * 14;
+      ctx.fillStyle = goldBright;
       ctx.fillRect(capX - 6, busY - 2.5, 12, 5);
     }
 
-    const railY = floorY + (isCompact ? 20 : 26);
-    const railW = Math.min(totalW + 28, canvasWidth * 0.78);
-    const railX = Math.max(12, Math.min(canvasWidth - railW - 12, startX + totalW * 0.5 - railW * 0.5));
-    ctx.strokeStyle = 'rgba(243, 241, 235, 0.14)';
+    const railY = floorY + (isCompact ? 18 : 26);
+    const railW = isCompact
+      ? Math.max(180, canvasWidth - 40)
+      : Math.min(totalW + 28, canvasWidth * 0.78);
+    const railX = isCompact
+      ? 20
+      : Math.max(12, Math.min(canvasWidth - railW - 12, startX + totalW * 0.5 - railW * 0.5));
+    ctx.strokeStyle = railStroke;
     ctx.lineWidth = 1;
     ctx.strokeRect(railX, railY, railW, 9);
 
     const barFillW = railW * socRatio;
     ctx.fillStyle = tariff.stateKey === 'charging'
-      ? 'rgba(88, 180, 209, 0.55)'
-      : 'rgba(212, 175, 55, 0.55)';
+      ? railFillCharge
+      : railFillDefault;
     ctx.fillRect(railX, railY, barFillW, 9);
 
     for (let t = 1; t < 4; t++) {
@@ -419,19 +840,19 @@
       ctx.stroke();
     }
 
-    ctx.fillStyle = 'rgba(243, 241, 235, 0.72)';
-    ctx.font = '600 10.5px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = labelMuted;
+    ctx.font = `600 ${isCompact ? '10px' : '10.5px'} ${fontBody}`;
     ctx.textAlign = 'left';
-    ctx.fillText(`CARGA: ${Math.round(socRatio * 100)}%`, railX, railY + 22);
+    ctx.fillText(`CARGA: ${Math.round(socRatio * 100)}%`, railX, railY + 21);
     ctx.textAlign = 'right';
-    ctx.fillStyle = tariff.stateKey === 'charging' ? '#58b4d1' : '#f0d78c';
-    ctx.fillText(tariff.mode.toUpperCase(), railX + railW, railY + 22);
+    ctx.fillStyle = tariff.stateKey === 'charging' ? gridTeal : goldBright;
+    ctx.fillText(tariff.mode.toUpperCase(), railX + railW, railY + 21);
     ctx.textAlign = 'left';
   }
 
   function drawBessBannerScene(timeMs) {
     renderBessFrame(timeMs);
-    if (!isReducedMotion() && window.state && window.state.activeRoute === 'bess') {
+    if (!isReducedMotion() && isOnBessRoute()) {
       animFrameId = requestAnimationFrame(drawBessBannerScene);
     } else {
       animFrameId = null;
@@ -504,102 +925,29 @@
 
   function mountCanvasInSlot() {
     const canvas = document.getElementById('bessHeroCanvas');
-    const mobileSlot = document.getElementById('bessMobileCanvasMount');
     const desktopSlot = document.getElementById('bessDesktopCanvasMount');
-    if (!canvas || !mobileSlot || !desktopSlot) return;
+    if (!canvas || !desktopSlot) return;
 
-    if (isMobileViewport()) {
-      if (canvas.parentElement !== mobileSlot) {
-        mobileSlot.appendChild(canvas);
-      }
-    } else {
-      if (canvas.parentElement !== desktopSlot) {
-        desktopSlot.appendChild(canvas);
-      }
+    if (canvas.parentElement !== desktopSlot) {
+      desktopSlot.appendChild(canvas);
     }
+
+    applyMobileHeroLayout();
   }
 
   registerPage('bess', {
     render() {
+      rootStyleCache = null;
       const initialHour = getInitialHour();
       const initialTariff = getTariffState(initialHour);
       const initialTimeStr = formatHourLabel(initialHour);
 
       return `
-        <style>
-          #bessHeroBanner {
-            position: relative;
-            overflow: hidden;
-          }
-          #bessHeroBanner .bess-hero-inner {
-            padding-left: clamp(1.1rem, 4vw, 2.5rem);
-            padding-right: clamp(1.1rem, 4vw, 2.5rem);
-            box-sizing: border-box;
-          }
-          #bessHeroBanner .hero-telemetry-console {
-            padding: clamp(1rem, 3.5vw, 1.4rem);
-            box-sizing: border-box;
-          }
-          #bessMobileAnimStage {
-            display: none;
-          }
-          @media (max-width: 767px) {
-            #bessDesktopCanvasMount {
-              display: none;
-            }
-            #bessHeroBanner .hero-banner-overlay {
-              display: none;
-            }
-            #bessHeroBanner .hero-main-row {
-              display: flex;
-              flex-direction: column;
-              gap: 1.1rem;
-            }
-            #bessMobileAnimStage {
-              display: block;
-              position: relative;
-              width: 100%;
-              height: 230px;
-              background: #090a0c;
-              border: 1px solid var(--border);
-              overflow: hidden;
-            }
-            #bessMobileAnimStage canvas {
-              display: block;
-              width: 100%;
-              height: 100%;
-            }
-            #bessHeroBanner .hero-cta-row {
-              flex-direction: column;
-              align-items: stretch;
-              gap: 0.65rem;
-            }
-            #bessHeroBanner .hero-cta-row .btn-primary,
-            #bessHeroBanner .hero-cta-row .btn-secondary {
-              width: 100%;
-              justify-content: center;
-              text-align: center;
-              box-sizing: border-box;
-            }
-            #bessHeroBanner .console-metrics-row {
-              grid-template-columns: 1fr;
-              gap: 0.55rem;
-            }
-            #bessHeroBanner .hero-spec-bar {
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-              gap: 0.65rem;
-            }
-            #bessHeroBanner .hero-strip-cell {
-              padding: 0.75rem;
-            }
-          }
-        </style>
-
-        <section class="monumental-hero" id="bessHeroBanner">
-          <div id="bessDesktopCanvasMount" style="position: absolute; inset: 0; pointer-events: none;">
+        <section class="monumental-hero bess-hero-banner" id="bessHeroBanner">
+          <div id="bessDesktopCanvasMount" class="bess-desktop-canvas-mount">
             <canvas class="hero-banner-canvas" id="bessHeroCanvas" aria-label="Baterías grandes enviando energía a una casa y fábrica"></canvas>
           </div>
-          <div class="hero-banner-overlay" style="background: linear-gradient(90deg, rgba(18, 20, 24, 0.34) 0%, rgba(18, 20, 24, 0.14) 55%, rgba(18, 20, 24, 0.05) 100%), linear-gradient(180deg, rgba(18, 20, 24, 0.06) 0%, rgba(18, 20, 24, 0.02) 55%, rgba(18, 20, 24, 0.36) 100%);"></div>
+          <div class="hero-banner-overlay bess-hero-overlay"></div>
 
           <div class="container hero-content-layer bess-hero-inner">
             <div class="hero-main-row">
@@ -609,10 +957,6 @@
                 <p class="hero-subtitle">
                   Guardamos energía cuando la luz está barata y la usamos cuando está cara, para que tu negocio pague menos y no pare si se va la luz.
                 </p>
-
-                <div id="bessMobileAnimStage" aria-hidden="true">
-                  <div id="bessMobileCanvasMount" style="width: 100%; height: 100%;"></div>
-                </div>
 
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-bess-btn" data-sku="BESS-GDMTH-300">
@@ -624,7 +968,11 @@
                 </div>
               </div>
 
-              <div class="hero-telemetry-console">
+              <div id="bessMobileAnimStage" class="bess-mobile-anim-stage" aria-hidden="true">
+                <div id="bessMobileCanvasMount" class="bess-mobile-canvas-inner"></div>
+              </div>
+
+              <div class="hero-telemetry-console bess-hero-console">
                 <div class="console-top-bar">
                   <span>¿Qué hace la batería a esta hora?</span>
                   <span class="console-time-val">Tijuana · GDMTH</span>
@@ -645,9 +993,9 @@
                   </div>
                 </div>
 
-                <div style="display: flex; gap: 0.4rem; margin-bottom: 0.9rem;">
-                  <button type="button" class="filter-tab btn-compact bess-season-btn active" data-season="verano" style="margin-bottom: 0;">Verano (May–Oct)</button>
-                  <button type="button" class="filter-tab btn-compact bess-season-btn" data-season="invierno" style="margin-bottom: 0;">Invierno (Nov–Abr)</button>
+                <div class="bess-season-row">
+                  <button type="button" class="filter-tab btn-compact bess-season-btn bess-season-btn-reset active" data-season="verano">Verano (May–Oct)</button>
+                  <button type="button" class="filter-tab btn-compact bess-season-btn bess-season-btn-reset" data-season="invierno">Invierno (Nov–Abr)</button>
                 </div>
 
                 <div class="console-slider-meta">
@@ -655,7 +1003,7 @@
                   <span id="bessSliderTimeVal" class="console-time-val">${initialTimeStr}</span>
                 </div>
                 <input type="range" id="bessHourSlider" min="0" max="23.5" step="0.5" value="${initialHour}" aria-label="Cambiar hora del día para ver qué hace la batería">
-                <div style="margin-top: 0.45rem; font-size: 0.78rem; color: var(--gold-bright); font-weight: 600;" id="bessHourLabel">${initialTariff.hint}</div>
+                <div class="bess-hour-hint" id="bessHourLabel">${initialTariff.hint}</div>
               </div>
             </div>
 
@@ -694,7 +1042,7 @@
                 <span class="lifecycle-num">Invierno</span>
                 <h3 class="lifecycle-title">Llenamos cuando está barata</h3>
                 <p class="lifecycle-text">En horario Base (00:00–17:00 y 22:00–24:00) la luz cuesta menos ($0.6129). Guardamos energía en la batería para tenerla lista.</p>
-                <span class="lifecycle-link" style="border-bottom: none; cursor: default;">$0.6810 costo real</span>
+                <span class="lifecycle-link bess-lifecycle-static">$0.6810 costo real</span>
               </div>
 
               <div class="lifecycle-row">
@@ -708,7 +1056,7 @@
                 <span class="lifecycle-num">14:00–18:00</span>
                 <h3 class="lifecycle-title">Gastamos cuando está cara</h3>
                 <p class="lifecycle-text">En verano (14:00–18:00) la luz sube a $1.2850, así que usamos la energía guardada en vez de comprarla cara.</p>
-                <span class="lifecycle-link" style="border-bottom: none; cursor: default;">Ahorras $0.6040</span>
+                <span class="lifecycle-link bess-lifecycle-static">Ahorras $0.6040</span>
               </div>
 
               <div class="lifecycle-row">
@@ -768,24 +1116,24 @@
                   <div>
                     <div class="bess-sim-top">
                       <h3 class="card-title-md">Prueba cuánto ahorras</h3>
-                      <span id="bessSimPctLabel" style="color: var(--gold-bright); font-size: 0.84rem; font-weight: 700;">100% de la batería</span>
+                      <span id="bessSimPctLabel" class="bess-sim-pct">100% de la batería</span>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 0.85rem;">
+                    <p class="bess-sim-desc">
                       Mueve la barra para ver qué pasa si usas un poquito o toda la batería en la hora cara.
                     </p>
                     <input type="range" id="bessUsageSlider" min="25" max="100" step="25" value="${bessUsagePct}" aria-label="Cuánto usar de la batería en hora cara">
                   </div>
-                  <div class="featured-mini-meta bess-sim-readouts" style="padding-top: 0.65rem; border-top: 1px solid var(--border);">
+                  <div class="featured-mini-meta bess-sim-readouts bess-sim-readouts-row">
                     <div>
-                      <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">Energía usada</span>
-                      <strong id="bessSimKwhVal" style="color: var(--grid-teal); font-size: 0.95rem;">20,000 kWh</strong>
+                      <span class="bess-sim-metric-label">Energía usada</span>
+                      <strong id="bessSimKwhVal" class="bess-sim-kwh-val">20,000 kWh</strong>
                     </div>
                     <div>
-                      <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">Ahorro al mes</span>
+                      <span class="bess-sim-metric-label">Ahorro al mes</span>
                       <strong id="bessSimMonthVal" class="featured-price-tag">$12,080 MXN</strong>
                     </div>
                     <div>
-                      <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">Ahorro al año</span>
+                      <span class="bess-sim-metric-label">Ahorro al año</span>
                       <strong id="bessSimYearVal" class="featured-price-tag">$144,960 MXN</strong>
                     </div>
                   </div>
@@ -793,20 +1141,20 @@
 
                 <div class="featured-mini-row">
                   <div>
-                    <h3 class="card-title-md" style="margin-bottom: 0.4rem;">Ejemplo en una nave de 10,000 m²</h3>
-                    <p style="color: var(--text-muted); font-size: 0.86rem;">
+                    <h3 class="card-title-md bess-example-title">Ejemplo en una nave de 10,000 m²</h3>
+                    <p class="bess-example-desc">
                       Si pagas unos $358,000 al mes de luz, una batería de 300 kW (~$3.885M MXN) puede ayudarte a ahorrar cerca de $70,000 a $75,000 al mes.
                     </p>
                   </div>
                   <div class="featured-mini-meta">
-                    <span style="color: var(--grid-teal); font-size: 0.84rem; font-weight: 600;">Ahorro en luz y picos</span>
-                    <button type="button" class="lifecycle-link add-bess-btn" data-sku="BESS-GDMTH-300" style="background: none; border-top: none; border-left: none; border-right: none; cursor: pointer;">Cotizar 300 kW</button>
+                    <span class="bess-example-tag">Ahorro en luz y picos</span>
+                    <button type="button" class="lifecycle-link add-bess-btn bess-quote-link-btn" data-sku="BESS-GDMTH-300">Cotizar 300 kW</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="section-header" style="margin-top: 1rem;">
+            <div class="section-header bess-section-top">
               <h2 class="section-title">Equipos grandes para tu negocio</h2>
               <p class="section-desc">
                 Las baterías pequeñas de casa (6 kW) no alcanzan para una nave o fábrica. Estos son los equipos grandes que sí aguantan.
@@ -893,11 +1241,11 @@
               </div>
             </div>
 
-            <div class="plans-panel" style="margin-bottom: 3.5rem;">
-              <div class="section-header" style="margin-bottom: 1.25rem;">
+            <div class="plans-panel bess-plans-panel">
+              <div class="section-header bess-plans-header">
                 <div>
                   <h3 class="panel-title">¿Cómo empezamos?</h3>
-                  <p class="section-desc" style="margin-top: 0.35rem;">
+                  <p class="section-desc bess-plans-desc">
                     Revisamos tus recibos sin costo y te decimos qué tamaño te conviene.
                   </p>
                 </div>
@@ -913,7 +1261,7 @@
                       <h4 class="card-title-md">Formas de pagarlo</h4>
                       <span class="bess-tag-gold">3 opciones</span>
                     </div>
-                    <ul class="service-checklist" style="border-top: none; padding-top: 0; margin-bottom: 1rem;">
+                    <ul class="service-checklist bess-plan-list">
                       <li><i class="fa-solid fa-check"></i><span><strong>Comprarlo directo:</strong> Todo el ahorro es tuyo desde el primer día.</span></li>
                       <li><i class="fa-solid fa-check"></i><span><strong>Pagar por energía:</strong> Sin poner todo el dinero de entrada.</span></li>
                       <li><i class="fa-solid fa-check"></i><span><strong>Con financiamiento:</strong> 70% de anticipo y se va pagando con lo que ahorras.</span></li>
@@ -930,18 +1278,18 @@
                       <h4 class="card-title-md">Habla con nosotros</h4>
                       <span class="bess-tag-teal">Tijuana, B.C.</span>
                     </div>
-                    <div class="bess-contact-rows" style="margin: 0.5rem 0 1.2rem;">
+                    <div class="bess-contact-rows bess-contact-rows-compact">
                       <div class="bess-contact-row">
                         <span>Te asesora</span>
                         <strong>Ricardo Lara Ferreiro</strong>
                       </div>
                       <div class="bess-contact-row">
                         <span>Teléfono</span>
-                        <a href="tel:+526643623051" style="color: var(--gold-bright); text-decoration: none; font-weight: 600;">+52 664 362 3051</a>
+                        <a href="tel:+526643623051" class="bess-contact-link">+52 664 362 3051</a>
                       </div>
                       <div class="bess-contact-row">
                         <span>Correo</span>
-                        <a href="mailto:rlara@constructorag6.com" style="color: var(--gold-bright); text-decoration: none; font-weight: 600;">rlara@constructorag6.com</a>
+                        <a href="mailto:rlara@constructorag6.com" class="bess-contact-link">rlara@constructorag6.com</a>
                       </div>
                     </div>
                   </div>
@@ -985,10 +1333,10 @@
         usageSlider.addEventListener('change', handleUsageInput);
       }
 
-      document.querySelectorAll('.bess-season-btn').forEach(btn => {
+      document.querySelectorAll('.bess-season-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           bessSeason = btn.dataset.season || 'verano';
-          document.querySelectorAll('.bess-season-btn').forEach(b => {
+          document.querySelectorAll('.bess-season-btn').forEach((b) => {
             b.classList.toggle('active', b === btn);
           });
           updateBessTelemetry(bessHour);
@@ -1010,10 +1358,10 @@
         });
       }
 
-      document.querySelectorAll('.add-bess-btn').forEach(btn => {
+      document.querySelectorAll('.add-bess-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const item = BESS_SOLUTIONS.find(s => s.sku === btn.dataset.sku);
-          if (item) {
+          const item = BESS_SOLUTIONS.find((s) => s.sku === btn.dataset.sku);
+          if (item && typeof addToCart === 'function') {
             addToCart(item.sku, item.name, item.price, 1);
           }
         });
@@ -1022,10 +1370,10 @@
       if (!window._bessResizeBound) {
         window._bessResizeBound = true;
         window.addEventListener('resize', () => {
-          if (window.state && window.state.activeRoute === 'bess') {
+          if (isOnBessRoute()) {
             mountCanvasInSlot();
             resizeBessCanvas();
-            renderBessFrame(0);
+            renderBessFrame(performance.now ? performance.now() : 0);
           }
         });
       }
@@ -1044,12 +1392,14 @@
       if (isReducedMotion()) {
         renderBessFrame(0);
       } else {
-        requestAnimationFrame(() => {
+        requestAnimationFrame((nowMs) => {
           mountCanvasInSlot();
           resizeBessCanvas();
-          updateBessTelemetry(bessHour);
+          renderBessFrame(nowMs || 0);
+          if (!animFrameId && isOnBessRoute()) {
+            animFrameId = requestAnimationFrame(drawBessBannerScene);
+          }
         });
-        animFrameId = requestAnimationFrame(drawBessBannerScene);
       }
     }
   });
