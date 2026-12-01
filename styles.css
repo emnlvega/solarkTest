@@ -3040,7 +3040,15 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .ind-band-light .bess-table thead th {
-        color: #0f172a;
-        background: linear-gradient(180deg, rgba(37, 82, 99, 0.14) 0%, rgba(111, 158, 176, 0.08) 100%);
-        border-bottom-color: rgba(15, 23, 42, 0.22);
-      }
+  color: #0f172a;
+  background: linear-gradient(180deg, rgba(37, 82, 99, 0.14) 0%, rgba(111, 158, 176, 0.08) 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.22);
+}
+
+.cart-drawer:not(.open) {
+  box-shadow: none;
+}
+
+.cart-drawer {
+  box-shadow: none;
+}
