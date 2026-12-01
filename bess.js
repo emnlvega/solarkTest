@@ -959,11 +959,14 @@
                 </p>
 
                 <div class="hero-cta-row">
-                  <button type="button" class="btn-primary add-bess-btn" data-sku="BESS-GDMTH-300">
-                    <span>Agregar batería 300 kW</span>
-                  </button>
-                  <a href="#cotizar" data-route="cotizar" class="btn-secondary">
-                    <span>Mandar mis recibos de luz</span>
+                  <a href="#bess-residencial" data-route="bess-residencial" class="btn-secondary">
+                    <span>BESS Residencial</span>
+                  </a>
+                  <a href="#bess-comercial" data-route="bess-comercial" class="btn-secondary">
+                    <span>BESS Comercial</span>
+                  </a>
+                  <a href="#bess-industrial" data-route="bess-industrial" class="btn-primary">
+                    <span>BESS Industrial</span>
                   </a>
                 </div>
               </div>

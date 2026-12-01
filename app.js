@@ -58,7 +58,17 @@ function bindRouteLinks(root = document) {
 }
 
 function navigateToRoute(routeKey) {
-  const validRoutes = ['inicio', 'bess', 'productos', 'servicios', 'proyectos', 'calculadora', 'cotizar'];
+  const validRoutes = [
+    'inicio',
+    'bess-residencial',
+    'bess-comercial',
+    'bess-industrial',
+    'productos',
+    'servicios',
+    'proyectos',
+    'calculadora',
+    'cotizar'
+  ];
   const target = validRoutes.includes(routeKey) ? routeKey : 'inicio';
   state.activeRoute = target;
 
@@ -77,6 +87,17 @@ function navigateToRoute(routeKey) {
     link.classList.toggle('active', link.dataset.route === target);
   });
 
+  const bessTrigger = document.querySelector('.nav-dropdown-trigger');
+  if (bessTrigger) {
+    bessTrigger.classList.toggle('active', target.startsWith('bess-'));
+    bessTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  const bessDropdown = document.getElementById('bessDropdownItem');
+  if (bessDropdown) {
+    bessDropdown.classList.remove('is-open');
+  }
+
   const mobileDrawer = document.getElementById('mobileDrawer');
   if (mobileDrawer) {
     mobileDrawer.classList.remove('open');
@@ -84,6 +105,44 @@ function navigateToRoute(routeKey) {
 
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
+
+function initBessDropdown() {
+  const dropdown = document.getElementById('bessDropdownItem');
+  if (!dropdown) return;
+  const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+  const menu = dropdown.querySelector('.nav-dropdown-menu');
+
+  const setOpen = (open) => {
+    dropdown.classList.toggle('is-open', open);
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+  };
+
+  dropdown.addEventListener('pointerenter', () => setOpen(true));
+  dropdown.addEventListener('pointerleave', () => {
+    setOpen(false);
+    if (trigger && document.activeElement === trigger) {
+      trigger.blur();
+    }
+  });
+
+  if (menu) {
+    menu.addEventListener('click', () => {
+      setOpen(false);
+      if (trigger) trigger.blur();
+    });
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initPinnedHeaderScroll();
+  initMobileMenu();
+  initBessDropdown();
+  initCartDrawer();
+  initModals();
+  initRouter();
+});
 
 function initRouter() {
   bindRouteLinks(document);

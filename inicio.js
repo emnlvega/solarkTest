@@ -9,16 +9,539 @@
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  function injectInicioStyles() {
+    if (document.getElementById('inicioVariedStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'inicioVariedStyles';
+    style.textContent = `
+      #monumentalHeroBanner {
+        position: relative;
+        z-index: 20;
+        margin-top: calc((var(--header-height, 72px) + 12px) * -1);
+        padding-top: calc(var(--header-height, 72px) + 0.5rem);
+        padding-bottom: 1.5rem;
+        min-height: 490px;
+        max-height: none;
+        overflow: visible;
+      }
+      #monumentalHeroBanner .hero-content-layer {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      #monumentalHeroBanner .hero-title {
+        margin-bottom: 0.45rem;
+      }
+      #monumentalHeroBanner .hero-subtitle {
+        margin-bottom: 0.85rem;
+      }
+      #monumentalHeroBanner .hero-spec-bar {
+        margin-top: 1rem;
+      }
+      .ini-hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+        z-index: 0;
+      }
+      .ini-hero-photo-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(9, 10, 12, 0.42) 0%, rgba(9, 10, 12, 0.28) 50%, rgba(9, 10, 12, 0.62) 100%),
+          radial-gradient(ellipse at top left, rgba(212, 175, 55, 0.12), transparent 60%);
+        z-index: 1;
+      }
+      .ini-preview-head {
+        margin-top: 2.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .ini-preview-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--text-main);
+        margin-bottom: 0.65rem;
+      }
+      .ini-preview-desc {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        max-width: 62ch;
+      }
+      .ini-preview-unboxed {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding-top: 1.5rem;
+        padding-bottom: 4.5rem;
+      }
+      .schematic-card {
+        margin-top: 1.5rem;
+      }
+      .featured-stack {
+        margin-top: 1.5rem;
+      }
+      .ini-section {
+        padding: 4.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .ini-section-teal {
+        background:
+          radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
+          linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+      }
+      .ini-section-elevated {
+        background:
+          radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
+          linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      }
+      .ini-section-void {
+        background:
+          radial-gradient(ellipse at bottom left, var(--grid-teal-dim), transparent 58%),
+          var(--bg-void);
+      }
+
+      .ini-anim-panel {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: stretch;
+        margin-bottom: 2.25rem;
+      }
+      @media (min-width: 960px) {
+        .ini-anim-panel { grid-template-columns: 1.35fr 0.65fr; }
+      }
+      .ini-anim-left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .ini-anim-canvas-box {
+        position: relative;
+        flex: 1;
+        min-height: 225px;
+        border: 1px solid var(--border-gold);
+        background: var(--bg-void);
+        overflow: hidden;
+      }
+      .ini-anim-canvas-box .hero-banner-canvas {
+        width: 100%;
+        height: 100%;
+        min-height: 225px;
+        display: block;
+      }
+      .ini-anim-slider-bar {
+        background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        border: 1px solid var(--border);
+        padding: 0.85rem 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .ini-anim-slider-bar input[type="range"] {
+        width: 100%;
+      }
+      .ini-anim-explain {
+        background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        border-top: 3px solid var(--gold);
+        padding: 1.65rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.15rem;
+      }
+      .ini-anim-explain h3 {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 0.45rem;
+      }
+      .ini-anim-explain p {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .ini-anim-telemetry-block {
+        background: var(--bg-void);
+        border: 1px solid var(--border);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+      .ini-anim-telemetry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-muted);
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .ini-anim-telemetry-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+      }
+      .ini-anim-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .ini-anim-stat span {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+      .ini-anim-stat strong {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+      .ini-anim-control-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+      .ini-anim-bullets {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+      .ini-anim-bullets li strong {
+        color: var(--gold-bright);
+        font-family: var(--font-mono);
+        margin-right: 0.35rem;
+      }
+
+      .ini-showcase-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 2.25rem;
+      }
+      @media (min-width: 900px) {
+        .ini-showcase-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .ini-showcase-card {
+        position: relative;
+        height: 225px;
+        overflow: hidden;
+        background: var(--bg-void);
+      }
+      .ini-showcase-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .ini-showcase-card:hover img {
+        transform: scale(1.06);
+      }
+      .ini-showcase-scrim {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 1.35rem 1.25rem 1rem;
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 100%);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+      .ini-showcase-scrim strong {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        color: var(--text-main);
+      }
+      .ini-showcase-scrim span {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--gold-bright);
+      }
+
+      .ini-cycle-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+      @media (min-width: 720px) {
+        .ini-cycle-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (min-width: 1080px) {
+        .ini-cycle-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+      .ini-cycle-card {
+        background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        padding: 1.65rem 1.55rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .ini-cycle-card:nth-child(1) { border-top: 3px solid var(--grid-teal); }
+      .ini-cycle-card:nth-child(2) { border-top: 3px solid var(--gold); }
+      .ini-cycle-card:nth-child(3) { border-top: 3px solid var(--grid-teal); }
+      .ini-cycle-card:nth-child(4) { border-top: 3px solid var(--gold-bright); }
+      .ini-cycle-tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--grid-teal);
+      }
+      .ini-cycle-title {
+        font-family: var(--font-display);
+        font-size: 1.28rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.15;
+      }
+      .ini-cycle-text {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        flex-grow: 1;
+      }
+
+      .ini-action-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+      @media (min-width: 900px) {
+        .ini-action-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .ini-img-btn {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 230px;
+        width: 100%;
+        padding: 1.65rem;
+        text-align: left;
+        text-decoration: none;
+        overflow: hidden;
+        cursor: pointer;
+        background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-void) 100%);
+        border: 1px solid var(--border-gold);
+        transition: border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+      .ini-img-btn:hover {
+        border-color: var(--gold-bright);
+        box-shadow: var(--shadow-elevation);
+      }
+      .ini-img-btn-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.44;
+        filter: saturate(0.85) contrast(1.05);
+        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease;
+        z-index: 0;
+      }
+      .ini-img-btn:hover .ini-img-btn-bg {
+        transform: scale(1.08);
+        opacity: 0.62;
+        filter: saturate(1.12) contrast(1.1);
+      }
+      .ini-img-btn-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.9) 100%);
+        transition: background 0.3s ease;
+        z-index: 1;
+      }
+      .ini-img-btn:hover .ini-img-btn-scrim {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.84) 100%);
+      }
+      .ini-img-btn-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        transform: translateY(0);
+        transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .ini-img-btn:hover .ini-img-btn-content {
+        transform: translateY(-4px);
+      }
+      .ini-img-btn-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+      }
+      .ini-img-btn-title {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.12;
+        color: var(--text-main);
+      }
+      .ini-img-btn-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+      }
+      .ini-img-btn-cta {
+        margin-top: 0.45rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        transition: color 0.25s ease;
+      }
+      .ini-img-btn-cta i {
+        transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .ini-img-btn:hover .ini-img-btn-cta {
+        color: var(--text-main);
+      }
+      .ini-img-btn:hover .ini-img-btn-cta i {
+        transform: translateX(6px) scale(1.12);
+      }
+
+      @media (max-width: 899px) {
+        #monumentalHeroBanner .hero-content-layer,
+        .ini-section .container-2,
+        .ini-preview-unboxed {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        #monumentalHeroBanner .hero-spec-bar {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.65rem;
+        }
+        #monumentalHeroBanner .hero-strip-cell {
+          padding: 0.85rem 0.9rem;
+        }
+        .ini-section {
+          padding: 3rem 0;
+        }
+        .ini-anim-canvas-box,
+        .ini-anim-canvas-box .hero-banner-canvas {
+          min-height: 190px;
+        }
+        .ini-anim-explain {
+          padding: 1.25rem;
+        }
+        .ini-showcase-grid {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 0.9rem;
+          padding-bottom: 0.5rem;
+          margin-bottom: 1.75rem;
+          scrollbar-width: none;
+        }
+        .ini-showcase-grid::-webkit-scrollbar {
+          display: none;
+        }
+        .ini-showcase-card {
+          flex: 0 0 78%;
+          height: 185px;
+          scroll-snap-align: start;
+        }
+        .ini-cycle-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.85rem;
+          margin-bottom: 1.75rem;
+        }
+        .ini-cycle-card {
+          padding: 1.15rem 1rem;
+          gap: 0.45rem;
+        }
+        .ini-cycle-title {
+          font-size: 1.08rem;
+        }
+        .ini-cycle-text {
+          font-size: 0.8rem;
+          line-height: 1.45;
+        }
+        .featured-stack {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.85rem;
+        }
+        .featured-mini-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.65rem;
+          padding: 1rem;
+        }
+        .featured-mini-meta {
+          align-items: flex-start;
+          gap: 0.35rem;
+        }
+        .ini-action-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.85rem;
+          margin-top: 1.35rem;
+        }
+        .ini-action-grid .ini-img-btn:last-child {
+          grid-column: 1 / -1;
+          min-height: 175px;
+        }
+        .ini-img-btn {
+          min-height: 165px;
+          padding: 1.1rem;
+        }
+        .ini-img-btn-title {
+          font-size: 1.12rem;
+        }
+        .ini-img-btn-desc {
+          font-size: 0.78rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ini-showcase-card img,
+        .ini-img-btn-bg,
+        .ini-img-btn-content,
+        .ini-img-btn-cta i { transition: none; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   function resizeHeroCanvas() {
-    const banner = document.getElementById('monumentalHeroBanner');
+    const box = document.getElementById('iniSolarCanvasBox');
     heroCanvas = document.getElementById('heroSolarCanvas');
-    if (!banner || !heroCanvas) return;
+    if (!box || !heroCanvas) return;
     heroCtx = heroCanvas.getContext('2d');
     if (!heroCtx) return;
-    const rect = banner.getBoundingClientRect();
+    const rect = box.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvasWidth = Math.max(320, Math.round(rect.width));
-    canvasHeight = Math.max(460, Math.round(rect.height));
+    canvasHeight = Math.max(190, Math.round(rect.height));
     heroCanvas.width = Math.round(canvasWidth * dpr);
     heroCanvas.height = Math.round(canvasHeight * dpr);
     heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -37,8 +560,8 @@
     const ctx = heroCtx;
     const t = (Number(appState.sunPercent) || 52) / 100;
     const zenith = Math.sin(t * Math.PI);
-    const sunX = canvasWidth * (0.28 + t * 0.56) + (appState.pointerOffsetX || 0) * 26;
-    const sunY = canvasHeight * (0.52 - zenith * 0.36) + (appState.pointerOffsetY || 0) * 14;
+    const sunX = canvasWidth * (0.2 + t * 0.62) + (appState.pointerOffsetX || 0) * 20;
+    const sunY = canvasHeight * (0.42 - zenith * 0.28) + (appState.pointerOffsetY || 0) * 10;
 
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
@@ -49,42 +572,43 @@
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-    const bloomRadius = Math.max(canvasWidth, canvasHeight) * 0.45;
-    const sunBloom = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, bloomRadius);
+    const bloomRadius = Math.max(canvasWidth, canvasHeight) * 0.36;
+    const sunBloom = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, bloomRadius);
     sunBloom.addColorStop(0, `rgba(240, 215, 140, ${0.38 + zenith * 0.2})`);
     sunBloom.addColorStop(0.32, `rgba(212, 175, 55, ${0.18 + zenith * 0.12})`);
     sunBloom.addColorStop(1, 'rgba(9, 10, 12, 0)');
     ctx.fillStyle = sunBloom;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-    const roofLeftX = canvasWidth * 0.22 + (appState.pointerOffsetX || 0) * 10;
-    const roofRightX = canvasWidth * 0.97 + (appState.pointerOffsetX || 0) * 10;
-    const roofTopY = canvasHeight * 0.50;
-    const roofBottomY = canvasHeight * 0.94;
+    const arrayWidth = canvasWidth * 0.68;
+    const roofLeftX = (canvasWidth - arrayWidth) * 0.46 + (appState.pointerOffsetX || 0) * 8;
+    const roofRightX = roofLeftX + arrayWidth;
+    const roofTopY = canvasHeight * 0.46;
+    const roofBottomY = canvasHeight * 0.88;
 
     ctx.fillStyle = '#121418';
     ctx.strokeStyle = 'rgba(240, 215, 140, 0.48)';
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.moveTo(roofLeftX, roofBottomY);
-    ctx.lineTo(roofLeftX + canvasWidth * 0.18, roofTopY);
+    ctx.lineTo(roofLeftX + arrayWidth * 0.14, roofTopY);
     ctx.lineTo(roofRightX, roofTopY);
-    ctx.lineTo(roofRightX - canvasWidth * 0.08, roofBottomY);
+    ctx.lineTo(roofRightX - arrayWidth * 0.06, roofBottomY);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    const rows = 4;
+    const rows = 3;
     const cols = 6;
     const sweepPhase = isReducedMotion() ? 0.5 : (((timeMs * 0.00018) + t) % 1);
 
     for (let r = 0; r < rows; r++) {
       const v0 = r / rows;
-      const v1 = (r + 0.85) / rows;
-      const yRowTop = roofTopY + 18 + v0 * (roofBottomY - roofTopY - 38);
-      const yRowBot = roofTopY + 18 + v1 * (roofBottomY - roofTopY - 38);
-      const xRowStartTop = (roofLeftX + canvasWidth * 0.18) * (1 - v0 * 0.72) + roofLeftX * (v0 * 0.50);
-      const xRowEndTop = roofRightX - 130;
+      const v1 = (r + 0.82) / rows;
+      const yRowTop = roofTopY + 10 + v0 * (roofBottomY - roofTopY - 20);
+      const yRowBot = roofTopY + 10 + v1 * (roofBottomY - roofTopY - 20);
+      const xRowStartTop = (roofLeftX + arrayWidth * 0.14) * (1 - v0 * 0.72) + roofLeftX * (v0 * 0.50);
+      const xRowEndTop = roofRightX - arrayWidth * 0.08;
 
       for (let c = 0; c < cols; c++) {
         const u0 = c / cols;
@@ -103,8 +627,8 @@
         ctx.beginPath();
         ctx.moveTo(x0, yRowTop);
         ctx.lineTo(x1, yRowTop);
-        ctx.lineTo(x1 - 8, yRowBot);
-        ctx.lineTo(x0 - 8, yRowBot);
+        ctx.lineTo(x1 - 6, yRowBot);
+        ctx.lineTo(x0 - 6, yRowBot);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
@@ -112,7 +636,7 @@
         ctx.strokeStyle = 'rgba(240, 215, 140, 0.25)';
         ctx.lineWidth = 0.85;
         const midX0 = (x0 + x1) * 0.5;
-        const midX1 = midX0 - 8;
+        const midX1 = midX0 - 6;
         ctx.beginPath();
         ctx.moveTo(midX0, yRowTop);
         ctx.lineTo(midX1, yRowBot);
@@ -132,8 +656,8 @@
     ctx.strokeStyle = `rgba(240, 215, 140, ${(0.22 + zenith * 0.2).toFixed(3)})`;
     ctx.lineWidth = 1.25;
     for (let i = 0; i < 4; i++) {
-      const targetX = roofLeftX + canvasWidth * (0.28 + i * 0.15);
-      const targetY = roofTopY + 26;
+      const targetX = roofLeftX + arrayWidth * (0.2 + i * 0.2);
+      const targetY = roofTopY + 14;
       ctx.beginPath();
       ctx.moveTo(sunX, sunY);
       ctx.lineTo(targetX, targetY);
@@ -216,11 +740,16 @@
 
   registerPage('inicio', {
     render() {
+      injectInicioStyles();
       const currentSun = window.state ? window.state.sunPercent : 52;
       return `
         <section class="monumental-hero" id="monumentalHeroBanner">
-          <canvas class="hero-banner-canvas" id="heroSolarCanvas" aria-label="Escena arquitectónica de paneles solares monocristalinos"></canvas>
-          <div class="hero-banner-overlay"></div>
+          <img
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80"
+            alt="Arreglo de paneles solares monocristalinos de alta eficiencia"
+            class="ini-hero-photo"
+          >
+          <div class="ini-hero-photo-scrim"></div>
 
           <div class="container hero-content-layer">
             <div class="hero-main-row">
@@ -239,34 +768,6 @@
                     <span>Simular ahorro CFE</span>
                   </a>
                 </div>
-              </div>
-
-              <div class="hero-telemetry-console">
-                <div class="console-top-bar">
-                  <span>Telemetría de arreglo solar</span>
-                  <span class="console-time-val" id="hudTimeDisplay">13:30 hrs</span>
-                </div>
-
-                <div class="console-metrics-row">
-                  <div class="console-mini-stat">
-                    <span>Ángulo solar</span>
-                    <strong id="hudAngleVal">48°</strong>
-                  </div>
-                  <div class="console-mini-stat">
-                    <span>Irradiación</span>
-                    <strong id="hudIrradianceVal">968 W/m²</strong>
-                  </div>
-                  <div class="console-mini-stat">
-                    <span>Salida del arreglo</span>
-                    <strong id="liveWattageOutput">8.42 kW</strong>
-                  </div>
-                </div>
-
-                <div class="console-slider-meta">
-                  <label for="sunAngleSlider">Trayectoria solar y reflexión</label>
-                  <span id="azimuthPercentLabel" style="color: var(--gold-bright); font-weight: 600;">52% cenit</span>
-                </div>
-                <input type="range" id="sunAngleSlider" min="5" max="95" value="${currentSun}" aria-label="Control de ángulo solar en el banner">
               </div>
             </div>
 
@@ -291,8 +792,8 @@
           </div>
         </section>
 
-        <section class="section">
-          <div class="container-2">
+        <section class="ini-section ini-section-teal">
+          <div class="container-2 ini-preview-unboxed">
             <div class="section-header">
               <h2 class="section-title-2">Ciclo técnico de obra</h2>
               <p class="section-desc-2">
@@ -300,109 +801,260 @@
               </p>
             </div>
 
-            <div class="lifecycle-list">
-              <div class="lifecycle-row">
-                <span class="lifecycle-num">Suministro</span>
-                <h3 class="lifecycle-title">Venta directa</h3>
-                <p class="lifecycle-text">Módulos N-Type bifaciales, inversores híbridos, baterías LiFePO4 y kits residenciales con disponibilidad en MXN.</p>
-                <a href="#productos" data-route="productos" class="lifecycle-link">Ir a productos</a>
+            <div class="ini-anim-panel">
+              <div class="ini-anim-left">
+                <div class="ini-anim-canvas-box" id="iniSolarCanvasBox">
+                  <canvas class="hero-banner-canvas" id="heroSolarCanvas" aria-label="Simulación de incidencia solar sobre módulos fotovoltaicos"></canvas>
+                </div>
+                <div class="ini-anim-slider-bar">
+                  <div class="ini-anim-control-head">
+                    <label for="sunAngleSlider">Trayectoria solar y reflexión</label>
+                    <span id="azimuthPercentLabel" style="color: var(--gold-bright); font-weight: 600;">52% cenit</span>
+                  </div>
+                  <input type="range" id="sunAngleSlider" min="5" max="95" value="${currentSun}" aria-label="Control de ángulo solar en la animación">
+                </div>
               </div>
 
-              <div class="lifecycle-row">
-                <span class="lifecycle-num">Obra CFE</span>
-                <h3 class="lifecycle-title">Instalación y CFE</h3>
-                <p class="lifecycle-text">Montaje estructural en aluminio anodizado, protecciones AC/DC y gestión completa de interconexión bidireccional.</p>
-                <a href="#servicios" data-route="servicios" class="lifecycle-link">Ver instalación</a>
-              </div>
+              <div class="ini-anim-explain">
+                <div>
+                  <span class="ini-cycle-tag">Incidencia y barrido solar</span>
+                  <h3>Cómo responde el arreglo a la trayectoria</h3>
+                  <p>
+                    A medida que el sol avanza hacia el cenit, aumenta la irradiación en W/m² y el ángulo de incidencia sobre las celdas N-Type, elevando la generación instantánea del sistema.
+                  </p>
+                </div>
 
-              <div class="lifecycle-row">
-                <span class="lifecycle-num">Mantenimiento</span>
-                <h3 class="lifecycle-title">Limpieza 000 PPM</h3>
-                <p class="lifecycle-text">Remoción de sarro y polvo mineral con agua desionizada de cero sólidos disueltos sin dañar el vidrio antirreflejante.</p>
-                <a href="#servicios" data-route="servicios" class="lifecycle-link">Agendar limpieza</a>
-              </div>
+                <div class="ini-anim-telemetry-block">
+                  <div class="ini-anim-telemetry-head">
+                    <span>Telemetría de arreglo solar</span>
+                    <span class="console-time-val" id="hudTimeDisplay">13:30 hrs</span>
+                  </div>
+                  <div class="ini-anim-telemetry-grid">
+                    <div class="ini-anim-stat">
+                      <span>Ángulo solar</span>
+                      <strong id="hudAngleVal">48°</strong>
+                    </div>
+                    <div class="ini-anim-stat">
+                      <span>Irradiación</span>
+                      <strong id="hudIrradianceVal">968 W/m²</strong>
+                    </div>
+                    <div class="ini-anim-stat">
+                      <span>Salida del arreglo</span>
+                      <strong id="liveWattageOutput">8.42 kW</strong>
+                    </div>
+                  </div>
+                </div>
 
-              <div class="lifecycle-row">
-                <span class="lifecycle-num">BESS y dron</span>
-                <h3 class="lifecycle-title">Almacenamiento y monitoreo</h3>
-                <p class="lifecycle-text">Bancos BESS para arbitraje horario en tarifa GDMTH, termografía aérea con dron y pólizas de mantenimiento.</p>
-                <a href="#bess" data-route="bess" class="lifecycle-link">Explorar BESS C&amp;I</a>
+                <ul class="ini-anim-bullets">
+                  <li><strong>01</strong> Mayor irradiación directa cerca del mediodía solar.</li>
+                  <li><strong>02</strong> Menor pérdida angular en cubiertas orientadas y calibradas.</li>
+                  <li><strong>03</strong> Ajuste en tiempo real desde el control de trayectoria.</li>
+                </ul>
               </div>
             </div>
 
-            <div class="home-preview-grid">
-              <div class="schematic-card">
-                <div class="schematic-header">
-                  <span>Esquema vectorial de captación e inversión</span>
-                  <span class="schematic-eff" id="hudEffVal">22.6% eficiencia</span>
-                </div>
-                <div class="schematic-viewport">
-                  <svg id="solarSchematicSvg" viewBox="0 0 640 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="goldRayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="var(--gold-bright)" stop-opacity="0.9" />
-                        <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.06" />
-                      </linearGradient>
-                      <linearGradient id="panelSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="var(--bg-elevated)" />
-                        <stop offset="100%" stop-color="var(--bg-void)" />
-                      </linearGradient>
-                    </defs>
-                    <line x1="40" y1="275" x2="600" y2="275" stroke="var(--border-strong)" stroke-dasharray="4 4" />
-                    <path d="M 115 220 A 215 155 0 0 1 525 220" stroke="var(--gold)" stroke-width="1.1" stroke-dasharray="5 5" fill="none" />
-                    <g id="solarRaysGroup"></g>
-                    <g id="sunOrbGroup" transform="translate(320, 65)">
-                      <circle r="22" fill="var(--gold-dim)" />
-                      <circle r="7" fill="var(--gold-bright)" />
-                    </g>
-                    <polygon points="155,222 320,162 485,222 320,282" fill="var(--bg-void)" stroke="var(--border-strong)" stroke-width="1.2" />
-                    <polygon points="186,216 264,187 312,206 234,235" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
-                    <polygon points="244,238 322,209 370,228 292,257" fill="url(#panelSurfaceGrad)" stroke="var(--gold-bright)" stroke-width="1.5" />
-                    <polygon points="332,187 410,216 362,235 284,206" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
-                    <polygon points="390,209 458,234 410,253 342,228" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
-                    <polyline points="320,282 320,306 475,306" stroke="var(--grid-teal)" stroke-width="1.4" fill="none" />
-                    <circle cx="475" cy="306" r="3.5" fill="var(--grid-teal)" />
-                    <text x="485" y="309" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Inversor híbrido DC/AC</text>
-                  </svg>
+            <div class="ini-showcase-grid">
+              <div class="ini-showcase-card">
+                <img
+                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1100&q=80"
+                  alt="Arreglo fotovoltaico monocristalino en cubierta"
+                >
+                <div class="ini-showcase-scrim">
+                  <strong>Ingeniería FV</strong>
+                  <span>22.8% celda N-Type</span>
                 </div>
               </div>
-
-              <div class="featured-stack">
-                <div class="featured-mini-row">
-                  <div>
-                    <h3 class="card-title-md" style="margin-bottom: 0.45rem;">Panel N-Type Bifacial 620W y kits DAC</h3>
-                    <p style="color: var(--text-muted); font-size: 0.88rem;">
-                      Hardware de alta densidad energética con garantía lineal de 25 años y cotización directa en MXN.
-                    </p>
-                  </div>
-                  <div class="featured-mini-meta">
-                    <span class="featured-price-tag">Desde $4,620 MXN</span>
-                    <a href="#productos" data-route="productos" class="lifecycle-link">Ver catálogo</a>
-                  </div>
+              <div class="ini-showcase-card">
+                <img
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=80"
+                  alt="Edificios comerciales y corporativos con respaldo energético"
+                >
+                <div class="ini-showcase-scrim">
+                  <strong>Comercio e industria</strong>
+                  <span>Tarifa GDMTH y BESS</span>
                 </div>
-
-                <div class="featured-mini-row">
-                  <div>
-                    <h3 class="card-title-md" style="margin-bottom: 0.45rem;">Portafolio residencial, comercial y agro</h3>
-                    <p style="color: var(--text-muted); font-size: 0.88rem;">
-                      Inspecciona elevaciones arquitectónicas, métricas de ahorro CFE y configuración eléctrica de obras instaladas.
-                    </p>
-                  </div>
-                  <div class="featured-mini-meta">
-                    <span style="color: var(--grid-teal); font-size: 0.86rem; font-weight: 600;">Expedientes técnicos</span>
-                    <a href="#proyectos" data-route="proyectos" class="lifecycle-link">Abrir proyectos</a>
-                  </div>
+              </div>
+              <div class="ini-showcase-card">
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80"
+                  alt="Residencia moderna con generación distribuida"
+                >
+                <div class="ini-showcase-scrim">
+                  <strong>Residencial DAC</strong>
+                  <span>Retorno ~2.8 años</span>
                 </div>
+              </div>
+            </div>
+
+            <div class="ini-cycle-grid">
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">Suministro</span>
+                <h3 class="ini-cycle-title">Venta directa</h3>
+                <p class="ini-cycle-text">Módulos N-Type bifaciales, inversores híbridos, baterías LiFePO4 y kits residenciales con disponibilidad en MXN.</p>
+                <a href="#productos" data-route="productos" class="lifecycle-link">Ir a productos</a>
+              </div>
+
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">Obra CFE</span>
+                <h3 class="ini-cycle-title">Instalación y CFE</h3>
+                <p class="ini-cycle-text">Montaje estructural en aluminio anodizado, protecciones AC/DC y gestión completa de interconexión bidireccional.</p>
+                <a href="#servicios" data-route="servicios" class="lifecycle-link">Ver instalación</a>
+              </div>
+
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">Mantenimiento</span>
+                <h3 class="ini-cycle-title">Limpieza 000 PPM</h3>
+                <p class="ini-cycle-text">Remoción de sarro y polvo mineral con agua desionizada de cero sólidos disueltos sin dañar el vidrio antirreflejante.</p>
+                <a href="#servicios" data-route="servicios" class="lifecycle-link">Agendar limpieza</a>
+              </div>
+
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">BESS y dron</span>
+                <h3 class="ini-cycle-title">Almacenamiento y monitoreo</h3>
+                <p class="ini-cycle-text">Bancos BESS para arbitraje horario en tarifa GDMTH, termografía aérea con dron y pólizas de mantenimiento.</p>
+                <a href="#bess" data-route="bess" class="lifecycle-link">Explorar BESS C&amp;I</a>
               </div>
             </div>
           </div>
         </section>
+
+        <div class="container-2 ini-preview-unboxed">
+          <div class="ini-preview-head">
+            <h2 class="ini-preview-title">Esquema de captación y equipos destacados</h2>
+            <p class="ini-preview-desc">
+              Visualiza la trayectoria de captación hacia el inversor híbrido junto con nuestras opciones principales de hardware y expedientes técnicos.
+            </p>
+          </div>
+
+          <div class="home-preview-grid">
+            <div class="schematic-card">
+              <div class="schematic-header">
+                <span>Esquema vectorial de captación e inversión</span>
+                <span class="schematic-eff" id="hudEffVal">22.6% eficiencia</span>
+              </div>
+              <div class="schematic-viewport">
+                <svg id="solarSchematicSvg" viewBox="0 0 640 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="goldRayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--gold-bright)" stop-opacity="0.9" />
+                      <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.06" />
+                    </linearGradient>
+                    <linearGradient id="panelSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--bg-elevated)" />
+                      <stop offset="100%" stop-color="var(--bg-void)" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="40" y1="275" x2="600" y2="275" stroke="var(--border-strong)" stroke-dasharray="4 4" />
+                  <path d="M 115 220 A 215 155 0 0 1 525 220" stroke="var(--gold)" stroke-width="1.1" stroke-dasharray="5 5" fill="none" />
+                  <g id="solarRaysGroup"></g>
+                  <g id="sunOrbGroup" transform="translate(320, 65)">
+                    <circle r="22" fill="var(--gold-dim)" />
+                    <circle r="7" fill="var(--gold-bright)" />
+                  </g>
+  <polygon points="155,222 320,162 485,222 320,282" fill="var(--bg-void)" stroke="var(--border-strong)" stroke-width="1.2" />
+  <polygon points="204,216 276,190 306,201 234,227" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+  <polygon points="246,232 318,206 348,217 276,243" fill="url(#panelSurfaceGrad)" stroke="var(--gold-bright)" stroke-width="1.5" />
+  <polygon points="288,248 360,222 390,233 318,259" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+<polygon points="308,175 430,218 400,229 278,186" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+
+                  <polyline points="320,282 320,306 475,306" stroke="var(--grid-teal)" stroke-width="1.4" fill="none" />
+                  <circle cx="475" cy="306" r="3.5" fill="var(--grid-teal)" />
+                  <text x="485" y="309" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Inversor híbrido DC/AC</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="featured-stack">
+              <div class="featured-mini-row">
+                <div>
+                  <h3 class="card-title-md" style="margin-bottom: 0.45rem;">Panel N-Type Bifacial 620W y kits DAC</h3>
+                  <p style="color: var(--text-muted); font-size: 0.88rem;">
+                    Hardware de alta densidad energética con garantía lineal de 25 años y cotización directa en MXN.
+                  </p>
+                </div>
+                <div class="featured-mini-meta">
+                  <span class="featured-price-tag">Desde $4,620 MXN</span>
+                  <a href="#productos" data-route="productos" class="lifecycle-link">Ver catálogo</a>
+                </div>
+              </div>
+
+              <div class="featured-mini-row">
+                <div>
+                  <h3 class="card-title-md" style="margin-bottom: 0.45rem;">Portafolio residencial, comercial y agro</h3>
+                  <p style="color: var(--text-muted); font-size: 0.88rem;">
+                    Inspecciona elevaciones arquitectónicas, métricas de ahorro CFE y configuración eléctrica de obras instaladas.
+                  </p>
+                </div>
+                <div class="featured-mini-meta">
+                  <span style="color: var(--grid-teal); font-size: 0.86rem; font-weight: 600;">Expedientes técnicos</span>
+                  <a href="#proyectos" data-route="proyectos" class="lifecycle-link">Abrir proyectos</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ini-action-grid">
+            <a href="#productos" data-route="productos" class="ini-img-btn">
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+                alt="Catálogo de paneles N-Type y kits solares"
+                class="ini-img-btn-bg"
+              >
+              <div class="ini-img-btn-scrim"></div>
+              <div class="ini-img-btn-content">
+                <span class="ini-img-btn-eyebrow">Catálogo en MXN</span>
+                <span class="ini-img-btn-title">Equipos y kits solares</span>
+                <span class="ini-img-btn-desc">Módulos N-Type bifaciales, inversores híbridos y kits DAC listos para cotizar.</span>
+                <span class="ini-img-btn-cta">
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <span>Explorar productos</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="#bess" data-route="bess" class="ini-img-btn">
+              <img
+                src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=1000&q=80"
+                alt="Sistemas de almacenamiento BESS para residencia y comercio"
+                class="ini-img-btn-bg"
+              >
+              <div class="ini-img-btn-scrim"></div>
+              <div class="ini-img-btn-content">
+                <span class="ini-img-btn-eyebrow">Respaldo y arbitraje</span>
+                <span class="ini-img-btn-title">Almacenamiento BESS</span>
+                <span class="ini-img-btn-desc">Bancos LiFePO4 residenciales y comerciales para tarifa GDMTH y respaldo continuo.</span>
+                <span class="ini-img-btn-cta">
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <span>Ver soluciones BESS</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="#cotizar" data-route="cotizar" class="ini-img-btn">
+              <img
+                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80"
+                alt="Cotización personalizada y análisis de recibos CFE"
+                class="ini-img-btn-bg"
+              >
+              <div class="ini-img-btn-scrim"></div>
+              <div class="ini-img-btn-content">
+                <span class="ini-img-btn-eyebrow">Diagnóstico CFE</span>
+                <span class="ini-img-btn-title">Cotizar proyecto</span>
+                <span class="ini-img-btn-desc">Evalúa tu consumo, interconexión y retorno de inversión sin costo inicial.</span>
+                <span class="ini-img-btn-cta">
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <span>Solicitar propuesta</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
       `;
     },
     init() {
       const appState = window.state;
       const slider = document.getElementById('sunAngleSlider');
-      const banner = document.getElementById('monumentalHeroBanner');
+      const box = document.getElementById('iniSolarCanvasBox');
 
       if (slider) {
         const handleSliderChange = (e) => {
@@ -412,9 +1064,9 @@
         slider.addEventListener('change', handleSliderChange);
       }
 
-      if (banner && appState) {
-        banner.addEventListener('mousemove', (e) => {
-          const rect = banner.getBoundingClientRect();
+      if (box && appState) {
+        box.addEventListener('mousemove', (e) => {
+          const rect = box.getBoundingClientRect();
           appState.pointerOffsetX = ((e.clientX - rect.left) / rect.width) - 0.5;
           appState.pointerOffsetY = ((e.clientY - rect.top) / rect.height) - 0.5;
           if (isReducedMotion()) {
@@ -422,7 +1074,7 @@
           }
         });
 
-        banner.addEventListener('mouseleave', () => {
+        box.addEventListener('mouseleave', () => {
           appState.pointerOffsetX = 0;
           appState.pointerOffsetY = 0;
           if (isReducedMotion()) {

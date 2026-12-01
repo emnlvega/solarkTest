@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
-  <style>:focus-visible { outline: 2px solid #f0d78c; outline-offset: 2px; }</style>
+  <style>:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }</style>
 </head>
 <body>
 
@@ -25,7 +25,16 @@
 
       <ul class="nav-links" id="desktopNavLinks">
         <li><a href="#inicio" data-route="inicio" class="active">Inicio</a></li>
-        <li><a href="#bess" data-route="bess">BESS</a></li>
+        <li class="nav-has-dropdown" id="bessDropdownItem">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="bessDropdownMenu">
+            BESS <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+          </button>
+          <ul class="nav-dropdown-menu" id="bessDropdownMenu" aria-label="Categorías BESS">
+            <li><a href="#bess-residencial" data-route="bess-residencial">BESS Residencial</a></li>
+            <li><a href="#bess-comercial" data-route="bess-comercial">BESS Comercial</a></li>
+            <li><a href="#bess-industrial" data-route="bess-industrial">BESS Industrial</a></li>
+          </ul>
+        </li>
         <li><a href="#productos" data-route="productos">Productos</a></li>
         <li><a href="#servicios" data-route="servicios">Servicios</a></li>
         <li><a href="#proyectos" data-route="proyectos">Proyectos</a></li>
@@ -35,7 +44,7 @@
 
       <div class="nav-actions">
         <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Abrir lista de cotización">
-          <i class="fa-solid fa-layer-group" style="color: var(--gold);" aria-hidden="true"></i>
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
           <span>Lista</span>
           <span class="cart-badge" id="cartCountBadge">0</span>
         </button>
@@ -54,6 +63,9 @@
       <ul class="mobile-drawer-links">
         <li><a href="#inicio" data-route="inicio">Inicio</a></li>
         <li><a href="#bess" data-route="bess">BESS</a></li>
+        <li class="mobile-sub-item"><a href="#bess-residencial" data-route="bess-residencial">BESS Residencial</a></li>
+        <li class="mobile-sub-item"><a href="#bess-comercial" data-route="bess-comercial">BESS Comercial</a></li>
+        <li class="mobile-sub-item"><a href="#bess-industrial" data-route="bess-industrial">BESS Industrial</a></li>
         <li><a href="#productos" data-route="productos">Productos</a></li>
         <li><a href="#servicios" data-route="servicios">Servicios</a></li>
         <li><a href="#proyectos" data-route="proyectos">Proyectos</a></li>
@@ -123,14 +135,14 @@
   </div>
 
   <div class="toast-notification" id="toastBanner" role="status">
-    <i class="fa-solid fa-circle-check" style="color: var(--gold-bright);" aria-hidden="true"></i>
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
     <span id="toastText">Elemento agregado a la cotización</span>
   </div>
 
-
-
   <script src="app.js"></script>
-  <script src="bess.js"></script>
+  <script src="bess-residencial.js"></script>
+  <script src="bess-comercial.js"></script>
+  <script src="bess-industrial.js"></script>
   <script src="inicio.js"></script>
   <script src="productos.js"></script>
   <script src="servicios.js"></script>
