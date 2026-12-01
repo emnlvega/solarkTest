@@ -409,6 +409,45 @@
         margin-right: 0.45rem;
       }
 
+      .res-home-ledger {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.75rem;
+      }
+      @media (min-width: 900px) {
+        .res-home-ledger { grid-template-columns: 1fr 1fr; }
+      }
+      .res-ledger-col {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        padding: 1.5rem 1.6rem;
+      }
+      .res-ledger-rows {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        margin-top: 0.75rem;
+      }
+      .res-ledger-rows li {
+        display: grid;
+        grid-template-columns: 2.2rem 1fr;
+        gap: 0.6rem;
+        padding: 0.7rem 0;
+        border-top: 1px solid var(--border);
+        font-size: 0.86rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .res-ledger-idx {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+
       .res-hw-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -680,6 +719,9 @@
         }
         .res-strip-3 > div {
           padding: 1rem 1.1rem;
+        }
+        .res-ledger-col {
+          padding: 1.15rem;
         }
         .res-hw-grid {
           display: flex;
@@ -1395,6 +1437,38 @@
               <div>
                 <strong><i class="fa-solid fa-volume-xmark"></i>Silencioso y limpio</strong>
                 Litio ferrofosfato (LFP) sin gases ni arranques de planta de gasolina.
+              </div>
+            </div>
+
+            <div class="res-home-ledger">
+              <div class="res-ledger-col">
+                <span class="res-card-label">Potencia y picos en casa</span>
+                <h3 class="card-title-md" style="margin-top: 0.35rem;">kW para arranque, kWh para horas</h3>
+                <ul class="res-ledger-rows">
+                  <li>
+                    <span class="res-ledger-idx">01</span>
+                    <span>Los <strong>kW</strong> determinan qué aparatos corren a la vez y el pico de arranque de motores, compresores o bombas.</span>
+                  </li>
+                  <li>
+                    <span class="res-ledger-idx">02</span>
+                    <span>Los <strong>kWh</strong> determinan cuántas horas dura el respaldo; agregar batería suma horas, no potencia del inversor.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="res-ledger-col">
+                <span class="res-card-label">Aislamiento y revisión en sitio</span>
+                <h3 class="card-title-md" style="margin-top: 0.35rem;">Respaldo en isla y alcance técnico</h3>
+                <ul class="res-ledger-rows">
+                  <li>
+                    <span class="res-ledger-idx">03</span>
+                    <span>En un apagón, el sistema aísla de la red de CFE para alimentar únicamente los circuitos críticos definidos.</span>
+                  </li>
+                  <li>
+                    <span class="res-ledger-idx">04</span>
+                    <span>En visita se revisan acometida, tensión, tablero, protecciones, transfer y puesta a tierra; instalación, paneles y materiales se cotizan aparte.</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>

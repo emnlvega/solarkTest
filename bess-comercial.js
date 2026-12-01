@@ -26,12 +26,12 @@
     discharging: {
       label: 'DESCARGA',
       modeText: 'Descarga en Punta y respaldo comercial',
-      desc: 'Suministra energía regulada a iluminación, refrigeración comercial, clima y punto de venta para frenar el costo de punta.'
+      desc: 'Suministra energía regulada a punto de venta, cobro, CCTV, comunicación, iluminación esencial y refrigeración o cadena fría seleccionada para frenar el costo de punta.'
     },
     standby: {
       label: 'ESPERA',
       modeText: 'Modo espera y vigilancia de red',
-      desc: 'Mantiene el banco listo en espera vigilando calidad de energía y picos de demanda en la tienda o plaza.'
+      desc: 'Mantiene el banco listo en espera vigilando calidad de energía y picos de demanda; los circuitos críticos y transferencia se validan según acometida, tablero y arranques.'
     }
   };
 
@@ -1514,7 +1514,7 @@
               <div>
                 <h1 class="hero-title">BESS Comercial: frena la hora cara en tu negocio</h1>
                 <p class="hero-subtitle">
-                  Para comercios, tiendas, plazas y corporativos en Tijuana con tarifa GDMTH: carga cuando la luz es barata, descarga cuando sube el recibo y protege tu equipo ante variaciones de red.
+                  Para comercio, restaurantes, veterinarias, cafeterías, farmacias y corporativos en Tijuana con tarifa GDMTH: carga cuando la luz es barata, descarga cuando sube el recibo y protege las cargas críticas que no quieres perder.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-com-sku">
@@ -1537,7 +1537,7 @@
               <span class="com-eyebrow">Operativa diaria</span>
               <h2 class="com-heading">Cómo opera un BESS en tarifa GDMTH</h2>
               <p class="com-lead">
-                A diferencia de un respaldo de pocos minutos, un banco BESS carga en ventanas de 3 a 5 horas, entrega onda senoidal pura constante y descarga en los bloques de mayor costo o demanda.
+                Definimos qué cargas críticas entran al respaldo y cuáles quedan fuera; el banco comercial carga en ventanas económicas, entrega onda senoidal pura constante y descarga en bloques de mayor costo o demanda.
               </p>
             </div>
 
@@ -1569,8 +1569,8 @@
                   alt="Punto de venta y operación comercial activa"
                 >
                 <div class="com-photo-caption">
-                  <strong>Tiendas y punto de venta</strong>
-                  <span>Continuidad en horario pico</span>
+                  <strong>Comercio, cafeterías y farmacias</strong>
+                  <span>Cobro, POS, comunicación y refrigeración o cadena fría elegida</span>
                 </div>
               </div>
               <div class="com-photo-card">
@@ -1579,8 +1579,8 @@
                   alt="Oficinas corporativas y climatización comercial"
                 >
                 <div class="com-photo-caption">
-                  <strong>Plazas y corporativos</strong>
-                  <span>Arbitraje + Peak Shaving</span>
+                  <strong>Restaurantes, veterinarias y plazas</strong>
+                  <span>Arbitraje + Peak Shaving en cargas seleccionadas</span>
                 </div>
               </div>
             </div>
@@ -1606,7 +1606,7 @@
                 </div>
                 <span class="com-cycle-phase">Filtrado continuo</span>
                 <h3>Energía limpia y respaldo</h3>
-                <p>El inversor entrega onda senoidal pura constante y absorbe variaciones de la red aislada de Baja California, cuidando clima, refrigeración, servidores y carga sensible.</p>
+                <p>El inversor entrega onda senoidal pura constante para punto de venta, internet, CCTV, iluminación esencial y refrigeración o cadena fría seleccionada; el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.</p>
                 <div class="com-cycle-stat">
                   <span>98.2%</span><small>eficiencia</small>
                 </div>
@@ -1791,7 +1791,7 @@
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  Cifras ilustrativas sobre historial de facturación y demanda máxima. También aplica Peak Shaving para cargos de demanda y distribución.
+                  Cifras ilustrativas sobre historial de facturación y demanda máxima. También aplica Peak Shaving para cargos de demanda y distribución; la visita valida arranques, simultaneidad y consumos reales.
                 </p>
               </div>
             </div>
@@ -1804,7 +1804,7 @@
               <span class="com-eyebrow">Arquitectura</span>
               <h2 class="com-heading">Solar + BESS: dos estrategias que se suman</h2>
               <p class="com-lead">
-                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente.
+                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente, y el diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos.
               </p>
             </div>
 
@@ -1848,7 +1848,7 @@
               <span class="com-eyebrow">Hardware</span>
               <h2 class="com-heading">Growatt WIT · Dyness DH200F</h2>
               <p class="com-lead">
-                Plataforma C&amp;I trifásica, LFP y escalable: del gabinete DH200F de 100 kW / 215 kWh hasta configuraciones multi-MW con DH800Y.
+                Plataforma C&amp;I trifásica, LFP y escalable: del gabinete DH200F de 100 kW / 215 kWh hasta configuraciones multi-MW con DH800Y; más batería suma energía pero no incrementa la potencia en kW del inversor, y la instalación se cotiza por separado.
               </p>
             </div>
 
@@ -1929,7 +1929,7 @@
               <span class="com-eyebrow com-eyebrow-gold">Siguiente paso</span>
               <h2 class="com-heading">Diagnóstico y dimensionamiento sin costo</h2>
               <p class="com-lead">
-                Analizamos 12 meses de tu recibo CFE y la curva de 15 minutos para calcular el ROI real sobre tu consumo. Sin compromiso.
+                Revisamos acometida, tablero, distancias, cargas críticas, arranques y 12 meses de tu recibo CFE; instalación, paneles y protecciones se cotizan por separado tras la evaluación.
               </p>
             </div>
 
@@ -1944,7 +1944,7 @@
                 <div class="com-img-btn-content">
                   <span class="com-img-btn-eyebrow">Referencia · $1,680,000 MXN</span>
                   <span class="com-img-btn-title">Agregar DH200F 215 kWh</span>
-                  <span class="com-img-btn-desc">Gabinete trifásico LFP + Growatt WIT para arbitraje y respaldo.</span>
+                  <span class="com-img-btn-desc">Gabinete trifásico LFP + Growatt WIT para arbitraje y respaldo; instalación aparte.</span>
                   <span class="com-img-btn-cta">
                     <i class="fa-solid fa-cart-plus"></i>
                     <span>Agregar al carrito</span>
@@ -1962,7 +1962,7 @@
                 <div class="com-img-btn-content">
                   <span class="com-img-btn-eyebrow">Diagnóstico GDMTH</span>
                   <span class="com-img-btn-title">Mandar recibos CFE</span>
-                  <span class="com-img-btn-desc">Evalúa 12 meses de facturación y perfil de 15 minutos sin costo.</span>
+                  <span class="com-img-btn-desc">Evalúa 12 meses de facturación, cargas críticas y perfil de 15 minutos sin costo.</span>
                   <span class="com-img-btn-cta">
                     <i class="fa-solid fa-arrow-right"></i>
                     <span>Ir a cotizar</span>

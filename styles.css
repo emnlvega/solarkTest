@@ -540,7 +540,7 @@ main {
 }
 
 .brand-logotype {
-  height: 42px;
+  height: 60px;
   width: auto;
   display: block;
 }
@@ -640,8 +640,9 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--gold);
-  color: var(--btn-text);
+  background:
+    linear-gradient(155deg, var(--gold-dim) 0%, var(--bg-surface) 85%);
+  color: var(--text-main);
   font-family: var(--font-body);
   font-size: 0.86rem;
   font-weight: 700;
@@ -649,12 +650,13 @@ main {
   padding: 0.8rem 1.35rem;
   border: 1px solid var(--gold);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary:hover {
-  background: var(--gold-hover);
   border-color: var(--gold-bright);
+  background: var(--bg-elevated);
+  color: var(--gold-bright);
 }
 
 .btn-secondary {
@@ -2998,3 +3000,11 @@ input[type="range"]::-moz-range-thumb {
 .spa-view > .bess-sub-hero:first-child .hero-content-layer {
   padding-top: calc(76px + 2.25rem);
 }
+
+.ini-preview-unboxed {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding-top: 1.5rem;
+        padding-bottom: 4.5rem;
+      }

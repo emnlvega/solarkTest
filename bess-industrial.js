@@ -18,7 +18,7 @@
     discharging: {
       label: 'DESCARGA',
       modeText: 'Descarga y respaldo activo',
-      desc: 'Las baterías entregan corriente regulada y onda pura hacia la planta y el centro de carga principal ante picos o cortes de red.'
+      desc: 'Las baterías entregan corriente regulada y onda pura hacia la planta y el centro de carga principal ante picos o cortes de red, cuidando cargas seleccionadas y picos de arranque.'
     },
     standby: {
       label: 'ESPERA',
@@ -189,6 +189,57 @@
       }
       @media (min-width: 960px) {
         .ind-grid-2 { grid-template-columns: 1fr 1fr; }
+      }
+
+      .ind-matrix-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      @media (min-width: 920px) {
+        .ind-matrix-3 { grid-template-columns: repeat(3, 1fr); }
+      }
+      .ind-matrix-cell {
+        background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        border: 1px solid var(--border);
+        padding: 1.55rem 1.65rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .ind-matrix-cell:nth-child(2) {
+        border-color: var(--border-teal);
+      }
+      .ind-matrix-cell:nth-child(3) {
+        border-color: var(--border-gold);
+      }
+      .ind-matrix-metric {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+      .ind-matrix-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .ind-matrix-list li {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.48;
+        padding-left: 1rem;
+        position: relative;
+      }
+      .ind-matrix-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 5px;
+        height: 5px;
+        background: var(--grid-teal);
       }
 
       .ind-card-teal {
@@ -491,7 +542,8 @@
         }
         .ind-card-teal,
         .ind-card-gold,
-        .ind-card-neutral {
+        .ind-card-neutral,
+        .ind-matrix-cell {
           padding: 1.15rem;
           gap: 0.75rem;
         }
@@ -1105,6 +1157,35 @@
                 <p class="bess-note">
                   Esquemas: compra directa (CAPEX), PPA (sin inversión inicial) o financiamiento directo con fianza (70% anticipo).
                 </p>
+              </div>
+            </div>
+
+            <div class="ind-matrix-3" style="margin-top: 1.5rem;">
+              <div class="ind-matrix-cell">
+                <span class="ind-kicker">Potencia vs. autonomía</span>
+                <div class="ind-matrix-metric">kW ≠ kWh en planta</div>
+                <ul class="ind-matrix-list">
+                  <li>Los kW definen cuánta carga simultánea y qué picos de arranque de motores o compresores soporta el inversor.</li>
+                  <li>Los kWh definen el tiempo de respaldo o arbitraje; sumar batería agrega horas, no potencia del inversor.</li>
+                </ul>
+              </div>
+
+              <div class="ind-matrix-cell">
+                <span class="ind-kicker">Operación solar + isla</span>
+                <div class="ind-matrix-metric">Aislamiento y circuitos críticos</div>
+                <ul class="ind-matrix-list">
+                  <li>Durante un corte de CFE, la transferencia debe aislar de la red para alimentar solo circuitos críticos definidos.</li>
+                  <li>Con sol y equipo preparado para isla, la generación solar apoya cargas y recarga el banco según diseño.</li>
+                </ul>
+              </div>
+
+              <div class="ind-matrix-cell">
+                <span class="ind-kicker ind-kicker-gold">Revisión en sitio</span>
+                <div class="ind-matrix-metric">Acometida, tablero y cotización</div>
+                <ul class="ind-matrix-list">
+                  <li>Se validan tensión, fases, protecciones, neutro, puesta a tierra, transfer/bypass, arranques y cableado.</li>
+                  <li>Instalación, paneles y materiales se cotizan por separado tras la evaluación técnica del inmueble.</li>
+                </ul>
               </div>
             </div>
           </div>
