@@ -51,22 +51,174 @@
     label.textContent = `ROI ${paybackYears.toFixed(1)} años`;
   }
 
+  function injectCalculadoraStyles() {
+    if (document.getElementById('calcVariedStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'calcVariedStyles';
+    style.textContent = `
+      .calc-band {
+        padding: 4.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .calc-band-teal {
+        background:
+          radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
+          linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+      }
+      .calc-head {
+        max-width: 740px;
+        margin-bottom: 2.25rem;
+      }
+      .calc-kicker {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--grid-teal);
+        margin-bottom: 0.6rem;
+      }
+      .calc-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+        line-height: 1.06;
+        letter-spacing: -0.01em;
+        color: var(--text-main);
+        margin-bottom: 0.8rem;
+      }
+      .calc-lead {
+        color: var(--text-muted);
+        font-size: 0.98rem;
+        line-height: 1.65;
+        max-width: 64ch;
+      }
+      .calc-surface {
+        background:
+          linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
+          linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+      }
+      .calc-summary-surface {
+        background: linear-gradient(155deg, color-mix(in srgb, var(--grid-teal) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
+      }
+
+      @media (max-width: 899px) {
+        .monumental-hero.bess-sub-hero .hero-content-layer {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .calc-band {
+          padding: 3rem 0;
+        }
+        .simulator-layout {
+          gap: 1rem;
+        }
+        .calc-panel,
+        .quote-panel {
+          padding: 1.15rem;
+        }
+        .calc-group {
+          margin-bottom: 1.15rem;
+        }
+        .calc-big-readout {
+          font-size: 1.15rem;
+        }
+        .tariff-selector {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.5rem;
+        }
+        .zone-selector {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.5rem;
+        }
+        .zone-selector .tariff-btn:last-child {
+          grid-column: 1 / -1;
+        }
+        .tariff-btn {
+          padding: 0.6rem 0.65rem;
+        }
+        .tariff-btn strong {
+          font-size: 0.82rem;
+        }
+        .tariff-btn span {
+          font-size: 0.7rem;
+        }
+        .roi-results-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.55rem;
+          margin-bottom: 1.1rem;
+        }
+        .roi-stat-box {
+          padding: 0.7rem 0.75rem;
+        }
+        .roi-stat-box .k {
+          font-size: 0.68rem;
+        }
+        .roi-stat-box .v {
+          font-size: 1.05rem;
+          margin-top: 0.25rem;
+        }
+        .roi-chart-container {
+          padding: 0.85rem;
+        }
+        .roi-chart-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.25rem;
+          font-size: 0.76rem;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   registerPage('calculadora', {
     render() {
+      injectCalculadoraStyles();
       return `
-        <section class="section">
-          <div class="container">
-            <div class="section-header">
+        <section class="monumental-hero bess-sub-hero">
+          <img
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80"
+            alt="Simulación fotovoltaica y análisis de retorno en México"
+            class="bess-sub-hero-img"
+          >
+          <div class="bess-sub-hero-overlay bess-overlay-light"></div>
+
+          <div class="container hero-content-layer">
+            <div class="hero-main-row">
               <div>
-                <h2 class="section-title">Dimensionamiento y retorno a 25 años</h2>
+                <h1 class="hero-title">Dimensionamiento y retorno a 25 años</h1>
+                <p class="hero-subtitle">
+                  Ingresa tu recibo bimestral CFE, selecciona tu tarifa y zona de irradiación en México para proyectar la capacidad del sistema y transferirlo a cotización.
+                </p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn-primary" id="heroTransferCalcBtn">
+                    <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                    <span>Transferir a cotización</span>
+                  </button>
+                  <a href="#productos" data-route="productos" class="btn-secondary">
+                    <i class="fa-solid fa-solar-panel" aria-hidden="true"></i>
+                    <span>Ver equipos</span>
+                  </a>
+                </div>
               </div>
-              <p class="section-desc">
-                Ingresa tu recibo bimestral CFE, selecciona tu tarifa y zona de irradiación en México para proyectar la capacidad del sistema y transferirlo a cotización.
+            </div>
+          </div>
+        </section>
+
+        <section class="calc-band calc-band-teal">
+          <div class="container">
+            <div class="calc-head">
+              <span class="calc-kicker">Proyección CFE</span>
+              <h2 class="calc-title">Calculadora de capacidad y retorno</h2>
+              <p class="calc-lead">
+                Ajusta el gasto bimestral, la tarifa aplicable y las horas solares pico de tu región para estimar paneles, ahorro anual y punto de equilibrio.
               </p>
             </div>
 
             <div class="simulator-layout">
-              <div class="calc-panel">
+              <div class="calc-panel calc-surface">
                 <div class="calc-group">
                   <div class="calc-label-header">
                     <label for="cfeBillSlider">Recibo bimestral CFE (MXN)</label>
@@ -172,7 +324,7 @@
                 </div>
               </div>
 
-              <div class="quote-panel">
+              <div class="quote-panel calc-summary-surface">
                 <h3 class="card-title-md" style="margin-bottom: 0.65rem;">Resumen de sistema</h3>
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
                   Envía este dimensionamiento a la solicitud de cotización para recibir propuesta técnica con desglose de equipos e instalación.
@@ -207,6 +359,15 @@
       `;
     },
     init() {
+      function transferToQuote() {
+        const sku = `SYS-CFE-${state.calcKwp.toFixed(1)}KW`;
+        const label = `Sistema Fotovoltaico ${state.calcKwp.toFixed(2)} kWp (${state.calcPanels} paneles) - ${state.tariffName}`;
+        state.cart.set(sku, { sku, name: label, price: state.calcEstCost, qty: 1 });
+        updateCartUI();
+        history.pushState(null, '', '#cotizar');
+        navigateToRoute('cotizar');
+      }
+
       document.getElementById('cfeBillSlider').addEventListener('input', (e) => {
         state.cfeBill = Number(e.target.value);
         updateCfeCalculator();
@@ -232,14 +393,8 @@
         });
       });
 
-      document.getElementById('transferCalcToQuoteBtn').addEventListener('click', () => {
-        const sku = `SYS-CFE-${state.calcKwp.toFixed(1)}KW`;
-        const label = `Sistema Fotovoltaico ${state.calcKwp.toFixed(2)} kWp (${state.calcPanels} paneles) - ${state.tariffName}`;
-        state.cart.set(sku, { sku, name: label, price: state.calcEstCost, qty: 1 });
-        updateCartUI();
-        history.pushState(null, '', '#cotizar');
-        navigateToRoute('cotizar');
-      });
+      document.getElementById('transferCalcToQuoteBtn').addEventListener('click', transferToQuote);
+      document.getElementById('heroTransferCalcBtn').addEventListener('click', transferToQuote);
 
       updateCfeCalculator();
     }

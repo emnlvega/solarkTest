@@ -42,6 +42,17 @@ function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function closeMobileDrawer() {
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  if (mobileDrawer) {
+    mobileDrawer.classList.remove('open');
+  }
+  if (mobileBtn) {
+    mobileBtn.setAttribute('aria-expanded', 'false');
+  }
+}
+
 function bindRouteLinks(root = document) {
   root.querySelectorAll('[data-route]').forEach(el => {
     if (el.dataset.routeBound === '1') return;
@@ -49,6 +60,7 @@ function bindRouteLinks(root = document) {
     el.addEventListener('click', (e) => {
       e.preventDefault();
       const route = el.dataset.route;
+      closeMobileDrawer();
       if (window.location.hash !== `#${route}`) {
         history.pushState(null, '', `#${route}`);
       }
@@ -91,6 +103,9 @@ function navigateToRoute(routeKey) {
   if (bessTrigger) {
     bessTrigger.classList.toggle('active', target.startsWith('bess-'));
     bessTrigger.setAttribute('aria-expanded', 'false');
+    if (document.activeElement === bessTrigger) {
+      bessTrigger.blur();
+    }
   }
 
   const bessDropdown = document.getElementById('bessDropdownItem');
@@ -98,70 +113,80 @@ function navigateToRoute(routeKey) {
     bessDropdown.classList.remove('is-open');
   }
 
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  if (mobileDrawer) {
-    mobileDrawer.classList.remove('open');
-  }
+  closeMobileDrawer();
 
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
 function initBessDropdown() {
   const dropdown = document.getElementById('bessDropdownItem');
-  if (!dropdown) return;
+  if (!dropdown || dropdown.dataset.dropdownBound === '1') return;
+  dropdown.dataset.dropdownBound = '1';
+
   const trigger = dropdown.querySelector('.nav-dropdown-trigger');
   const menu = dropdown.querySelector('.nav-dropdown-menu');
 
-  const setOpen = (open) => {
+  const setOpen = (open, blurTrigger = false) => {
     dropdown.classList.toggle('is-open', open);
     if (trigger) {
       trigger.setAttribute('aria-expanded', String(open));
+      if (blurTrigger && document.activeElement === trigger) {
+        trigger.blur();
+      }
     }
   };
 
-  dropdown.addEventListener('pointerenter', () => setOpen(true));
-  dropdown.addEventListener('pointerleave', () => {
-    setOpen(false);
-    if (trigger && document.activeElement === trigger) {
-      trigger.blur();
+  dropdown.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') {
+      setOpen(true, false);
     }
   });
 
-  if (menu) {
-    menu.addEventListener('click', () => {
-      setOpen(false);
-      if (trigger) trigger.blur();
-    });
-  }
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  initPinnedHeaderScroll();
-  initMobileMenu();
-  initBessDropdown();
-  initCartDrawer();
-  initModals();
-  initRouter();
-});
-
-function initRouter() {
-  bindRouteLinks(document);
-
-  window.addEventListener('hashchange', () => {
-    const hashRoute = window.location.hash.replace('#', '') || 'inicio';
-    navigateToRoute(hashRoute);
+  dropdown.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') {
+      setOpen(false, true);
+    }
   });
 
-  const initialHash = window.location.hash.replace('#', '') || 'inicio';
-  navigateToRoute(initialHash);
+  if (trigger) {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willOpen = !dropdown.classList.contains('is-open');
+      setOpen(willOpen, !willOpen);
+    });
+  }
+
+  if (menu) {
+    menu.addEventListener('click', () => {
+      setOpen(false, true);
+    }, true);
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!dropdown.contains(e.target)) {
+      setOpen(false, true);
+    }
+  });
 }
 
 function initMobileMenu() {
   const btn = document.getElementById('mobileMenuBtn');
   const drawer = document.getElementById('mobileDrawer');
-  if (!btn || !drawer) return;
-  btn.addEventListener('click', () => {
-    drawer.classList.toggle('open');
+  if (!btn || !drawer || btn.dataset.menuBound === '1') return;
+  btn.dataset.menuBound = '1';
+
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = drawer.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) {
+      closeMobileDrawer();
+    }
   });
 }
 
@@ -206,9 +231,9 @@ function updateCartUI() {
   if (drawerBody) {
     if (state.cart.size === 0) {
       drawerBody.innerHTML = `
-        <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          <i class="fa-solid fa-layer-group" style="font-size: 1.75rem; color: var(--gold); margin-bottom: 0.9rem;" aria-hidden="true"></i>
-          <p style="font-size: 0.88rem;">Tu lista de cotización está vacía. Selecciona equipos en Productos, servicios o transfiere tu cálculo CFE.</p>
+        <div class="cart-empty-state">
+          <i class="fa-solid fa-layer-group cart-empty-icon" aria-hidden="true"></i>
+          <p class="cart-empty-text">Tu lista de cotización está vacía. Selecciona equipos en Productos, servicios o transfiere tu cálculo CFE.</p>
         </div>
       `;
     } else {
@@ -216,10 +241,10 @@ function updateCartUI() {
         <div class="cart-item-row">
           <div class="cart-item-top">
             <div>
-              <span class="mono-code" style="font-size: 0.72rem; color: var(--gold);">${item.sku}</span>
-              <div style="font-weight: 600; font-size: 0.88rem;">${item.name}</div>
+              <span class="mono-code cart-item-sku">${item.sku}</span>
+              <div class="cart-item-name">${item.name}</div>
             </div>
-            <button type="button" data-remove-sku="${item.sku}" style="background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Eliminar partida">
+            <button type="button" data-remove-sku="${item.sku}" class="cart-remove-btn" aria-label="Eliminar partida">
               <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
             </button>
           </div>
@@ -229,7 +254,7 @@ function updateCartUI() {
               <span>${item.qty}</span>
               <button type="button" data-step-sku="${item.sku}" data-delta="1" aria-label="Aumentar cantidad">+</button>
             </div>
-            <span style="font-size: 0.86rem; color: var(--gold-bright); font-weight: 600;">
+            <span class="cart-item-subtotal">
               ${formatMXN(item.price * item.qty)}
             </span>
           </div>
@@ -264,9 +289,14 @@ function updateCartUI() {
 function initCartDrawer() {
   const drawer = document.getElementById('cartDrawer');
   const backdrop = document.getElementById('cartBackdrop');
-  if (!drawer || !backdrop) return;
+  const openBtn = document.getElementById('openCartBtn');
+  const closeBtn = document.getElementById('closeCartBtn');
+  const quoteBtn = document.getElementById('proceedToQuoteBtn');
+  if (!drawer || !backdrop || drawer.dataset.drawerBound === '1') return;
+  drawer.dataset.drawerBound = '1';
 
   function openCart() {
+    closeMobileDrawer();
     drawer.classList.add('open');
     backdrop.classList.add('open');
   }
@@ -276,15 +306,17 @@ function initCartDrawer() {
     backdrop.classList.remove('open');
   }
 
-  document.getElementById('openCartBtn').addEventListener('click', openCart);
-  document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+  if (openBtn) openBtn.addEventListener('click', openCart);
+  if (closeBtn) closeBtn.addEventListener('click', closeCart);
   backdrop.addEventListener('click', closeCart);
 
-  document.getElementById('proceedToQuoteBtn').addEventListener('click', () => {
-    closeCart();
-    history.pushState(null, '', '#cotizar');
-    navigateToRoute('cotizar');
-  });
+  if (quoteBtn) {
+    quoteBtn.addEventListener('click', () => {
+      closeCart();
+      history.pushState(null, '', '#cotizar');
+      navigateToRoute('cotizar');
+    });
+  }
 
   updateCartUI();
 }
@@ -292,7 +324,8 @@ function initCartDrawer() {
 function initModals() {
   const projectModalBackdrop = document.getElementById('projectModalBackdrop');
   const closeProjectBtn = document.getElementById('closeProjectModalBtn');
-  if (closeProjectBtn && projectModalBackdrop) {
+  if (closeProjectBtn && projectModalBackdrop && projectModalBackdrop.dataset.modalBound !== '1') {
+    projectModalBackdrop.dataset.modalBound = '1';
     closeProjectBtn.addEventListener('click', () => projectModalBackdrop.classList.remove('open'));
     projectModalBackdrop.addEventListener('click', (e) => {
       if (e.target === projectModalBackdrop) projectModalBackdrop.classList.remove('open');
@@ -301,7 +334,8 @@ function initModals() {
 
   const productModalBackdrop = document.getElementById('productModalBackdrop');
   const closeProductBtn = document.getElementById('closeProductModalBtn');
-  if (closeProductBtn && productModalBackdrop) {
+  if (closeProductBtn && productModalBackdrop && productModalBackdrop.dataset.modalBound !== '1') {
+    productModalBackdrop.dataset.modalBound = '1';
     closeProductBtn.addEventListener('click', () => productModalBackdrop.classList.remove('open'));
     productModalBackdrop.addEventListener('click', (e) => {
       if (e.target === productModalBackdrop) productModalBackdrop.classList.remove('open');
@@ -311,19 +345,36 @@ function initModals() {
 
 function initPinnedHeaderScroll() {
   const navbar = document.querySelector('.navbar');
-  if (!navbar) return;
+  if (!navbar || navbar.dataset.scrollBound === '1') return;
+  navbar.dataset.scrollBound = '1';
 
   const updateScrollState = () => {
     navbar.classList.toggle('is-scrolled', window.scrollY > 24);
   };
 
-  window.addEventListener('scroll', updateScrollState, { passive: false });
+  window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
+}
+
+function initRouter() {
+  bindRouteLinks(document);
+
+  if (document.body.dataset.routerBound !== '1') {
+    document.body.dataset.routerBound = '1';
+    window.addEventListener('hashchange', () => {
+      const hashRoute = window.location.hash.replace('#', '') || 'inicio';
+      navigateToRoute(hashRoute);
+    });
+  }
+
+  const initialHash = window.location.hash.replace('#', '') || 'inicio';
+  navigateToRoute(initialHash);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   initPinnedHeaderScroll();
   initMobileMenu();
+  initBessDropdown();
   initCartDrawer();
   initModals();
   initRouter();

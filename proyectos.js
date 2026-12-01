@@ -7,8 +7,11 @@
       kwp: '14.88 kWp',
       title: 'Residencia Lomas del Pacífico',
       summary: '24 paneles monocristalinos con rieles coplanares y almacenamiento LiFePO4 de 15.3 kWh en cubierta plana.',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+      imageAlt: 'Residencia con arreglo fotovoltaico en cubierta plana',
       kpiLabel: 'Ahorro CFE',
       kpiValue: '97.5% (-$21,400/bim)',
+      mobileKpi: '97.5% ahorro',
       co2: '10.7 Ton CO₂/año',
       equipment: '24× Panel 620W + Inversor Híbrido 15kW + Batería LiFePO4 15.3kWh',
       engineering: 'Fijación con lastre arquitectónico calculado para viento regional y canalización oculta.',
@@ -28,8 +31,11 @@
       kwp: '148.8 kWp',
       title: 'Centro Logístico Apodaca',
       summary: '240 módulos bifaciales sobre cubierta engargolada con inversores trifásicos y limpieza programada.',
+      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
+      imageAlt: 'Instalación solar comercial sobre cubierta industrial',
       kpiLabel: 'Retorno',
       kpiValue: '2.6 años',
+      mobileKpi: '2.6 años ROI',
       co2: '107.1 Ton CO₂/año',
       equipment: '240× Panel Bifacial 620W + 3× Inversor Trifásico 50kW',
       engineering: 'Montaje sin perforación en lámina KR-18 con clips de aluminio y acero inoxidable.',
@@ -49,8 +55,11 @@
       kwp: '86.8 kWp',
       title: 'Planta de Conservación Los Altos',
       summary: '140 paneles orientados al sur para soporte de refrigeración y bombeo en tarifa industrial.',
+      image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80',
+      imageAlt: 'Arreglo solar agroindustrial en operación',
       kpiLabel: 'Ahorro anual',
       kpiValue: '$694,000 MXN',
+      mobileKpi: '$694k/año',
       co2: '62.5 Ton CO₂/año',
       equipment: '140× Panel N-Type 620W + 2× Inversor Trifásico 40kW',
       engineering: 'Estructura inclinada a 21° con protecciones contra sobretensión y monitoreo continuo.',
@@ -66,17 +75,200 @@
     }
   ];
 
+  function injectProyectosStyles() {
+    if (document.getElementById('prjVariedStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'prjVariedStyles';
+    style.textContent = `
+      .prj-band {
+        padding: 4.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .prj-band-elevated {
+        background:
+          radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
+          linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      }
+
+      .prj-head {
+        max-width: 740px;
+        margin-bottom: 2rem;
+      }
+      .prj-kicker {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+        margin-bottom: 0.6rem;
+      }
+      .prj-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+        line-height: 1.06;
+        letter-spacing: -0.01em;
+        color: var(--text-main);
+        margin-bottom: 0.8rem;
+      }
+      .prj-lead {
+        color: var(--text-muted);
+        font-size: 0.98rem;
+        line-height: 1.65;
+        max-width: 64ch;
+      }
+
+      .prj-card-surface {
+        background:
+          linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
+          linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+        overflow: hidden;
+      }
+      .prj-media-box {
+        position: relative;
+        height: 165px;
+        overflow: hidden;
+        background: var(--bg-void);
+      }
+      .prj-media-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .project-card:hover .prj-media-box img {
+        transform: scale(1.06);
+      }
+      .prj-media-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.75) 100%);
+        pointer-events: none;
+      }
+      .prj-mobile-strip {
+        display: none;
+      }
+
+      @media (max-width: 899px) {
+        .monumental-hero.bess-sub-hero .hero-content-layer {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .prj-band {
+          padding: 3rem 0;
+        }
+        #projectsPortfolioGrid.projects-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
+        #projectsPortfolioGrid .project-card {
+          min-width: 0;
+          background:
+            linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
+            linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+        }
+        #projectsPortfolioGrid .project-card:last-child {
+          grid-column: 1 / -1;
+        }
+        .prj-media-box {
+          height: 105px;
+        }
+        #projectsPortfolioGrid .project-card:last-child .prj-media-box {
+          height: 120px;
+        }
+        #projectsPortfolioGrid .stock-pill {
+          font-size: 0.6rem;
+          padding: 0.18rem 0.42rem;
+        }
+        #projectsPortfolioGrid .project-body {
+          padding: 0.75rem;
+          gap: 0.65rem;
+        }
+        #projectsPortfolioGrid .project-meta,
+        #projectsPortfolioGrid .project-detail,
+        #projectsPortfolioGrid .project-kpi-bar {
+          display: none;
+        }
+        #projectsPortfolioGrid .project-name {
+          font-size: 0.96rem;
+          line-height: 1.15;
+        }
+        .prj-mobile-strip {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.4rem;
+          margin-top: 0.45rem;
+          padding: 0.32rem 0.5rem;
+          background: var(--bg-void);
+          border: 1px solid var(--border-teal);
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          font-weight: 700;
+          color: var(--gold-bright);
+        }
+        .prj-mobile-strip span:first-child {
+          color: var(--grid-teal);
+        }
+        #projectsPortfolioGrid .inspect-project-btn {
+          padding: 0.45rem 0.6rem;
+          font-size: 0.72rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .prj-media-box img { transition: none; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   registerPage('proyectos', {
     render() {
+      injectProyectosStyles();
+      const firstPrj = PROJECTS_DATA[0];
       return `
-        <section class="section">
-          <div class="container">
-            <div class="section-header">
+        <section class="monumental-hero bess-sub-hero">
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80"
+            alt="Despliegues fotovoltaicos residenciales, comerciales y agroindustriales"
+            class="bess-sub-hero-img"
+          >
+          <div class="bess-sub-hero-overlay bess-overlay-light"></div>
+
+          <div class="container hero-content-layer">
+            <div class="hero-main-row">
               <div>
-                <h2 class="section-title">Obras y despliegues fotovoltaicos</h2>
+                <h1 class="hero-title">Obras y despliegues fotovoltaicos</h1>
+                <p class="hero-subtitle">
+                  Filtra por sector y abre el inspector de cada proyecto para revisar su elevación vectorial, configuración de hardware y ahorro estimado.
+                </p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn-primary inspect-project-btn" data-prj-id="${firstPrj.id}">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <span>Inspeccionar obra destacada</span>
+                  </button>
+                  <a href="#cotizar" data-route="cotizar" class="btn-secondary">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>Cotizar proyecto similar</span>
+                  </a>
+                </div>
               </div>
-              <p class="section-desc">
-                Filtra por sector y abre el inspector de cada proyecto para revisar su elevación vectorial, configuración de hardware y ahorro estimado.
+            </div>
+          </div>
+        </section>
+
+        <section class="prj-band prj-band-elevated">
+          <div class="container">
+            <div class="prj-head">
+              <span class="prj-kicker">Portafolio técnico</span>
+              <h2 class="prj-title">Casos por sector y capacidad</h2>
+              <p class="prj-lead">
+                Explora instalaciones residenciales, comerciales y agroindustriales con detalle de ingeniería, retorno y reducción de emisiones.
               </p>
             </div>
 
@@ -89,10 +281,11 @@
 
             <div class="projects-grid" id="projectsPortfolioGrid">
               ${PROJECTS_DATA.map(prj => `
-                <article class="project-card" data-sector="${prj.sector}">
-                  <div class="project-blueprint-box">
-                    <span class="stock-pill mono-code" style="left: 0.8rem; right: auto;">${prj.id}</span>
-                    ${prj.svg}
+                <article class="project-card prj-card-surface" data-sector="${prj.sector}">
+                  <div class="prj-media-box">
+                    <img src="${prj.image}" alt="${prj.imageAlt}">
+                    <div class="prj-media-scrim"></div>
+                    <span class="stock-pill mono-code" style="left: 0.7rem; right: auto;">${prj.id}</span>
                   </div>
                   <div class="project-body">
                     <div>
@@ -102,6 +295,10 @@
                       </div>
                       <h3 class="project-name">${prj.title}</h3>
                       <p class="project-detail">${prj.summary}</p>
+                      <div class="prj-mobile-strip">
+                        <span>${prj.kwp}</span>
+                        <span>${prj.mobileKpi}</span>
+                      </div>
                     </div>
                     <div>
                       <div class="project-kpi-bar">
@@ -126,57 +323,59 @@
       const modalBackdrop = document.getElementById('projectModalBackdrop');
       const modalBody = document.getElementById('modalProjectBody');
 
-      grid.querySelectorAll('.inspect-project-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const project = PROJECTS_DATA.find(p => p.id === btn.dataset.prjId);
-          if (!project) return;
-          document.getElementById('modalProjectTitle').textContent = `${project.title} (${project.id})`;
-          modalBody.innerHTML = `
-            <div style="background: var(--bg-void); border: 1px solid var(--border); padding: 1.15rem; margin-bottom: 1.4rem;">
-              ${project.svg}
+      function openProjectModal(prjId) {
+        const project = PROJECTS_DATA.find(p => p.id === prjId);
+        if (!project) return;
+        document.getElementById('modalProjectTitle').textContent = `${project.title} (${project.id})`;
+        modalBody.innerHTML = `
+          <div style="background: var(--bg-void); border: 1px solid var(--border); padding: 1.15rem; margin-bottom: 1.4rem;">
+            ${project.svg}
+          </div>
+          <div class="roi-results-grid" style="margin-bottom: 1.4rem;">
+            <div class="roi-stat-box">
+              <div class="k">Potencia</div>
+              <div class="v">${project.kwp}</div>
             </div>
-            <div class="roi-results-grid" style="margin-bottom: 1.4rem;">
-              <div class="roi-stat-box">
-                <div class="k">Potencia</div>
-                <div class="v">${project.kwp}</div>
-              </div>
-              <div class="roi-stat-box">
-                <div class="k">${project.kpiLabel}</div>
-                <div class="v" style="font-size: 1.15rem;">${project.kpiValue}</div>
-              </div>
-              <div class="roi-stat-box">
-                <div class="k">CO₂ evitado</div>
-                <div class="v" style="font-size: 1.15rem;">${project.co2}</div>
-              </div>
-              <div class="roi-stat-box">
-                <div class="k">Norma</div>
-                <div class="v" style="font-size: 1.15rem;">NOM-001</div>
-              </div>
+            <div class="roi-stat-box">
+              <div class="k">${project.kpiLabel}</div>
+              <div class="v" style="font-size: 1.15rem;">${project.kpiValue}</div>
             </div>
-            <div class="summary-list">
-              <div class="summary-row">
-                <span>Equipamiento</span>
-                <strong style="color: var(--text-main); text-align: right;">${project.equipment}</strong>
-              </div>
-              <div class="summary-row">
-                <span>Ingeniería</span>
-                <span style="color: var(--text-muted); text-align: right;">${project.engineering}</span>
-              </div>
+            <div class="roi-stat-box">
+              <div class="k">CO₂ evitado</div>
+              <div class="v" style="font-size: 1.15rem;">${project.co2}</div>
             </div>
-            <button type="button" id="modalQuoteSimilarBtn" class="btn-primary btn-block">
-              <span>Cotizar sistema similar (${project.kwp})</span>
-            </button>
-          `;
+            <div class="roi-stat-box">
+              <div class="k">Norma</div>
+              <div class="v" style="font-size: 1.15rem;">NOM-001</div>
+            </div>
+          </div>
+          <div class="summary-list">
+            <div class="summary-row">
+              <span>Equipamiento</span>
+              <strong style="color: var(--text-main); text-align: right;">${project.equipment}</strong>
+            </div>
+            <div class="summary-row">
+              <span>Ingeniería</span>
+              <span style="color: var(--text-muted); text-align: right;">${project.engineering}</span>
+            </div>
+          </div>
+          <button type="button" id="modalQuoteSimilarBtn" class="btn-primary btn-block">
+            <span>Cotizar sistema similar (${project.kwp})</span>
+          </button>
+        `;
 
-          document.getElementById('modalQuoteSimilarBtn').addEventListener('click', () => {
-            modalBackdrop.classList.remove('open');
-            addToCart(`REF-${project.id}`, `Referencia ${project.title} (${project.kwp})`, 185000, 1);
-            history.pushState(null, '', '#cotizar');
-            navigateToRoute('cotizar');
-          });
-
-          modalBackdrop.classList.add('open');
+        document.getElementById('modalQuoteSimilarBtn').addEventListener('click', () => {
+          modalBackdrop.classList.remove('open');
+          addToCart(`REF-${project.id}`, `Referencia ${project.title} (${project.kwp})`, 185000, 1);
+          history.pushState(null, '', '#cotizar');
+          navigateToRoute('cotizar');
         });
+
+        modalBackdrop.classList.add('open');
+      }
+
+      document.querySelectorAll('.inspect-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.prjId));
       });
 
       const tabs = document.querySelectorAll('#projectFilterTabs .filter-tab');
