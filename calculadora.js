@@ -60,10 +60,21 @@
         padding: 4.5rem 0;
         border-bottom: 1px solid var(--border);
       }
-      .calc-band-teal {
+      .calc-band-light {
         background:
-          radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
-          linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
+          radial-gradient(ellipse at 88% 85%, rgba(212, 175, 55, 0.16), transparent 58%),
+          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
+        color: #0f172a;
+      }
+      .calc-band-light .calc-title {
+        color: #0f172a;
+      }
+      .calc-band-light .calc-lead {
+        color: #334155;
+      }
+      .calc-band-light .calc-kicker {
+        color: #255263;
       }
       .calc-head {
         max-width: 740px;
@@ -94,13 +105,16 @@
         line-height: 1.65;
         max-width: 64ch;
       }
-      .calc-surface {
-        background:
-          linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
-          linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
-      }
-      .calc-summary-surface {
+      .calc-panel.calc-surface {
+  background:
+    radial-gradient(ellipse at top left, var(--gold-dim), transparent 62%),
+    linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+}
+      .quote-panel.calc-summary-surface {
         background: linear-gradient(155deg, color-mix(in srgb, var(--grid-teal) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
+      }
+      .quote-panel.calc-summary-surface .card-title-md {
+        color: #ffffff;
       }
 
       @media (max-width: 899px) {
@@ -207,7 +221,7 @@
           </div>
         </section>
 
-        <section class="calc-band calc-band-teal">
+        <section class="calc-band calc-band-light">
           <div class="container">
             <div class="calc-head">
               <span class="calc-kicker">Proyección CFE</span>

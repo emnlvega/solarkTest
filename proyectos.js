@@ -84,6 +84,36 @@
         padding: 4.5rem 0;
         border-bottom: 1px solid var(--border);
       }
+      .prj-band-light {
+        background:
+          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
+          radial-gradient(ellipse at 88% 85%, rgba(212, 175, 55, 0.16), transparent 58%),
+          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
+        color: #0f172a;
+      }
+      .prj-band-light .prj-kicker {
+        color: #255263;
+      }
+      .prj-band-light .prj-title {
+        color: #0f172a;
+      }
+      .prj-band-light .prj-lead {
+        color: #334155;
+      }
+      .prj-band-light .filter-tab {
+        color: #334155;
+        background: linear-gradient(180deg, #ffffff 0%, #eef4f7 100%);
+        border-color: rgba(15, 23, 42, 0.18);
+      }
+      .prj-band-light .filter-tab:hover:not(.active) {
+        background: #e2eef3;
+        color: #0f172a;
+      }
+      .prj-band-light .filter-tab.active {
+        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
+        color: #ffffff;
+        border-color: #255263;
+      }
       .prj-band-elevated {
         background:
           radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
@@ -122,8 +152,8 @@
 
       .prj-card-surface {
         background:
-          linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
-          linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+          radial-gradient(ellipse at top left, var(--gold-dim), transparent 62%),
+          linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
         overflow: hidden;
       }
       .prj-media-box {
@@ -168,8 +198,8 @@
         #projectsPortfolioGrid .project-card {
           min-width: 0;
           background:
-            linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
-            linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+            radial-gradient(ellipse at top left, var(--gold-dim), transparent 62%),
+            linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
         }
         #projectsPortfolioGrid .project-card:last-child {
           grid-column: 1 / -1;
@@ -196,6 +226,7 @@
         #projectsPortfolioGrid .project-name {
           font-size: 0.96rem;
           line-height: 1.15;
+          color: var(--text-main);
         }
         .prj-mobile-strip {
           display: flex;
@@ -262,7 +293,7 @@
           </div>
         </section>
 
-        <section class="prj-band prj-band-elevated">
+        <section class="prj-band prj-band-light">
           <div class="container">
             <div class="prj-head">
               <span class="prj-kicker">Portafolio técnico</span>

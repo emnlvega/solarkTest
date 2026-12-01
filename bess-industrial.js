@@ -65,6 +65,77 @@
           radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
           linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
       }
+      .ind-band-light {
+        background:
+          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
+          radial-gradient(ellipse at 88% 82%, rgba(212, 175, 55, 0.16), transparent 58%),
+          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
+        color: #0f172a;
+      }
+      .ind-band-light h2,
+      .ind-band-light h3,
+      .ind-band-light strong {
+        color: #0f172a;
+      }
+      .ind-band-light p,
+      .ind-band-light span,
+      .ind-band-light li,
+      .ind-band-light th,
+      .ind-band-light td,
+      .ind-band-light .bess-note,
+      .ind-band-light .bess-table th,
+      .ind-band-light .bess-table td,
+      .ind-band-light .ind-matrix-list li {
+        color: #334155;
+      }
+      .ind-band-light .ind-kicker {
+        color: #255263;
+      }
+      .ind-band-light .ind-kicker-gold,
+      .ind-band-light .ind-matrix-metric,
+      .ind-band-light .ind-role-tag,
+      .ind-band-light .bess-step-num {
+        color: #9a6b00;
+      }
+      .ind-band-light .ind-matrix-cell {
+        background: linear-gradient(160deg, #ffffff 0%, #eef5f8 65%, #f9f6ee 100%);
+        border: 1px solid rgba(37, 82, 99, 0.18);
+      }
+      .ind-band-light .ind-card-teal {
+        background: linear-gradient(155deg, #e8f2f6 0%, #f7fbfd 55%, #ffffff 100%);
+        border: 1px solid rgba(37, 82, 99, 0.22);
+      }
+      .ind-band-light .ind-card-gold {
+        background: linear-gradient(155deg, #fbf5e4 0%, #f4f8fa 55%, #ffffff 100%);
+        border: 1px solid #b47d00;
+      }
+      .ind-band-light .ind-card-neutral {
+        background: linear-gradient(165deg, #ffffff 0%, #f1f6f9 60%, #faf6ec 100%);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .ind-band-light .ind-role-tabs {
+        background: linear-gradient(180deg, #ffffff 0%, #eef4f7 100%);
+        border-color: rgba(15, 23, 42, 0.18);
+      }
+      .ind-band-light .ind-role-btn {
+        color: #334155;
+      }
+      .ind-band-light .ind-role-btn.active {
+        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
+        color: #ffffff;
+      }
+      .ind-band-light .ind-role-btn:not(.active):hover {
+        background: #e2eef3;
+        color: #0f172a;
+      }
+      .ind-band-light .ind-role-panel {
+        background: linear-gradient(140deg, rgba(111, 158, 176, 0.2) 0%, rgba(244, 248, 250, 0.92) 55%, rgba(212, 175, 55, 0.14) 100%);
+        border: 1px solid rgba(37, 82, 99, 0.18);
+      }
+      .ind-band-light .bess-table tr.highlight-row td {
+        color: #0f172a;
+        background: linear-gradient(90deg, rgba(180, 125, 0, 0.12) 0%, transparent 100%);
+      }
       .ind-band-elevated {
         background:
           radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
@@ -1051,7 +1122,7 @@
           </div>
         </section>
 
-        <section class="ind-band ind-band-teal">
+        <section class="ind-band ind-band-light">
           <div class="container">
             <div class="ind-head is-split">
               <div>
@@ -1253,7 +1324,7 @@
           </div>
         </section>
 
-        <section class="ind-band ind-band-void">
+        <section class="ind-band ind-band-light">
           <div class="container">
             <div class="ind-grid-2">
               <div class="ind-card-teal">

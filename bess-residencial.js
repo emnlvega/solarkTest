@@ -67,6 +67,110 @@
           radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
           linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
       }
+      .res-section-light-teal {
+        background:
+          radial-gradient(ellipse at top right, rgba(111, 158, 176, 0.16), transparent 60%),
+          linear-gradient(160deg, #ffffff 0%, #f4f8fa 100%);
+        color: #0f172a;
+      }
+      .res-section-light-teal h2,
+      .res-section-light-teal h3,
+      .res-section-light-teal strong,
+      .res-section-light-teal .calc-big-readout {
+        color: #0f172a;
+      }
+      .res-section-light-teal p,
+      .res-section-light-teal span,
+      .res-section-light-teal label {
+        color: #334155;
+      }
+      .res-section-light-teal .res-eyebrow,
+      .res-section-light-teal .res-sim-sub {
+        color: #255263;
+      }
+      .res-section-light-teal .res-sim-hours,
+      .res-section-light-teal .bess-tag-gold {
+        color: #9a6b00;
+      }
+      .res-section-light-teal .res-sim-console {
+        background: linear-gradient(155deg, #ffffff 0%, #f4f8fa 100%);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .res-section-light-teal .res-sim-hero-readout,
+      .res-section-light-teal .res-sim-mode-note {
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .res-section-light-teal .res-mode-toggle {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.18);
+      }
+      .res-section-light-teal .res-mode-btn {
+        color: #334155;
+      }
+      .res-section-light-teal .res-mode-btn.active {
+        background: #255263;
+        color: #ffffff;
+      }
+      .res-section-light-teal .res-mode-btn:not(.active):hover {
+        background: #e2eef3;
+        color: #0f172a;
+      }
+      .res-section-light-teal .res-meter-track {
+        background: rgba(15, 23, 42, 0.16);
+      }
+      .res-section-light-teal .res-flow-card {
+        background: linear-gradient(160deg, #ffffff 0%, #f4f8fa 100%);
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .res-section-light-teal .schematic-header {
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .res-section-light-teal .schematic-eff {
+        color: #255263;
+      }
+      .res-section-light-teal input[type="range"] {
+        background: rgba(15, 23, 42, 0.22);
+      }
+      .res-section-light-teal input[type="range"]::-webkit-slider-thumb {
+        background: #b47d00;
+        border-color: #ffffff;
+      }
+      .res-section-light-teal input[type="range"]::-moz-range-thumb {
+        background: #b47d00;
+        border-color: #ffffff;
+      }
+      .res-section-light-void {
+        background:
+          radial-gradient(ellipse at bottom left, rgba(111, 158, 176, 0.14), transparent 58%),
+          linear-gradient(180deg, #f4f8fa 0%, #ffffff 100%);
+        color: #0f172a;
+      }
+      .res-section-light-void .res-heading {
+        color: #0f172a;
+      }
+      .res-section-light-void .res-lead {
+        color: #334155;
+      }
+      .res-section-light-void .res-eyebrow {
+        color: #255263;
+      }
+      .res-section-light-void .res-img-btn {
+        background: linear-gradient(145deg, #ffffff 0%, #e8eff3 100%);
+        border-color: rgba(15, 23, 42, 0.16);
+      }
+      .res-section-light-void .res-img-btn:hover {
+        border-color: #b47d00;
+      }
+      .res-section-light-void .res-cta-meta {
+        border-color: rgba(15, 23, 42, 0.14);
+        color: #334155;
+      }
+      .res-section-light-void .res-cta-meta a {
+        color: #9a6b00;
+      }
+      .res-section-light-void .res-cta-meta a:hover {
+        color: #255263;
+      }
       .res-section-elevated {
         background:
           radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
@@ -1145,14 +1249,28 @@
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const bgVoid = resolveColorToken('--bg-void', '#000000');
-    const bgElev = resolveColorToken('--bg-elevated', '#141414');
-    const gold = resolveColorToken('--gold', '#d4af37');
-    const goldBright = resolveColorToken('--gold-bright', '#f0d78c');
-    const teal = resolveColorToken('--grid-teal', '#6f9eb0');
-    const textMain = resolveColorToken('--text-main', '#ffffff');
-    const textMuted = resolveColorToken('--text-muted', '#cccccc');
+    const bgVoid = '#ffffff';
+    const goldBright = '#b47d00';
+    const teal = '#255263';
+    const textMain = '#ffffff';
+    const textMuted = 'rgba(255, 255, 255, 0.88)';
     const fontBody = resolveColorToken('--font-body', 'sans-serif');
+
+    const goldGradTop = ctx.createLinearGradient(24, 36, 169, 110);
+    goldGradTop.addColorStop(0, '#c48900');
+    goldGradTop.addColorStop(1, '#8c5e00');
+
+    const tealGradBot = ctx.createLinearGradient(24, 134, 169, 208);
+    tealGradBot.addColorStop(0, '#366f85');
+    tealGradBot.addColorStop(1, '#1d4352');
+
+    const goldGradMid = ctx.createLinearGradient(222, 70, 382, 174);
+    goldGradMid.addColorStop(0, '#c48900');
+    goldGradMid.addColorStop(1, '#8c5e00');
+
+    const tealGradRight = ctx.createLinearGradient(432, 70, 540, 174);
+    tealGradRight.addColorStop(0, '#366f85');
+    tealGradRight.addColorStop(1, '#1d4352');
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = bgVoid;
@@ -1165,26 +1283,20 @@
     ctx.save();
     ctx.scale(scaleX, scaleY);
 
-    ctx.fillStyle = bgElev;
-    ctx.strokeStyle = gold;
-    ctx.lineWidth = 1.5;
+    ctx.fillStyle = goldGradTop;
     ctx.fillRect(24, 36, 145, 74);
-    ctx.strokeRect(24, 36, 145, 74);
 
+    ctx.fillStyle = tealGradBot;
     ctx.fillRect(24, 134, 145, 74);
-    ctx.strokeStyle = teal;
-    ctx.strokeRect(24, 134, 145, 74);
+
+    ctx.fillStyle = goldGradMid;
+    ctx.fillRect(222, 70, 160, 104);
+
+    ctx.fillStyle = tealGradRight;
+    ctx.fillRect(432, 70, 108, 104);
 
     ctx.strokeStyle = goldBright;
-    ctx.fillStyle = bgElev;
-    ctx.fillRect(222, 70, 160, 104);
-    ctx.strokeRect(222, 70, 160, 104);
-
-    ctx.strokeStyle = teal;
-    ctx.fillRect(432, 70, 108, 104);
-    ctx.strokeRect(432, 70, 108, 104);
-
-    ctx.strokeStyle = gold;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(169, 73);
     ctx.lineTo(222, 104);
@@ -1208,24 +1320,24 @@
     ctx.fillRect(outX - 4, 118, 8, 8);
 
     ctx.font = `600 11px ${fontBody}`;
-    ctx.fillStyle = goldBright;
+    ctx.fillStyle = textMain;
     ctx.fillText('SOL / TECHO', 36, 62);
     ctx.fillStyle = textMuted;
     ctx.fillText('Carga diurna', 36, 86);
 
-    ctx.fillStyle = teal;
+    ctx.fillStyle = textMain;
     ctx.fillText('RED / CFE', 36, 160);
     ctx.fillStyle = textMuted;
     ctx.fillText('Respaldo automático', 36, 184);
 
-    ctx.fillStyle = goldBright;
+    ctx.fillStyle = textMain;
     ctx.fillText('INVERSOR + BESS', 234, 98);
     ctx.fillStyle = textMain;
     ctx.fillText('Onda pura < 3% THD', 234, 122);
     ctx.fillStyle = textMuted;
     ctx.fillText('6 kW / 10 kW hogar', 234, 146);
 
-    ctx.fillStyle = teal;
+    ctx.fillStyle = textMain;
     ctx.fillText('HOGAR', 444, 98);
     ctx.fillStyle = textMain;
     ctx.fillText('Sin apagones', 444, 122);
@@ -1311,7 +1423,7 @@
           </div>
         </section>
 
-        <section class="res-section res-section-teal">
+        <section class="res-section res-section-light-teal">
           <div class="container">
             <div class="res-section-head is-split">
               <div>
@@ -1553,7 +1665,7 @@
           </div>
         </section>
 
-        <section class="res-section res-section-void">
+        <section class="res-section res-section-light-void">
           <div class="container">
             <div class="res-section-head">
               <span class="res-eyebrow">Siguiente paso</span>

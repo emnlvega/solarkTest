@@ -350,10 +350,52 @@ function initPinnedHeaderScroll() {
 
   const updateScrollState = () => {
     navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+    navbar.classList.toggle('is-gradient-200', window.scrollY > 200);
   };
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
+}
+
+function injectUniversalHeaderBgStyles() {
+  if (document.getElementById('universalHeaderBgStyles')) return;
+  const style = document.createElement('style');
+  style.id = 'universalHeaderBgStyles';
+  style.textContent = `
+    header,
+    .site-header,
+    .navbar,
+    .top-bar,
+    .app-header {
+      background: linear-gradient(160deg, rgba(18, 28, 34, 0.94) 0%, rgba(10, 15, 19, 0.96) 100%) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    header a,
+    header button,
+    .site-header a,
+    .site-header button,
+    .navbar a,
+    .navbar button,
+    .top-bar a,
+    .top-bar button,
+    .app-header a,
+    .app-header button {
+      color: #f8fafc;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function updateScrollHeaderBg() {
+  const header = document.querySelector('header.navbar');
+  if (!header) return;
+  header.classList.toggle('is-scrolled-200', window.scrollY >= 200);
+}
+
+function initScrollHeaderBg() {
+  updateScrollHeaderBg();
+  window.addEventListener('scroll', updateScrollHeaderBg, { passive: true });
 }
 
 function initRouter() {

@@ -9,18 +9,28 @@
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  function injectInicioStyles() {
+  function syncNavbarScrollShadow() {
+    const nav = document.querySelector('.navbar');
+    if (!nav) return;
+    nav.classList.toggle('is-scrolled-200', window.scrollY > 200);
+  }
+
+function injectInicioStyles() {
     if (document.getElementById('inicioVariedStyles')) return;
     const style = document.createElement('style');
     style.id = 'inicioVariedStyles';
     style.textContent = `
+      .navbar.is-gradient-200 {
+        background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 100%);
+        border-bottom-color: transparent;
+      }
       #monumentalHeroBanner {
         position: relative;
         z-index: 20;
         margin-top: calc((var(--header-height, 72px) + 12px) * -1);
         padding-top: calc(var(--header-height, 72px) + 0.5rem);
         padding-bottom: 1.5rem;
-        min-height: 490px;
+        min-height: 560px;
         max-height: none;
         overflow: visible;
       }
@@ -93,6 +103,64 @@
         background:
           radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
           linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+      }
+      .ini-section-light-teal {
+        background:
+          radial-gradient(ellipse at top right, rgba(111, 158, 176, 0.16), transparent 60%),
+          linear-gradient(160deg, #ffffff 0%, #f4f8fa 100%);
+        color: #0f172a;
+      }
+      .ini-section-light-teal .ini-anim-explain h2,
+      .ini-section-light-teal .ini-anim-explain h3,
+      .ini-section-light-teal .ini-anim-explain strong,
+      .ini-section-light-teal .ini-anim-stat strong,
+      .ini-section-light-teal .ini-cycle-card h2,
+      .ini-section-light-teal .ini-cycle-card h3,
+      .ini-section-light-teal .ini-cycle-card strong {
+        color: #0f172a;
+      }
+      .ini-section-light-teal .ini-anim-explain p,
+      .ini-section-light-teal .ini-anim-explain span,
+      .ini-section-light-teal .ini-anim-explain label,
+      .ini-section-light-teal .ini-anim-explain li,
+      .ini-section-light-teal .ini-anim-stat span,
+      .ini-section-light-teal .ini-anim-slider-bar label,
+      .ini-section-light-teal .ini-anim-slider-bar span,
+      .ini-section-light-teal .ini-cycle-card p,
+      .ini-section-light-teal .ini-cycle-card span {
+        color: #334155;
+      }
+      .ini-section-light-teal .ini-cycle-tag,
+      .ini-section-light-teal .console-time-val {
+        color: #255263;
+      }
+      .ini-section-light-teal #azimuthPercentLabel,
+      .ini-section-light-teal .ini-anim-bullets li strong {
+        color: #9a6b00;
+      }
+      .ini-section-light-teal .ini-anim-explain,
+      .ini-section-light-teal .ini-cycle-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f4f8fa 100%);
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .ini-section-light-teal .ini-anim-slider-bar {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .ini-section-light-teal .ini-anim-telemetry-block {
+        background: #f4f8fa;
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .ini-section-light-teal input[type="range"] {
+        background: rgba(15, 23, 42, 0.22);
+      }
+      .ini-section-light-teal input[type="range"]::-webkit-slider-thumb {
+        background: #b47d00;
+        border-color: #ffffff;
+      }
+      .ini-section-light-teal input[type="range"]::-moz-range-thumb {
+        background: #b47d00;
+        border-color: #ffffff;
       }
       .ini-section-elevated {
         background:
@@ -792,7 +860,7 @@
           </div>
         </section>
 
-        <section class="ini-section ini-section-teal">
+        <section class="ini-section ini-section-light-teal">
           <div class="container-2 ini-preview-unboxed">
             <div class="section-header">
               <h2 class="section-title-2">Ciclo técnico de obra</h2>
@@ -809,7 +877,7 @@
                 <div class="ini-anim-slider-bar">
                   <div class="ini-anim-control-head">
                     <label for="sunAngleSlider">Trayectoria solar y reflexión</label>
-                    <span id="azimuthPercentLabel" style="color: var(--gold-bright); font-weight: 600;">52% cenit</span>
+                    <span id="azimuthPercentLabel" style="font-weight: 600;">52% cenit</span>
                   </div>
                   <input type="range" id="sunAngleSlider" min="5" max="95" value="${currentSun}" aria-label="Control de ángulo solar en la animación">
                 </div>

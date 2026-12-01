@@ -51,6 +51,22 @@ function renderQuotePageItems() {
         padding: 4.5rem 0;
         border-bottom: 1px solid var(--border);
       }
+      .qtz-band-light {
+        background:
+          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
+          radial-gradient(ellipse at 88% 85%, rgba(212, 175, 55, 0.16), transparent 58%),
+          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
+        color: #0f172a;
+      }
+      .qtz-band-light .qtz-kicker {
+        color: #255263;
+      }
+      .qtz-band-light .qtz-title {
+        color: #0f172a;
+      }
+      .qtz-band-light .qtz-lead {
+        color: #334155;
+      }
       .qtz-band-elevated {
         background:
           radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
@@ -98,8 +114,8 @@ function renderQuotePageItems() {
       }
       .qtz-panel-left {
         background:
-          linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
-          linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+    radial-gradient(ellipse at top left, var(--gold-dim), transparent 62%),
+    linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
         border: 1px solid var(--border-gold);
         padding: 1.85rem;
       }
@@ -276,7 +292,7 @@ function renderQuotePageItems() {
           </div>
         </section>
 
-        <section class="qtz-band qtz-band-elevated">
+        <section class="qtz-band qtz-band-light">
           <div class="container">
             <div class="qtz-head">
               <span class="qtz-kicker">Cotización directa</span>

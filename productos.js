@@ -215,10 +215,35 @@
         padding: 4.5rem 0;
         border-bottom: 1px solid var(--border);
       }
-      .prd-band-teal {
+      .prd-band-light {
         background:
-          radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
-          linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
+          radial-gradient(ellipse at 88% 85%, rgba(212, 175, 55, 0.16), transparent 58%),
+          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
+        color: #0f172a;
+      }
+      .prd-band-light .prd-title {
+        color: #0f172a;
+      }
+      .prd-band-light .prd-lead {
+        color: #334155;
+      }
+      .prd-band-light .prd-kicker {
+        color: #255263;
+      }
+      .prd-band-light .filter-tab {
+        color: #334155;
+        background: linear-gradient(180deg, #ffffff 0%, #eef4f7 100%);
+        border-color: rgba(15, 23, 42, 0.18);
+      }
+      .prd-band-light .filter-tab:hover:not(.active) {
+        background: #e2eef3;
+        color: #0f172a;
+      }
+      .prd-band-light .filter-tab.active {
+        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
+        color: #ffffff;
+        border-color: #255263;
       }
       .prd-band-elevated {
         background:
@@ -271,9 +296,8 @@
       }
       .hw-card:hover .prd-media-box img {
         transform: scale(1.06);
-      
       }
-        .monumental-hero.bess-sub-hero .hero-content-layer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .monumental-hero.bess-sub-hero .hero-content-layer { padding-left: 1.25rem; padding-right: 1.25rem; }
       .prd-media-scrim {
         position: absolute;
         inset: 0;
@@ -424,7 +448,7 @@
           </div>
         </section>
 
-        <section class="prd-band prd-band-teal">
+        <section class="prd-band prd-band-light">
           <div class="container">
             <div class="prd-head">
               <span class="prd-kicker">Catálogo técnico</span>

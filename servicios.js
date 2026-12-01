@@ -8,10 +8,60 @@
         padding: 4.5rem 0;
         border-bottom: 1px solid var(--border);
       }
-      .srv-band-teal {
+      .srv-band-light {
         background:
-          radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
-          linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
+          radial-gradient(ellipse at 88% 85%, rgba(212, 175, 55, 0.16), transparent 58%),
+          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
+        color: #0f172a;
+      }
+      .srv-band-light .srv-title,
+      .srv-band-light .srv-card-title,
+      .srv-band-light .card-title-md {
+        color: #0f172a;
+      }
+      .srv-band-light .srv-lead,
+      .srv-band-light .srv-card-text,
+      .srv-band-light .srv-list li,
+      .srv-band-light .srv-plan-price small {
+        color: #334155;
+      }
+      .srv-band-light .srv-kicker {
+        color: #255263;
+      }
+      .srv-band-light .srv-plan-price {
+        color: #9a6b00;
+      }
+      .srv-band-light .srv-card {
+        background: linear-gradient(180deg, #ffffff 0%, #eef5f8 65%, #f9f6ee 100%);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .srv-band-light .srv-card:nth-child(1) { border-top: 3px solid #255263; }
+      .srv-band-light .srv-card:nth-child(2) { border-top: 3px solid #b47d00; }
+      .srv-band-light .srv-card:nth-child(3) { border-top: 3px solid #9a6b00; }
+      .srv-band-light .srv-list li::before {
+        background: #255263;
+      }
+      .srv-band-light .srv-plans-wrap {
+        background: linear-gradient(155deg, #e8f2f6 0%, #f7fbfd 55%, #ffffff 100%);
+        border: 1px solid rgba(37, 82, 99, 0.2);
+      }
+      .srv-band-light .srv-plan-card {
+        background: linear-gradient(165deg, #ffffff 0%, #f1f6f9 60%, #faf6ec 100%);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .srv-band-light .srv-plan-featured {
+        background: linear-gradient(155deg, #fbf5e4 0%, #f4f8fa 55%, #ffffff 100%);
+        border: 1px solid #b47d00;
+      }
+      .srv-band-light .btn-secondary {
+        color: #0f172a;
+        border-color: rgba(15, 23, 42, 0.25);
+        background: rgba(255, 255, 255, 0.72);
+      }
+      .srv-band-light .btn-secondary:hover {
+        background: #ffffff;
+        border-color: #255263;
       }
       .srv-band-elevated {
         background:
@@ -292,7 +342,7 @@
           </div>
         </section>
 
-        <section class="srv-band srv-band-teal">
+        <section class="srv-band srv-band-light">
           <div class="container">
             <div class="srv-head">
               <span class="srv-kicker">Ingeniería y mantenimiento</span>

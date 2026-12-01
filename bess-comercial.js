@@ -76,6 +76,113 @@
           radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
           linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
       }
+      .com-section-light {
+        background:
+          radial-gradient(ellipse at top right, rgba(111, 158, 176, 0.16), transparent 60%),
+          linear-gradient(160deg, #ffffff 0%, #f4f8fa 100%);
+        color: #0f172a;
+      }
+      .com-section-light h2,
+      .com-section-light h3,
+      .com-section-light strong {
+        color: #0f172a;
+      }
+      .com-section-light p,
+      .com-section-light span,
+      .com-section-light label {
+        color: #334155;
+      }
+      .com-section-light .com-eyebrow {
+        color: #255263;
+      }
+      .com-section-light .com-dual-label {
+        color: #255263;
+      }
+      .com-section-light .com-season-toggle {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.18);
+      }
+      .com-section-light .com-season-btn {
+        color: #334155;
+      }
+      .com-section-light .com-season-btn.active {
+        background: #255263;
+        color: #ffffff;
+      }
+      .com-section-light .com-season-btn:not(.active):hover {
+        background: #e2eef3;
+        color: #0f172a;
+      }
+      .com-section-light .com-chart-card {
+        background: linear-gradient(160deg, #ffffff 0%, #f4f8fa 100%);
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .com-section-light .com-chart-note,
+      .com-section-light .com-chart-legend,
+      .com-section-light .com-chart-actions {
+        color: #334155;
+      }
+      .com-section-light .com-chart-legend i.is-mid {
+        background: rgba(15, 23, 42, 0.28);
+      }
+      .com-section-light .com-reloj-track {
+        border-bottom-color: rgba(15, 23, 42, 0.2);
+      }
+      .com-section-light .com-reloj-bar.period-base {
+        background: linear-gradient(180deg, rgba(37, 82, 99, 0.72), rgba(37, 82, 99, 0.24));
+      }
+      .com-section-light .com-reloj-bar.period-intermedio {
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.34), rgba(15, 23, 42, 0.12));
+      }
+      .com-section-light .com-reloj-bar.period-punta {
+        background: linear-gradient(180deg, #b47d00, #9a6b00);
+        box-shadow: 0 0 14px rgba(180, 125, 0, 0.24);
+      }
+      .com-section-light .com-reloj-action {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .com-section-light .com-reloj-bar.period-punta .com-reloj-action {
+        background: #ffffff;
+        color: #9a6b00;
+      }
+      .com-section-light .com-reloj-hour {
+        color: #334155;
+      }
+      .com-section-light .com-chart-actions strong {
+        color: #0f172a;
+      }
+      .com-section-light .com-dual-grid .com-dual-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f4f8fa 100%);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .com-section-light .com-dual-grid .com-dual-card.is-primary {
+        background: linear-gradient(155deg, #ffffff 0%, #f4f8fa 100%);
+        border-color: #b47d00;
+      }
+      .com-section-light .com-dual-grid .com-dual-card .com-dual-label {
+        color: #255263;
+      }
+      .com-section-light .com-dual-grid .com-dual-card h3 {
+        color: #0f172a;
+      }
+      .com-section-light .com-dual-grid .com-dual-card h3 i {
+        color: #9a6b00;
+      }
+      .com-section-light .com-dual-grid .com-dual-card p {
+        color: #334155;
+      }
+      .com-section-light .com-dual-benefits > div {
+        background: linear-gradient(150deg, #ffffff 0%, #f4f8fa 100%);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        color: #334155;
+      }
+      .com-section-light .com-dual-benefits > div strong {
+        color: #0f172a;
+      }
+      .com-section-light .com-dual-benefits > div strong i {
+        color: #9a6b00;
+      }
       .com-section-elevated {
         background:
           radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
@@ -1628,7 +1735,7 @@
           </div>
         </section>
 
-        <section class="com-section com-section-void">
+        <section class="com-section com-section-light">
           <div class="container">
             <div class="com-section-head is-split">
               <div>
@@ -1798,7 +1905,7 @@
           </div>
         </section>
 
-        <section class="com-section com-section-void">
+        <section class="com-section com-section-light">
           <div class="container">
             <div class="com-section-head">
               <span class="com-eyebrow">Arquitectura</span>
