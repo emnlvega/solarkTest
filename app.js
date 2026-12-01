@@ -415,6 +415,7 @@ function initRouter() {
 
 window.addEventListener('DOMContentLoaded', () => {
   initPinnedHeaderScroll();
+  initScrollHeaderBg();
   initMobileMenu();
   initBessDropdown();
   initCartDrawer();

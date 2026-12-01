@@ -1091,7 +1091,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .section-desc-2 {
-  color: var(--text-muted);
+  color: var(--void);
   max-width: 54ch;
   font-size: 0.96rem;
 }

@@ -33,10 +33,13 @@ function injectInicioStyles() {
         min-height: 560px;
         max-height: none;
         overflow: visible;
+        display: flex;
+        flex-direction: column;
       }
       #monumentalHeroBanner .hero-content-layer {
-        padding-top: 0;
-        padding-bottom: 0;
+        padding-top: 4.5rem;
+        padding-bottom: 1.5rem;
+        margin-top: auto;
       }
       #monumentalHeroBanner .hero-title {
         margin-bottom: 0.45rem;
@@ -495,11 +498,16 @@ function injectInicioStyles() {
       }
 
       @media (max-width: 899px) {
+        @media (max-width: 899px) {
         #monumentalHeroBanner .hero-content-layer,
         .ini-section .container-2,
         .ini-preview-unboxed {
           padding-left: 1.25rem;
           padding-right: 1.25rem;
+        }
+        #monumentalHeroBanner .hero-content-layer {
+          padding-top: 3rem;
+          padding-bottom: 1rem;
         }
         #monumentalHeroBanner .hero-spec-bar {
           display: grid;
@@ -839,24 +847,6 @@ function injectInicioStyles() {
               </div>
             </div>
 
-            <div class="hero-spec-bar">
-              <div class="hero-strip-cell">
-                <div class="metric-val">22.8%</div>
-                <div class="metric-label">Eficiencia celda N-Type</div>
-              </div>
-              <div class="hero-strip-cell">
-                <div class="metric-val">000 PPM</div>
-                <div class="metric-label">Limpieza agua ultrapura</div>
-              </div>
-              <div class="hero-strip-cell">
-                <div class="metric-val">2.8 años</div>
-                <div class="metric-label">Retorno promedio CFE</div>
-              </div>
-              <div class="hero-strip-cell">
-                <div class="metric-val">25 años</div>
-                <div class="metric-label">Garantía de generación</div>
-              </div>
-            </div>
           </div>
         </section>
 
