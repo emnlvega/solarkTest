@@ -99,19 +99,17 @@
         color: #255263;
       }
       .com-section-light .com-season-toggle {
-        background: #ffffff;
-        border-color: rgba(15, 23, 42, 0.18);
+        background: var(--bg-void);
+        border: 1px solid var(--border-strong);
       }
       .com-section-light .com-season-btn {
-        color: #334155;
+        color: var(--text-main);
       }
       .com-section-light .com-season-btn.active {
-        background: #255263;
-        color: #ffffff;
+        color: var(--gold-bright);
       }
       .com-section-light .com-season-btn:not(.active):hover {
-        background: #e2eef3;
-        color: #0f172a;
+        color: var(--gold);
       }
       .com-section-light .com-chart-card {
         background: linear-gradient(160deg, #ffffff 0%, #f4f8fa 100%);
@@ -223,8 +221,11 @@
         color: #334155;
       }
       .com-section-light .com-sector-chip {
-        background: #ffffff;
-        border-color: rgba(15, 23, 42, 0.14);
+        background: linear-gradient(155deg, rgba(37, 82, 99, 0.08) 0%, #ffffff 100%);
+        border-color: rgba(37, 82, 99, 0.24);
+        color: #334155;
+      }
+      .com-section-light .com-sector-chip strong {
         color: #0f172a;
       }
       .com-section-elevated {
@@ -320,23 +321,33 @@
         background: var(--bg-void);
       }
       .com-op-btn {
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-void);
+        background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
+        color: var(--text-main);
         font-family: var(--font-mono);
         font-size: 0.74rem;
         font-weight: 700;
-        padding: 0.65rem 0.5rem;
+        padding: 0.65rem 0.55rem;
         cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition: background-color 0.2s ease, background-image 0.2s ease, color 0.2s ease;
+        border: none !important;
+        outline: none !important;
       }
       .com-op-btn.active {
-        background: var(--gold);
-        color: var(--btn-text);
+        background-color: var(--bg-void);
+        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+        color: var(--gold-bright);
+        border: none !important;
+        outline: none !important;
       }
       .com-op-btn:not(.active):hover {
-        background: var(--bg-elevated);
-        color: var(--text-main);
+        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+        color: var(--gold);
+        border: none !important;
+        outline: none !important;
       }
       .com-op-status {
         font-family: var(--font-display);
@@ -467,30 +478,73 @@
         color: var(--text-muted);
       }
 
+      .com-flow-013 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      @media (min-width: 900px) {
+        .com-flow-013 { grid-template-columns: repeat(3, 1fr); }
+      }
+      .com-flow-card {
+        background: linear-gradient(155deg, color-mix(in srgb, var(--grid-teal) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
+        border: 1px solid var(--border-teal);
+        border-top: 3px solid var(--grid-teal);
+        padding: 1.3rem 1.4rem;
+        box-shadow: var(--shadow-elevation);
+      }
+      .com-flow-card:nth-child(2) {
+        border-color: var(--border-gold);
+        border-top: 3px solid var(--gold);
+        background: linear-gradient(155deg, color-mix(in srgb, var(--gold) 12%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
+      }
+      .com-flow-card:nth-child(3) {
+        border-color: var(--border-gold);
+        border-top: 3px solid var(--gold-bright);
+        background: linear-gradient(155deg, color-mix(in srgb, var(--gold-bright) 12%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
+      }
+      .com-flow-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        color: var(--gold-bright);
+        margin-bottom: 0.4rem;
+      }
+      .com-flow-card p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
       .com-season-toggle {
         display: inline-flex;
-        border: 1px solid var(--border-teal);
+        border: 1px solid var(--border-strong);
         background: var(--bg-void);
         align-self: flex-start;
       }
       .com-season-btn {
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
+        background-color: var(--bg-void);
+        background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
+        border: none !important;
+        outline: none !important;
+        color: var(--text-main);
         font-family: var(--font-body);
         font-size: 0.82rem;
         font-weight: 600;
         padding: 0.6rem 1.1rem;
         cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition: background-color 0.2s ease, background-image 0.2s ease, color 0.2s ease;
       }
       .com-season-btn.active {
-        background: var(--grid-teal);
-        color: var(--btn-text);
+        background-color: var(--bg-void);
+        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+        color: var(--gold-bright);
+        font-weight: 700;
       }
       .com-season-btn:not(.active):hover {
-        background: var(--bg-elevated);
-        color: var(--text-main);
+        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+        color: var(--gold);
       }
 
       .com-chart-card {
@@ -738,14 +792,16 @@
       }
       .com-tier-meter {
         width: 100%;
-        height: 6px;
-        background: var(--color-range-track);
+        height: 10px;
+        background: var(--bg-void);
+        border: 1px solid var(--border-strong);
         position: relative;
         overflow: hidden;
       }
       .com-tier-meter-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--grid-teal), var(--gold));
+        background: linear-gradient(90deg, var(--grid-teal) 0%, var(--gold) 65%, var(--gold-bright) 100%);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--gold-bright) 35%, transparent);
         transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
       }
       .com-calc-readout {
@@ -1079,9 +1135,10 @@
         .com-sector-chips { grid-template-columns: repeat(5, 1fr); }
       }
       .com-sector-chip {
-        background: var(--bg-elevated);
-        border: 1px solid var(--border);
-        padding: 0.9rem 1rem;
+        background: linear-gradient(155deg, color-mix(in srgb, var(--grid-teal) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
+        border: 1px solid var(--border-teal);
+        border-top: 2px solid var(--gold);
+        padding: 1rem 1.05rem;
         font-size: 0.82rem;
         color: var(--text-muted);
         line-height: 1.48;
@@ -1089,9 +1146,9 @@
       .com-sector-chip strong {
         display: block;
         font-family: var(--font-display);
-        font-size: 0.96rem;
-        color: var(--text-main);
-        margin-bottom: 0.25rem;
+        font-size: 0.98rem;
+        color: var(--gold-bright);
+        margin-bottom: 0.3rem;
       }
 
       .com-photo-cta-grid {
@@ -1836,7 +1893,7 @@
               <div>
                 <h1 class="hero-title">BESS Comercial: frena la hora cara en tu negocio</h1>
                 <p class="hero-subtitle">
-                  Para comercio, restaurantes, veterinarias, cafeterías, farmacias y corporativos en Tijuana con tarifa GDMTH: carga cuando la luz es barata, descarga cuando sube el recibo y protege las cargas críticas que no quieres perder.
+                  SOLARK (SOLARK.MX y SOLARK Power Bank en solarkpowerbank.manus.space) respalda negocios y cargas críticas en Tijuana y Playas de Tijuana, Baja California, con baterías Dyness e inversores Growatt según lo que necesites encender y las horas buscadas.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-com-sku">
@@ -1856,10 +1913,10 @@
         <section class="com-section com-section-teal">
           <div class="container">
             <div class="com-section-head">
-              <span class="com-eyebrow">Operativa diaria</span>
+              <span class="com-eyebrow">Operativa diaria · Etapas 01–03</span>
               <h2 class="com-heading">Cómo opera un BESS en tarifa GDMTH</h2>
               <p class="com-lead">
-                Definimos qué conservar funcionando y qué queda fuera: no toda la cocina, maquinaria o climatización entra automáticamente al respaldo, y el banco comercial carga en ventanas económicas, entrega onda senoidal pura constante y descarga en bloques de mayor costo o demanda.
+                En Tijuana, un corte de energía puede detener simultáneamente refrigeración, cobro, comunicación y seguridad; no toda la cocina, maquinaria o climatización entra automáticamente al respaldo y cada proyecto avanza de evaluación a diseño e instalación cotizada por separado.
               </p>
             </div>
 
@@ -1950,24 +2007,39 @@
 
             <div class="com-sector-chips">
               <div class="com-sector-chip">
-                <strong>Comercio</strong>
+                <strong>02 Comercio</strong>
                 Cobro, comunicación, seguridad y refrigeración elegida.
               </div>
               <div class="com-sector-chip">
-                <strong>Restaurantes</strong>
+                <strong>03 Restaurantes</strong>
                 Refrigeración elegida, iluminación, cobro e internet.
               </div>
               <div class="com-sector-chip">
-                <strong>Veterinarias</strong>
+                <strong>04 Veterinarias</strong>
                 Conservación seleccionada, recepción y seguridad.
               </div>
               <div class="com-sector-chip">
-                <strong>Cafeterías</strong>
+                <strong>05 Cafeterías</strong>
                 Refrigeración de leche, cobro e iluminación esencial.
               </div>
               <div class="com-sector-chip">
-                <strong>Farmacias</strong>
+                <strong>06 Farmacias</strong>
                 Cadena fría seleccionada, punto de venta y comunicación.
+              </div>
+            </div>
+
+            <div class="com-flow-013">
+              <div class="com-flow-card">
+                <strong>01 Evaluación de cargas críticas</strong>
+                <p>Revisión de qué consumos y equipos del negocio son indispensables durante una falla eléctrica, junto con contexto de alerta de red y plan de preparación para 7 días en Tijuana.</p>
+              </div>
+              <div class="com-flow-card">
+                <strong>02 Diseño para tu inmueble</strong>
+                <p>Definición de la configuración acorde a cargas, horas de respaldo, espacio disponible, distancias de cableado y condiciones eléctricas del establecimiento.</p>
+              </div>
+              <div class="com-flow-card">
+                <strong>03 Instalación cotizada por separado</strong>
+                <p>Instalación, paneles solares y materiales de conexión no vienen incluidos en el precio del equipo y se cotizan aparte; autonomía, conexión, compatibilidad, disponibilidad y vigencia se confirman al cotizar.</p>
               </div>
             </div>
           </div>
@@ -2090,13 +2162,13 @@
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  En Tijuana, bajo tarifa GDMTH, Punta (14:00–18:00) aplica en verano (mayo a octubre). En invierno (noviembre a abril) el beneficio se concentra en Base (00:00–17:00 y 22:00–24:00).
+                  En Tijuana, bajo tarifa GDMTH, Punta (14:00–18:00) aplica en verano (mayo a octubre) y en invierno (noviembre a abril) el beneficio se concentra en Base (00:00–17:00 y 22:00–24:00); en tarifas domésticas CFE (1/1A–1F y DAC) no hay descuento nocturno general ni ahorro garantizado por cargar de noche.
                 </p>
               </div>
 
               <div class="com-info-panel">
                 <div class="bess-panel-header">
-                  <h2 class="card-title-md">Proyección sobre 20,000 kWh/mes en Punta</h2>
+                  <h2 class="card-title-md">kW vs. kWh · Etapas 6 / 10 / 16 kWh</h2>
                   <span class="bess-tag-teal">Base $0.604 MXN/kWh</span>
                 </div>
                 <table class="bess-table" id="comTierTable">
@@ -2136,7 +2208,7 @@
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  Cifras ilustrativas sobre historial de facturación y demanda máxima. También aplica Peak Shaving para cargos de demanda y distribución; la visita valida arranques, simultaneidad y consumos reales.
+                  Los <strong>kW</strong> definen qué puede encenderse a la vez (arranques de refrigeradores, bombas y compresores, corriente de batería, BMS y fase) y los <strong>kWh</strong> definen el tiempo de respaldo; sumar batería agrega energía pero no sube los kW del inversor, y las etapas de 6 / 10 / 16 kWh se cotizan aparte tras validar diseño y compatibilidad.
                 </p>
               </div>
             </div>
@@ -2146,10 +2218,10 @@
         <section class="com-section com-section-light">
           <div class="container">
             <div class="com-section-head">
-              <span class="com-eyebrow">Arquitectura</span>
+              <span class="com-eyebrow">Arquitectura · Red + Solar</span>
               <h2 class="com-heading">Solar + BESS: dos estrategias que se suman</h2>
               <p class="com-lead">
-                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente, y el diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos; no se autoriza inyectar a CFE ni hacer puentes entre fuentes.
+                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente, y el diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos; no se autoriza inyectar a CFE por cuenta propia ni hacer puentes entre fuentes.
               </p>
             </div>
 
@@ -2370,7 +2442,7 @@
               <span class="com-eyebrow">Growatt + HOPE · Oferta aprobada</span>
               <h2 class="com-heading">Dos kits claros. Una evaluación a tu medida.</h2>
               <p class="com-lead">
-                Estos son los equipos con precio aprobado. La línea Dyness anterior es una alternativa por cotizar; no es la composición de estos kits.
+                Precios MXN exclusivos para instalación fija en estos dos kits (no estación portátil; paneles, instalación y materiales de conexión cotizados por separado; seguimiento remoto vía app/plataforma del fabricante según equipo y conectividad).
               </p>
             </div>
 
@@ -2384,23 +2456,23 @@
                   >
                 </div>
                 <div class="com-cat-body">
-                  <span class="com-cat-meta">KIT 01 · OPCIÓN DE PARED</span>
+                  <span class="com-cat-meta">KIT 01 · PARED · $72,430.40 MXN</span>
                   <h3>Una base para lo esencial.</h3>
                   <p>
-                    SPE6000US + 2 × HOPE5.0L-B1 + 2 kits de montaje. Revisión exacta de batería, accesorios y montaje por confirmar antes de suministro.
+                    Growatt SPE 6000 US + 2 × HOPE5.0L-B1 + 2 kits de montaje (≈10 kWh nominales, 9.98/10.24 kWh según revisión y 10.0 kWh útiles DC antes de pérdidas AC; doble MPPT y PV recomendado de 9 kWp sin incluir paneles).
                   </p>
                   <div class="com-cat-metrics">
                     <div>
-                      <strong>≈10 kWh</strong>
-                      <span>Energía nominal de referencia</span>
+                      <strong>$72,430.40</strong>
+                      <span>MXN · ≈10 kWh nominales</span>
                     </div>
                     <div>
                       <strong>6 kW</strong>
-                      <span>Inversor · banco por validar</span>
+                      <span>SPE 6000 US · banco por validar</span>
                     </div>
                   </div>
                   <p class="com-cat-note">
-                    Kit 1 real: SPE6000US y dos baterías HOPE5.0L-B1.
+                    Orientado a refrigerador seleccionado, iluminación, internet y seguridad; sujeto a visita, ficha, firmware, acometida y confirmación de batería, accesorios y montaje.
                   </p>
                 </div>
               </article>
@@ -2414,23 +2486,23 @@
                   >
                 </div>
                 <div class="com-cat-body">
-                  <span class="com-cat-meta">KIT 02 · OPCIÓN DE PISO</span>
+                  <span class="com-cat-meta">KIT 02 · PISO · $93,525.09 MXN</span>
                   <h3>Más energía almacenada.</h3>
                   <p>
-                    SPE6000US + HOPE14.3L-A1 + kit de ruedas del anuncio. La edición exacta y accesorios de montaje deben aprobarse.
+                    Growatt SPE 6000 US + HOPE14.3L-A1 + kit de ruedas del anuncio (14.3 kWh nominales y 13.3 kWh útiles DC antes de pérdidas AC; también aplicable a perfiles domésticos de referencia con 20.5 h orientativas en batería sola sobre 9.5 kWh DC tras reserva y 463.9 W DC).
                   </p>
                   <div class="com-cat-metrics">
                     <div>
-                      <strong>14.3 kWh</strong>
-                      <span>Energía nominal de ficha</span>
+                      <strong>$93,525.09</strong>
+                      <span>MXN · 14.3 kWh nominales</span>
                     </div>
                     <div>
-                      <strong>6 kW</strong>
-                      <span>Inversor · banco por validar</span>
+                      <strong>13.3 kWh</strong>
+                      <span>Útiles DC · 6 kW por validar</span>
                     </div>
                   </div>
                   <p class="com-cat-note">
-                    Kit 2 real: SPE6000US y batería HOPE14.3L-A1 de piso.
+                    Orientado a refrigeración elegida, punto de venta, CCTV, control de acceso, caja y terminales; edición exacta y accesorios de montaje por aprobar.
                   </p>
                 </div>
               </article>
@@ -2444,7 +2516,7 @@
               <span class="com-eyebrow com-eyebrow-gold">Siguiente paso</span>
               <h2 class="com-heading">Diagnóstico y dimensionamiento sin costo</h2>
               <p class="com-lead">
-                Revisamos acometida 127 V y/o 220 V, número de fases, fabricante/familia de breakers, conductor, neutro, puesta a tierra, distancias, cargas críticas, arranques y 12 meses de tu recibo CFE; el bypass manual I–0–II sirve para aislar o dar mantenimiento y no es un ATS automático, y la instalación, paneles y protecciones se cotizan por separado tras la evaluación.
+                Revisamos acometida 127 V y/o 220 V (frente a 120/240 V ref. US), fases, familia de breakers, conductor, neutro, puesta a tierra continua, entrada CFE protegida, banco/BMS, selector/bypass manual I–0–II (aislamiento o mantenimiento, no ATS automático por sí solo) y subtablero de cargas críticas, junto con volantes con QR para WhatsApp y contacto técnico, y un plan de contingencia para 7 días en Tijuana.
               </p>
             </div>
 
@@ -2485,7 +2557,7 @@
                 </div>
               </a>
 
-              <a href="tel:+526643623051" class="com-img-btn">
+              <a href="https://wa.me/526643299742" target="_blank" rel="noopener noreferrer" class="com-img-btn">
                 <img
                   src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
                   alt="Contacto técnico SolarK y Grupo 6 en Tijuana"
@@ -2493,19 +2565,19 @@
                 >
                 <div class="com-img-btn-scrim"></div>
                 <div class="com-img-btn-content">
-                  <span class="com-img-btn-eyebrow">SolarK × Grupo 6</span>
-                  <span class="com-img-btn-title">Hablar con asesoría</span>
-                  <span class="com-img-btn-desc">Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com</span>
+                  <span class="com-img-btn-eyebrow">SolarK · Tijuana y Playas</span>
+                  <span class="com-img-btn-title">WhatsApp y asesoría</span>
+                  <span class="com-img-btn-desc">WhatsApp +52 664 329 9742 · Ricardo Lara Ferreiro · +52 664 362 3051</span>
                   <span class="com-img-btn-cta">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>Llamar ahora</span>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Escribir por WhatsApp</span>
                   </span>
                 </div>
               </a>
             </div>
 
             <div class="com-cta-contacts">
-              <span>SolarK × Grupo 6 · Ricardo Lara Ferreiro</span>
+              <span>SOLARK · Tijuana y Playas de Tijuana · Powered by Grupo 6 Constructora (constructorag6.com) · ConstruyeBC (construyebc.replit.app)</span>
               <a href="tel:+526643623051">+52 664 362 3051 · rlara@constructorag6.com</a>
             </div>
           </div>

@@ -149,7 +149,6 @@
       }
       .ind-band-light .ind-kicker-gold,
       .ind-band-light .ind-matrix-metric,
-      .ind-band-light .ind-role-tag,
       .ind-band-light .bess-step-num {
         color: #9a6b00;
       }
@@ -169,21 +168,6 @@
         background: linear-gradient(165deg, #ffffff 0%, #f1f6f9 60%, #faf6ec 100%);
         border: 1px solid rgba(15, 23, 42, 0.14);
       }
-      .ind-band-light .ind-role-tabs {
-        background: linear-gradient(180deg, #ffffff 0%, #eef4f7 100%);
-        border-color: rgba(15, 23, 42, 0.18);
-      }
-      .ind-band-light .ind-role-btn {
-        color: #334155;
-      }
-      .ind-band-light .ind-role-btn.active {
-        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
-        color: #ffffff;
-      }
-      .ind-band-light .ind-role-btn:not(.active):hover {
-        background: #e2eef3;
-        color: #0f172a;
-      }
       .ind-band-light .ind-role-panel {
         background: linear-gradient(140deg, rgba(111, 158, 176, 0.2) 0%, rgba(244, 248, 250, 0.92) 55%, rgba(212, 175, 55, 0.14) 100%);
         border: 1px solid rgba(37, 82, 99, 0.18);
@@ -191,6 +175,18 @@
       .ind-band-light .bess-table tr.highlight-row td {
         color: #0f172a;
         background: linear-gradient(90deg, rgba(180, 125, 0, 0.12) 0%, transparent 100%);
+      }
+      .ind-band-light .add-kit-sku,
+      .ind-band-light .add-kit-sku span,
+      .ind-band-light .add-kit-sku i {
+        color: #ffffff;
+      }
+      .ind-band-light .add-kit-sku {
+        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
+        border: 1px solid rgba(37, 82, 99, 0.35);
+      }
+      .ind-band-light .add-kit-sku:hover {
+        background: linear-gradient(135deg, #b47d00 0%, #9a6b00 100%);
       }
       .ind-band-elevated {
         background:
@@ -249,6 +245,41 @@
         line-height: 1.65;
         max-width: 64ch;
       }
+      .ind-catalog-strip {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+        margin-top: 1.25rem;
+      }
+      @media (min-width: 820px) {
+        .ind-catalog-strip { grid-template-columns: repeat(3, 1fr); }
+      }
+      .ind-catalog-pill {
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(237, 244, 247, 0.92) 100%);
+        border: 1px solid #255263;
+        padding: 0.9rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .ind-catalog-pill:nth-child(2) {
+        border: 1px solid #b47d00;
+      }
+      .ind-catalog-pill:nth-child(3) {
+        border: 1px solid #255263;
+      }
+      .ind-catalog-pill strong {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0f172a;
+      }
+      .ind-catalog-pill span {
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: #334155;
+      }
 
       .ind-op-stage {
         display: grid;
@@ -277,30 +308,40 @@
         justify-content: space-between;
         gap: 1.25rem;
       }
-      .ind-mode-group {
+      .com-op-group {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         border: 1px solid var(--border-strong);
         background: var(--bg-void);
       }
-      .ind-mode-btn {
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
+      .com-op-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-void);
+        background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
+        color: var(--text-main);
         font-family: var(--font-mono);
         font-size: 0.74rem;
         font-weight: 700;
-        padding: 0.65rem 0.5rem;
+        padding: 0.65rem 0.55rem;
         cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition: background-color 0.2s ease, background-image 0.2s ease, color 0.2s ease;
+        border: none !important;
+        outline: none !important;
       }
-      .ind-mode-btn.active {
-        background: var(--gold);
-        color: var(--btn-text);
+      .com-op-btn.active {
+        background-color: var(--bg-void);
+        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+        color: var(--gold-bright);
+        border: none !important;
+        outline: none !important;
       }
-      .ind-mode-btn:not(.active):hover {
-        background: var(--bg-elevated);
-        color: var(--text-main);
+      .com-op-btn:not(.active):hover {
+        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+        color: var(--gold);
+        border: none !important;
+        outline: none !important;
       }
       .ind-op-status {
         font-family: var(--font-display);
@@ -486,45 +527,12 @@
         color: var(--text-main);
       }
 
-      .ind-role-tabs {
-        display: inline-flex;
-        flex-wrap: wrap;
-        border: 1px solid var(--border-teal);
-        background: var(--bg-void);
-      }
-      .ind-role-btn {
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 700;
-        padding: 0.55rem 0.75rem;
-        cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease;
-      }
-      .ind-role-btn.active {
-        background: var(--grid-teal);
-        color: var(--btn-text);
-      }
-      .ind-role-btn:not(.active):hover {
-        background: var(--bg-elevated);
-        color: var(--text-main);
-      }
       .ind-role-panel {
         background: linear-gradient(135deg, var(--grid-teal-dim) 0%, var(--bg-void) 100%);
         padding: 1.35rem;
         display: flex;
         flex-direction: column;
         gap: 0.55rem;
-      }
-      .ind-role-tag {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--grid-teal);
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
       }
 
       .ind-kit-price {
@@ -553,6 +561,39 @@
         height: 100%;
         object-fit: cover;
         display: block;
+      }
+      .ind-media-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding: 0.35rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(232, 242, 246, 0.95) 100%);
+        border: 1px solid rgba(37, 82, 99, 0.22);
+      }
+      .ind-media-chip {
+        flex: 1 1 auto;
+        min-width: 105px;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        color: #1e293b;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.58rem 0.7rem;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .ind-media-chip.active {
+        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
+        border-bottom-color: #b47d00;
+        color: #ffffff;
+      }
+      .ind-media-chip:not(.active):hover {
+        background: rgba(37, 82, 99, 0.1);
+        border-bottom-color: #b47d00;
+        color: #0f172a;
       }
 
       .ind-est-grid {
@@ -1174,7 +1215,7 @@
     const descEl = document.getElementById('indOpModeDesc');
     if (titleEl) titleEl.textContent = info.modeText;
     if (descEl) descEl.textContent = info.desc;
-    document.querySelectorAll('.ind-mode-btn').forEach((btn) => {
+    document.querySelectorAll('.com-op-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.op === indOpMode);
     });
   }
@@ -1185,12 +1226,12 @@
     if (box) {
       const data = ROLE_COPY[indExecRole];
       box.innerHTML = `
-        <span class="ind-role-tag">${data.badge}</span>
+        <span class="bess-tag-teal">${data.badge}</span>
         <h3 class="card-title-md">${data.title}</h3>
         <p class="bess-note">${data.text}</p>
       `;
     }
-    document.querySelectorAll('.ind-role-btn').forEach((btn) => {
+    document.querySelectorAll('.com-op-btn[data-role]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.role === indExecRole);
     });
   }
@@ -1209,7 +1250,7 @@
     if (eyeEl) eyeEl.textContent = item.eyebrow;
     if (titleEl) titleEl.textContent = item.title;
     if (noteEl) noteEl.textContent = item.note;
-    document.querySelectorAll('.ind-media-btn').forEach((btn) => {
+    document.querySelectorAll('.ind-media-chip').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.media === indMediaKey);
     });
   }
@@ -1302,7 +1343,7 @@
               <div>
                 <h1 class="hero-title">BESS Industrial: controlar el costo, proteger la continuidad</h1>
                 <p class="hero-subtitle">
-                  Almacenamiento trifásico y escalable para maquiladoras, parques industriales y naves de Tijuana en tarifa GDMTH: de la nave al parque, con carga en ventanas económicas, respaldo ante la red de Baja California y selección precisa de cargas críticas.
+                  Almacenamiento trifásico y escalable en Tijuana y Playas de Tijuana para plantas, motores, bombas, compresores y subtableros en tarifa GDMTH: carga económica, respaldo local, evaluación previa en sitio y respaldo de SOLARKPOWERBANK.MANUS.SPACE, POWERED BY GRUPO 6 CONSTRUCTORA (constructorag6.com) y ConstruyeBC (construyebc.replit.app).
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-ind-sku">
@@ -1325,7 +1366,7 @@
               <span class="ind-kicker">Operación del banco BESS</span>
               <h2 class="ind-title">Carga, descarga y modo espera en planta</h2>
               <p class="ind-lead">
-                Definimos qué conservar funcionando y qué queda fuera: no toda la maquinaria, climatización o cadena crítica entra automáticamente al respaldo; visualiza cómo los módulos se cargan en ventanas de 3 a 5 horas, entregan energía regulada en descarga y vigilan la red local.
+                Todo proyecto exige medición de consumos, validación de compatibilidad y cálculo específico: visualiza cómo el banco carga en ventanas de 3 a 5 horas sin prometer tiempos universales, entrega corriente regulada ante picos o cortes de red y vigila la red local.
               </p>
             </div>
 
@@ -1335,10 +1376,10 @@
               </div>
               <div class="ind-op-controls">
                 <div>
-                  <div class="ind-mode-group" role="group" aria-label="Estado operativo del BESS">
-                    <button type="button" class="ind-mode-btn active" data-op="charging">CARGA</button>
-                    <button type="button" class="ind-mode-btn" data-op="discharging">DESCARGA</button>
-                    <button type="button" class="ind-mode-btn" data-op="standby">ESPERA</button>
+                  <div class="com-op-group" role="group" aria-label="Estado operativo del BESS">
+                    <button type="button" class="com-op-btn active" data-op="charging">CARGA</button>
+                    <button type="button" class="com-op-btn" data-op="discharging">DESCARGA</button>
+                    <button type="button" class="com-op-btn" data-op="standby">ESPERA</button>
                   </div>
                 </div>
                 <div>
@@ -1394,7 +1435,7 @@
                   <span class="bess-tag-teal">Red BC · GDMTH</span>
                 </div>
                 <p class="bess-note">
-                  Un banco BESS dimensionado para planta respalda carga industrial, incluidas líneas de producción, carga en ventanas de 3 a 5 horas (con corriente limitada al banco, inversor y circuito) y entra en milisegundos vía transfer switch; en refrigeración sanitaria o de conservación crítica no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.
+                  Un banco BESS dimensionado para planta respalda carga industrial, incluidas líneas de producción, carga en ventanas de 3 a 5 horas (con recarga desde red limitada por corrientes del banco, inversor y circuito, sin traslados automáticos de otra tecnología) y entra en milisegundos vía transfer switch; en refrigeración sanitaria o de conservación crítica no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.
                 </p>
                 <table class="bess-table">
                   <thead>
@@ -1463,11 +1504,11 @@
 
             <div class="ind-matrix-3" style="margin-top: 1.5rem;">
               <div class="ind-matrix-cell">
-                <span class="ind-kicker">Potencia vs. autonomía</span>
-                <div class="ind-matrix-metric">kW ≠ kWh en planta</div>
+                <span class="ind-kicker">Potencia · Etapas · MPPT</span>
+                <div class="ind-matrix-metric">kW ≠ kWh · Escalamiento</div>
                 <ul class="ind-matrix-list">
-                  <li>Los kW definen cuánta carga simultánea y qué picos de arranque de motores, bombas o compresores soporta el inversor; corriente de batería, BMS y fase también limitan la salida.</li>
-                  <li>Los kWh definen el tiempo de respaldo o arbitraje; sumar batería agrega horas, no potencia del inversor.</li>
+                  <li>Los kW definen potencia continua y picos de arranque de motores, bombas o compresores; la entrega real depende de corriente de batería, BMS, fase, temperatura, pérdidas y autoconsumo (~75 W DC ref. SPE US).</li>
+                  <li>Al escalar por etapas (01 6 kWh, 02 10 kWh, 03 16 kWh por cotizar y validar), sumar batería agrega energía (kWh), no kW del inversor; en esquema con doble MPPT (ref. SPE 6000 US), PV recomendado de 9 kWp no implica paneles incluidos, sin inyección a CFE por cuenta propia y seguimiento remoto sujeto a conectividad/internet.</li>
                 </ul>
               </div>
 
@@ -1482,10 +1523,10 @@
 
               <div class="ind-matrix-cell">
                 <span class="ind-kicker ind-kicker-gold">Revisión en sitio</span>
-                <div class="ind-matrix-metric">Acometida, tablero y cotización</div>
+                <div class="ind-matrix-metric">01 Distancia · 02 Circuitos · 03 Conexión · 04 Solar</div>
                 <ul class="ind-matrix-list">
-                  <li>Se validan acometida 127 V y/o 220 V o media/baja tensión aplicable, fases, familia de breakers, conductor, neutro, puesta a tierra, transfer/bypass manual I–0–II (aislamiento o mantenimiento, no ATS automático por sí solo), arranques y distancias de cableado.</li>
-                  <li>No se autoriza inyectar a CFE ni hacer puentes entre fuentes; la instalación, paneles y materiales se cotizan por separado tras la evaluación técnica del inmueble.</li>
+                  <li>Acometida 127 V y/o 220 V (frente a 120/240 V ref. US), fases, fabricante y familia de breakers, conductores, neutro, puesta a tierra continua y selector o bypass manual I–0–II (aislamiento o mantenimiento, no ATS automático por sí solo) con subtablero de cargas críticas, sin fuentes en paralelo ni puentes entre fuentes.</li>
+                  <li>La visita verifica 01 Distancia, 02 Circuitos (qué entra, qué arranca junto y qué queda fuera), 03 Conexión y 04 Solar (paneles, estructura, orientación, cableado y sombras) antes de cotizar por separado.</li>
                 </ul>
               </div>
             </div>
@@ -1559,9 +1600,20 @@
             <div class="ind-head">
               <span class="ind-kicker">Kits con precio aprobado · Growatt + HOPE</span>
               <h2 class="ind-title">Opciones de respaldo modular y catálogo de referencia</h2>
-              <p class="ind-lead">
-                Precios de equipo en MXN exclusivos de los kits identificados abajo; instalación, paneles, transferencias y mejoras de tablero se cotizan por separado. Opciones 6/10/16 kWh y modelos Dyness (DL5.0F 5.12 kWh LFP / 4.864 kWh útiles DC, PowerBrick SC 16.08 kWh / 16.076 kWh en ficha / 15.272 kWh útiles DC) se cotizan y validan aparte sin heredar estos precios.
-              </p>
+              <div class="ind-catalog-strip">
+                <div class="ind-catalog-pill">
+                  <strong>Kits 01 y 02 (6 kW ref.)</strong>
+                  <span>Solo equipo en MXN; sin instalación, paneles ni materiales de conexión.</span>
+                </div>
+                <div class="ind-catalog-pill">
+                  <strong>Etapas 01–03 y HOPE</strong>
+                  <span>01 6 kWh, 02 10 kWh y 03 16 kWh por cotizar; HOPE5.0L-B1 y HOPE14.3L-A1 por validar.</span>
+                </div>
+                <div class="ind-catalog-pill">
+                  <strong>Fichas Dyness LFP</strong>
+                  <span>DL5.0F (5.12 kWh / 4.864 kWh DC, 51.2 V, CAN/RS485, IP20) y PowerBrick SC (16.08 / 16.076 kWh, 15.272 kWh DC, 51.2 V, LCD).</span>
+                </div>
+              </div>
             </div>
 
             <div class="ind-grid-2">
@@ -1572,7 +1624,7 @@
                 </div>
                 <div class="ind-kit-price">$72,430.40 MXN</div>
                 <p class="bess-note">
-                  Growatt SPE 6000 US (6 kW · conjunto por validar; PV recomendado 9 kWp no incluido; MPPT doble) + 2 × HOPE5.0L-B1 + 2 kits de montaje (9.98/10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad).
+                  Growatt SPE 6000 US (6 kW · conjunto por validar; PV recomendado 9 kWp no incluido; MPPT doble) + 2 × HOPE5.0L-B1 + 2 kits de montaje (≈ 10 kWh nominales / 9.98–10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad).
                 </p>
                 <button type="button" class="btn-primary add-kit-sku" data-kit-index="0">
                   <i class="fa-solid fa-cart-plus"></i>
@@ -1599,20 +1651,21 @@
             <div class="ind-card-neutral" style="margin-top: 1.5rem;">
               <div class="bess-panel-header">
                 <h3 class="card-title-md">Visor de fichas, kits y volantes QR</h3>
-                <div class="ind-role-tabs" role="group" aria-label="Ficha o kit en visor">
-                  <button type="button" class="ind-role-btn ind-media-btn active" data-media="wall-10">Kit 01 Pared</button>
-                  <button type="button" class="ind-role-btn ind-media-btn" data-media="floor-14">Kit 02 Piso</button>
-                  <button type="button" class="ind-role-btn ind-media-btn" data-media="dl5-5kwh">Dyness DL5.0F</button>
-                  <button type="button" class="ind-role-btn ind-media-btn" data-media="brick-16kwh">PowerBrick SC</button>
-                  <button type="button" class="ind-role-btn ind-media-btn" data-media="flyer-qr">Volantes QR</button>
-                </div>
+                <span class="bess-tag-gold">Catálogo y campo</span>
+              </div>
+              <div class="ind-media-strip" role="group" aria-label="Ficha o kit en visor">
+                <button type="button" class="ind-media-chip active" data-media="wall-10">Kit 01 Pared</button>
+                <button type="button" class="ind-media-chip" data-media="floor-14">Kit 02 Piso</button>
+                <button type="button" class="ind-media-chip" data-media="dl5-5kwh">Dyness DL5.0F</button>
+                <button type="button" class="ind-media-chip" data-media="brick-16kwh">PowerBrick SC</button>
+                <button type="button" class="ind-media-chip" data-media="flyer-qr">Volantes QR</button>
               </div>
               <div class="ind-viewer-box">
                 <div class="ind-viewer-frame">
                   <img id="indViewerImg" src="" alt="">
                 </div>
                 <div class="ind-role-panel">
-                  <span class="ind-role-tag" id="indViewerEyebrow"></span>
+                  <span class="bess-tag-teal" id="indViewerEyebrow"></span>
                   <h3 class="card-title-md" id="indViewerTitle"></h3>
                   <p class="bess-note" id="indViewerNote"></p>
                 </div>
@@ -1635,11 +1688,12 @@
               <div class="ind-card-neutral">
                 <div class="bess-panel-header">
                   <h3 class="card-title-md">Perfiles y variables de carga</h3>
-                  <div class="ind-role-tabs" role="group" aria-label="Perfil de carga">
-                    <button type="button" class="ind-role-btn ind-preset-btn active" data-preset="cedis">Cargas críticas</button>
-                    <button type="button" class="ind-role-btn ind-preset-btn" data-preset="cold">Refrigeración / PV</button>
-                    <button type="button" class="ind-role-btn ind-preset-btn" data-preset="comms">Control / Red</button>
-                  </div>
+                  <span class="bess-tag-teal">Supuestos editables</span>
+                </div>
+                <div class="com-op-group" role="group" aria-label="Perfil de carga">
+                  <button type="button" class="com-op-btn ind-preset-btn active" data-preset="cedis">Cargas críticas</button>
+                  <button type="button" class="com-op-btn ind-preset-btn" data-preset="cold">Refrigeración / PV</button>
+                  <button type="button" class="com-op-btn ind-preset-btn" data-preset="comms">Control / Red</button>
                 </div>
 
                 <div class="ind-slider-row">
@@ -1761,11 +1815,12 @@
               <div class="ind-card-teal">
                 <div class="bess-panel-header">
                   <h3 class="card-title-md">Aprobación ejecutiva por rol</h3>
-                  <div class="ind-role-tabs" role="group" aria-label="Rol ejecutivo">
-                    <button type="button" class="ind-role-btn active" data-role="ceo">CEO</button>
-                    <button type="button" class="ind-role-btn" data-role="ops">Operaciones</button>
-                    <button type="button" class="ind-role-btn" data-role="cfo">CFO</button>
-                  </div>
+                  <span class="bess-tag-teal">Dirección · Planta · Finanzas</span>
+                </div>
+                <div class="com-op-group" role="group" aria-label="Rol ejecutivo">
+                  <button type="button" class="com-op-btn active" data-role="ceo">CEO</button>
+                  <button type="button" class="com-op-btn" data-role="ops">Operaciones</button>
+                  <button type="button" class="com-op-btn" data-role="cfo">CFO</button>
                 </div>
                 <div class="ind-role-panel" id="indRoleCard"></div>
               </div>
@@ -1864,13 +1919,13 @@
       `;
     },
     init() {
-      document.querySelectorAll('.ind-mode-btn').forEach((btn) => {
+      document.querySelectorAll('.com-op-btn[data-op]').forEach((btn) => {
         btn.addEventListener('click', () => updateOpMode(btn.dataset.op));
       });
-      document.querySelectorAll('.ind-role-btn').forEach((btn) => {
+      document.querySelectorAll('.com-op-btn[data-role]').forEach((btn) => {
         btn.addEventListener('click', () => updateExecRole(btn.dataset.role));
       });
-      document.querySelectorAll('.ind-media-btn').forEach((btn) => {
+      document.querySelectorAll('.ind-media-chip').forEach((btn) => {
         btn.addEventListener('click', () => updateMediaViewer(btn.dataset.media));
       });
       document.querySelectorAll('.ind-preset-btn').forEach((btn) => {
