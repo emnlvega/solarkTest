@@ -9,17 +9,27 @@
       sku: 'BESS-RES-HYB10',
       name: 'Sistema Residencial Híbrido Solar + Almacenamiento 15 kWh',
       price: 248000
+    },
+    {
+      sku: 'KIT-HOPE-WALL-10',
+      name: 'Kit 01 · Growatt SPE 6000 US + 2× HOPE5.0L-B1 (Opción de pared)',
+      price: 72430.40
+    },
+    {
+      sku: 'KIT-HOPE-FLOOR-14',
+      name: 'Kit 02 · Growatt SPE 6000 US + HOPE14.3L-A1 (Opción de piso)',
+      price: 93525.09
     }
   ];
 
   const RES_MODES = {
     respaldo: {
       badge: 'Respaldo continuo',
-      note: 'Prioriza continuidad ante cortes o inestabilidad en la red aislada de Baja California, manteniendo refrigeración, iluminación, Wi-Fi y circuitos clave encendidos.'
+      note: 'Prioriza continuidad ante cortes o inestabilidad en la red aislada de Baja California, manteniendo refrigeración, iluminación, Wi-Fi y circuitos clave encendidos sin alimentar toda la propiedad.'
     },
     hibrido: {
       badge: 'Solar + batería',
-      note: 'Combina generación solar diurna con almacenamiento LFP para aprovechar energía limpia y mantener respaldo estable cuando la red falla o el recibo sube.'
+      note: 'Combina generación solar diurna con almacenamiento LFP para aprovechar energía limpia y mantener respaldo estable cuando falla CFE o sube el recibo, aislando de la red durante el corte.'
     }
   };
 
@@ -27,25 +37,58 @@
     charging: {
       label: 'CARGA',
       modeText: 'Carga solar y de red en casa',
-      desc: 'Las celdas del banco residencial se cargan durante el día o en ventanas favorables para mantener reserva lista.'
+      desc: 'Las celdas del banco residencial se cargan durante el día o en ventanas programadas según el modelo, con corriente limitada al banco, al inversor y al circuito.'
     },
     discharging: {
       label: 'DESCARGA',
       modeText: 'Respaldo activo en vivienda',
-      desc: 'El banco alimenta refrigeración, clima ligero, iluminación y Wi-Fi con onda pura cuando hay corte o pico de consumo.'
+      desc: 'El banco alimenta refrigeración, clima ligero, iluminación y Wi-Fi con onda pura cuando hay corte o pico de consumo, sin asumir que toda la casa entra al respaldo.'
     },
     standby: {
       label: 'ESPERA',
       modeText: 'Modo espera silencioso',
-      desc: 'El sistema vigila la red de forma silenciosa y sin emisiones, listo para entrar en milisegundos ante cualquier falla.'
+      desc: 'El sistema vigila la red de forma silenciosa y sin emisiones, listo para actuar en milisegundos vía transferencia adecuada cuando se requiera.'
+    }
+  };
+
+  const RES_VIEWER_ITEMS = {
+    'kit-01': {
+      eyebrow: 'Equipo real · Opción de pared · ≈ 10 kWh ref.',
+      title: 'Kit 01 · SPE6000US + 2 × HOPE5.0L-B1',
+      img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+      detail: 'Precio de equipo $72,430.40 MXN + 2 kits de montaje (9.98/10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad). Inversor 6 kW y banco sujetos a validación de revisión, firmware, BMS y acometida; instalación, paneles y accesorios se cotizan aparte.'
+    },
+    'kit-02': {
+      eyebrow: 'Equipo real · Opción de piso · 14.3 kWh ficha',
+      title: 'Kit 02 · SPE6000US + HOPE14.3L-A1',
+      img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=1200&q=80',
+      detail: 'Precio de equipo $93,525.09 MXN + kit de ruedas del anuncio (14.3 kWh nominales / 13.3 kWh útiles DC antes de pérdidas AC). La edición exacta y accesorios de montaje deben aprobarse; no incluye instalación, paneles ni materiales de conexión.'
+    },
+    'dl5': {
+      eyebrow: 'Catálogo Dyness · Por cotizar · 5.12 kWh LFP',
+      title: 'Dyness DL5.0F · Pared, rack o suelo',
+      img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+      detail: '51.2 V DC · 4.864 kWh útiles DC por módulo antes de pérdidas AC · CAN / RS485 · IP20 uso interior. Imagen original de catálogo Dyness, no es instalación de SolarK; ampliar batería suma energía, no potencia al inversor, y no hereda precios de kits HOPE.'
+    },
+    'brick': {
+      eyebrow: 'Catálogo Dyness · Por cotizar · 16.08 kWh LFP',
+      title: 'Dyness PowerBrick SC · Formato de piso',
+      img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+      detail: '16.076 kWh en ficha / 15.272 kWh útiles DC · 51.2 V DC · Pantalla LCD · CAN / RS485. Ruedas y accesorios según edición y cotización; no se anuncian incluidos ni se trasladan precios de kits Growatt/HOPE.'
+    },
+    'qr-flyer': {
+      eyebrow: 'Material con QR · Tijuana, B.C.',
+      title: 'Volantes y evaluación por WhatsApp',
+      img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+      detail: 'Al escanear el QR o usar WhatsApp se prepara el mensaje para que tú lo revises y confirmes; no agenda citas por sí solo, y las escenas ilustrativas no sustituyen la revisión de cargas, tablero y distancias en el inmueble.'
     }
   };
 
   let resLoadKw = 3.0;
   let activeResMode = 'respaldo';
   let activeResOpMode = 'charging';
+  let activeViewerKey = 'kit-01';
   let resFlowAnimId = null;
-  let resCycleAnimId = null;
 
   function resolveColorToken(tokenName, fallback) {
     const root = getComputedStyle(document.documentElement);
@@ -231,6 +274,7 @@
 
       .res-mode-toggle {
         display: inline-flex;
+        flex-wrap: wrap;
         border: 1px solid var(--border-teal);
         background: var(--bg-void);
         align-self: flex-start;
@@ -242,7 +286,7 @@
         font-family: var(--font-body);
         font-size: 0.82rem;
         font-weight: 600;
-        padding: 0.6rem 1.1rem;
+        padding: 0.6rem 1.05rem;
         cursor: pointer;
         transition: background-color 0.2s ease, color 0.2s ease;
       }
@@ -405,7 +449,8 @@
       }
       .res-photo-frame {
         position: relative;
-        height: 250px;
+        aspect-ratio: 4 / 3;
+        min-height: 280px;
         overflow: hidden;
         background: var(--bg-surface);
       }
@@ -570,7 +615,8 @@
       .res-hw-card:nth-child(2) { border-top: 3px solid var(--gold); }
       .res-hw-card:nth-child(3) { border-top: 3px solid var(--gold-bright); }
       .res-hw-thumb {
-        height: 150px;
+        aspect-ratio: 4 / 3;
+        min-height: 210px;
         overflow: hidden;
         background: var(--bg-void);
       }
@@ -638,6 +684,34 @@
         background: var(--gold);
       }
 
+      .res-viewer-wrap {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        align-items: center;
+      }
+      @media (min-width: 820px) {
+        .res-viewer-wrap { grid-template-columns: 0.95fr 1.05fr; }
+      }
+      .res-viewer-media {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: var(--bg-void);
+        border: 1px solid var(--border-teal);
+      }
+      .res-viewer-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .res-kit-amount {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+
       .res-photo-cta-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -651,7 +725,7 @@
         position: relative;
         display: flex;
         align-items: flex-end;
-        min-height: 230px;
+        min-height: 265px;
         width: 100%;
         padding: 1.65rem;
         text-align: left;
@@ -802,8 +876,9 @@
           display: none;
         }
         .res-photo-frame {
-          flex: 0 0 80%;
-          height: 170px;
+          flex: 0 0 82%;
+          aspect-ratio: 4 / 3;
+          min-height: 210px;
           scroll-snap-align: start;
         }
         .res-compare-grid {
@@ -843,7 +918,8 @@
           scroll-snap-align: start;
         }
         .res-hw-thumb {
-          height: 115px;
+          aspect-ratio: 4 / 3;
+          min-height: 180px;
         }
         .res-hw-content {
           padding: 1.15rem 1.2rem 1.3rem;
@@ -859,10 +935,10 @@
         }
         .res-photo-cta-grid .res-img-btn:last-child {
           grid-column: 1 / -1;
-          min-height: 170px;
+          min-height: 205px;
         }
         .res-img-btn {
-          min-height: 165px;
+          min-height: 205px;
           padding: 1.1rem;
         }
         .res-img-btn-title {
@@ -912,8 +988,8 @@
     if (fillEl) fillEl.style.width = `${Math.max(8, Math.min(100, pct))}%`;
     if (msgEl) {
       msgEl.textContent = hours >= 4.5
-        ? 'Cubre refrigeración, iluminación, Wi-Fi y ventilación durante la noche o un corte prolongado.'
-        : 'Ideal para cargas críticas seleccionadas (refrigerador, clima ligero y circuitos clave) sin apagones.';
+        ? 'Cubre refrigeración seleccionada, iluminación, Wi-Fi y seguridad durante la noche o un corte prolongado (estimación educativa, no autonomía confirmada).'
+        : 'Ideal para cargas críticas seleccionadas (refrigerador, clima ligero y circuitos clave) sin apagones, cuidando picos de arranque y sin asumir toda la casa.';
     }
   }
 
@@ -935,6 +1011,25 @@
     if (descEl) descEl.textContent = info.desc;
     document.querySelectorAll('.res-op-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.op === activeResOpMode);
+    });
+  }
+
+  function updateResViewer(key) {
+    activeViewerKey = RES_VIEWER_ITEMS[key] ? key : 'kit-01';
+    const item = RES_VIEWER_ITEMS[activeViewerKey];
+    const imgEl = document.getElementById('resViewerImg');
+    const eyeEl = document.getElementById('resViewerEyebrow');
+    const titleEl = document.getElementById('resViewerTitle');
+    const detailEl = document.getElementById('resViewerDetail');
+    if (imgEl) {
+      imgEl.src = item.img;
+      imgEl.alt = item.title;
+    }
+    if (eyeEl) eyeEl.textContent = item.eyebrow;
+    if (titleEl) titleEl.textContent = item.title;
+    if (detailEl) detailEl.textContent = item.detail;
+    document.querySelectorAll('.res-viewer-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.viewer === activeViewerKey);
     });
   }
 
@@ -1335,7 +1430,7 @@
     ctx.fillStyle = textMain;
     ctx.fillText('Onda pura < 3% THD', 234, 122);
     ctx.fillStyle = textMuted;
-    ctx.fillText('6 kW / 10 kW hogar', 234, 146);
+    ctx.fillText('6 kW · 5.12–16.08 kWh', 234, 146);
 
     ctx.fillStyle = textMain;
     ctx.fillText('HOGAR', 444, 98);
@@ -1373,7 +1468,7 @@
               <div>
                 <h1 class="hero-title">BESS Residencial: tu casa encendida sin cortes ni sobresaltos</h1>
                 <p class="hero-subtitle">
-                  Respaldo limpio, silencioso y sin emisiones para viviendas en Tijuana y la región que buscan continuidad ante apagones y aprovechamiento inteligente de su energía solar.
+                  Que un apagón no detenga lo importante en Tijuana y Baja California: respaldamos refrigeración, iluminación, internet y seguridad con baterías Dyness/HOPE e inversores Growatt según tus cargas y horas buscadas.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-res-sku" data-sku="BESS-RES-SPE6K">
@@ -1396,7 +1491,7 @@
               <span class="res-eyebrow res-eyebrow-gold">Ciclo del banco en casa</span>
               <h2 class="res-heading">Carga, descarga y modo espera residencial</h2>
               <p class="res-lead">
-                Observa cómo las celdas del banco residencial se cargan, entregan energía a la vivienda y permanecen en espera vigilando la red local.
+                Observa cómo las celdas del banco residencial se cargan, entregan energía a la vivienda y permanecen en espera vigilando la red local; recarga desde CFE y opción solar, con autonomía, conexión e instalación cotizada aparte.
               </p>
             </div>
 
@@ -1415,7 +1510,7 @@
                 <div>
                   <div class="res-op-status" id="resOpModeTitle">Carga solar y de red en casa</div>
                   <p class="bess-note" id="resOpModeDesc" style="margin-top: 0.5rem;">
-                    Las celdas del banco residencial se cargan durante el día o en ventanas favorables para mantener reserva lista.
+                    Las celdas del banco residencial se cargan durante el día o en ventanas programadas según el modelo, con corriente limitada al banco, al inversor y al circuito.
                   </p>
                 </div>
               </div>
@@ -1430,7 +1525,7 @@
                 <span class="res-eyebrow">Autonomía doméstica</span>
                 <h2 class="res-heading">Simulador de respaldo en casa</h2>
                 <p class="res-lead">
-                  Ajusta el consumo simultáneo de tu vivienda para estimar cuántas horas opera el respaldo y observa el flujo entre sol, red y batería.
+                  Ajusta el consumo simultáneo de tu vivienda para estimar horas orientativas (supuesto educativo, no autonomía confirmada) y observa el flujo entre sol, red y batería.
                 </p>
               </div>
               <div class="res-mode-toggle" role="tablist" aria-label="Modo residencial">
@@ -1453,7 +1548,7 @@
                   <div class="calc-group" style="margin-top: 1.25rem; margin-bottom: 1rem;">
                     <div class="calc-label-header">
                       <label for="resLoadSlider">Consumo simultáneo en hogar</label>
-                      <span class="bess-tag-gold">Banco útil ref. 14.4 kWh</span>
+                      <span class="bess-tag-gold">Ref. 6 kW · 5.12–16.08 kWh</span>
                     </div>
                     <input type="range" id="resLoadSlider" min="1" max="6" step="0.5" value="${resLoadKw}">
                   </div>
@@ -1468,7 +1563,7 @@
                     Ideal para cargas críticas seleccionadas (refrigerador, clima ligero y circuitos clave) sin apagones.
                   </p>
                   <p class="res-sim-mode-note" id="resModeNote">
-                    Prioriza continuidad ante cortes o inestabilidad en la red aislada de Baja California, manteniendo refrigeración, iluminación, Wi-Fi y circuitos clave encendidos.
+                    Prioriza continuidad ante cortes o inestabilidad en la red aislada de Baja California, manteniendo refrigeración, iluminación, Wi-Fi y circuitos clave encendidos sin alimentar toda la propiedad.
                   </p>
                 </div>
               </div>
@@ -1492,7 +1587,7 @@
               <span class="res-eyebrow">Continuidad y recibo</span>
               <h2 class="res-heading">Paneles con CFE vs. BESS en casa</h2>
               <p class="res-lead">
-                La interconexión ayuda a compensar consumo en el recibo, pero no mantiene tu casa encendida durante un apagón. Un BESS protege la continuidad en la red local del hogar.
+                Si ya cuentas con paneles, un inversor híbrido compatible puede almacenar energía en batería; para respaldar en un corte se requiere transferencia que aísle de CFE hacia circuitos críticos definidos, sin inyección propia ni descuento nocturno garantizado en tarifas domésticas.
               </p>
             </div>
 
@@ -1503,8 +1598,8 @@
                   alt="Paneles solares residenciales bajo cielo despejado"
                 >
                 <div class="res-photo-caption">
-                  <strong>Generación solar en techo</strong>
-                  <span>Ahorro en recibo</span>
+                  <strong>Cuando hay sol y en isla</strong>
+                  <span>Apoyo y recarga según diseño</span>
                 </div>
               </div>
               <div class="res-photo-frame">
@@ -1513,8 +1608,8 @@
                   alt="Interior residencial iluminado con arquitectura contemporánea"
                 >
                 <div class="res-photo-caption">
-                  <strong>Vida cotidiana sin pausas</strong>
-                  <span>Respaldo LFP</span>
+                  <strong>Cuando falla CFE</strong>
+                  <span>Solo circuitos críticos elegidos</span>
                 </div>
               </div>
             </div>
@@ -1524,7 +1619,7 @@
                 <span class="res-card-label">Interconexión / Net Metering</span>
                 <h3><i class="fa-solid fa-solar-panel"></i>Compensación en el recibo</h3>
                 <p>
-                  Resta kWh en el medidor de CFE según las reglas del contrato vigente, pero no almacena energía y por seguridad se detiene cuando se va la luz en la calle.
+                  Resta kWh en el medidor de CFE según las reglas del contrato vigente, pero no almacena energía y por seguridad se detiene cuando se va la luz; las tarifas domésticas se rigen por consumo y condiciones de tarifa, sin electricidad gratuita nocturna garantizada.
                 </p>
               </article>
 
@@ -1532,7 +1627,7 @@
                 <span class="res-card-label">Almacenamiento · Recomendado para respaldo</span>
                 <h3><i class="fa-solid fa-battery-three-quarters"></i>Respaldo real ante cortes</h3>
                 <p>
-                  Mantiene encendidos los circuitos que respaldas con onda senoidal pura estable, absorbiendo variaciones de la red de Baja California sin ruido ni combustibles.
+                  Mantiene encendidos los circuitos seleccionados con onda senoidal pura estable; si el corte se prolonga y hay sol con equipo preparado para isla, los paneles apoyan cargas y recargan el banco según diseño y clima.
                 </p>
               </article>
             </div>
@@ -1540,15 +1635,15 @@
             <div class="res-strip-3">
               <div>
                 <strong><i class="fa-solid fa-snowflake"></i>Refrigeración y clima</strong>
-                Protege alimentos y confort térmico ante cortes en horas cálidas.
+                Protege refrigerador elegido y confort térmico, cuidando picos de arranque y sin asumir toda la cocina o climatización.
               </div>
               <div>
-                <strong><i class="fa-solid fa-wifi"></i>Home office y seguridad</strong>
-                Conserva conectividad, iluminación, portones y cámaras activas.
+                <strong><i class="fa-solid fa-wifi"></i>Home office, luz y seguridad</strong>
+                Conserva internet, iluminación esencial y seguridad activas cuando falla la red local.
               </div>
               <div>
-                <strong><i class="fa-solid fa-volume-xmark"></i>Silencioso y limpio</strong>
-                Litio ferrofosfato (LFP) sin gases ni arranques de planta de gasolina.
+                <strong><i class="fa-solid fa-volume-xmark"></i>Silencioso y sin puentes</strong>
+                Litio ferrofosfato (LFP) sin gases; integración sin puentes entre fuentes ni inyección por cuenta propia, con seguimiento remoto sujeto a conectividad e internet.
               </div>
             </div>
 
@@ -1559,26 +1654,26 @@
                 <ul class="res-ledger-rows">
                   <li>
                     <span class="res-ledger-idx">01</span>
-                    <span>Los <strong>kW</strong> determinan qué aparatos corren a la vez y el pico de arranque de motores, compresores o bombas.</span>
+                    <span>Los <strong>kW</strong> determinan qué aparatos corren a la vez y el pico de arranque de motores, compresores o bombas; corriente de batería, BMS y fase también limitan la salida.</span>
                   </li>
                   <li>
                     <span class="res-ledger-idx">02</span>
-                    <span>Los <strong>kWh</strong> determinan cuántas horas dura el respaldo; agregar batería suma horas, no potencia del inversor.</span>
+                    <span>Los <strong>kWh</strong> determinan cuántas horas dura el respaldo; sumar batería o considerar opciones de 6/10/16 kWh agrega horas, no potencia del inversor.</span>
                   </li>
                 </ul>
               </div>
 
               <div class="res-ledger-col">
-                <span class="res-card-label">Aislamiento y revisión en sitio</span>
-                <h3 class="card-title-md" style="margin-top: 0.35rem;">Respaldo en isla y alcance técnico</h3>
+                <span class="res-card-label">Conexión y revisión en sitio</span>
+                <h3 class="card-title-md" style="margin-top: 0.35rem;">Tablero, transfer y cotización</h3>
                 <ul class="res-ledger-rows">
                   <li>
                     <span class="res-ledger-idx">03</span>
-                    <span>En un apagón, el sistema aísla de la red de CFE para alimentar únicamente los circuitos críticos definidos.</span>
+                    <span>Se revisan acometida 127 V y/o 220 V, fases, familia de breakers, conductor, neutro, puesta a tierra, distancias, solar y selector/bypass manual I–0–II (aislamiento o mantenimiento; la transferencia automática depende del modelo/configuración).</span>
                   </li>
                   <li>
                     <span class="res-ledger-idx">04</span>
-                    <span>En visita se revisan acometida, tensión, tablero, protecciones, transfer y puesta a tierra; instalación, paneles y materiales se cotizan aparte.</span>
+                    <span>Instalación, paneles (ej. PV recomendado 9 kWp del SPE 6000 US no incluido), protecciones y materiales se cotizan por separado tras evaluar el inmueble.</span>
                   </li>
                 </ul>
               </div>
@@ -1589,10 +1684,10 @@
         <section class="res-section res-section-elevated">
           <div class="container">
             <div class="res-section-head">
-              <span class="res-eyebrow res-eyebrow-gold">Hardware</span>
-              <h2 class="res-heading">Configuración base para vivienda</h2>
+              <span class="res-eyebrow res-eyebrow-gold">Kits, catálogo y hardware</span>
+              <h2 class="res-heading">Equipos base, kits aprobados y fichas</h2>
               <p class="res-lead">
-                Equipos monofásicos de respaldo y almacenamiento LFP pensados para uso residencial; para comercios o plantas de mayor demanda se escala a líneas trifásicas C&amp;I.
+                Precios de equipo en MXN exclusivos de los kits identificados abajo; opciones de 6/10/16 kWh y modelos Dyness se cotizan y validan aparte sin heredar precios de kits Growatt/HOPE.
               </p>
             </div>
 
@@ -1601,21 +1696,25 @@
                 <div class="res-hw-thumb">
                   <img
                     src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
-                    alt="Control electrónico e inversor de respaldo"
+                    alt="Kit 01 pared Growatt SPE 6000 US y baterías HOPE"
                   >
                 </div>
                 <div class="res-hw-content">
                   <div class="res-hw-head">
-                    <i class="fa-solid fa-microchip"></i>
-                    <span>Inversor · Growatt</span>
+                    <i class="fa-solid fa-wall-brick"></i>
+                    <span>Kit 01 · Pared · ≈ 10 kWh</span>
                   </div>
-                  <h3>SPE 6000 US</h3>
+                  <h3>SPE6000US + 2× HOPE5.0L-B1</h3>
+                  <div class="res-kit-amount">$72,430.40 MXN</div>
                   <ul class="res-hw-specs">
-                    <li>Inversor-cargador off-grid monofásico de 6 kW</li>
-                    <li>Carga y salida programables por horario</li>
-                    <li>Onda senoidal pura con distorsión &lt; 3%</li>
-                    <li>Enfocado en respaldo doméstico y comercio pequeño</li>
+                    <li>Incluye 2 kits de montaje (9.98/10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad)</li>
+                    <li>Inversor 6 kW con doble MPPT; conjunto, firmware, BMS y acometida por validar</li>
+                    <li>Instalación, paneles y materiales de conexión cotizados aparte</li>
                   </ul>
+                  <button type="button" class="btn-primary add-res-sku" data-sku="KIT-HOPE-WALL-10">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>Agregar Kit 01</span>
+                  </button>
                 </div>
               </div>
 
@@ -1623,21 +1722,25 @@
                 <div class="res-hw-thumb">
                   <img
                     src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80"
-                    alt="Módulos compactos de almacenamiento energético"
+                    alt="Kit 02 piso Growatt SPE 6000 US y batería HOPE 14.3 kWh"
                   >
                 </div>
                 <div class="res-hw-content">
                   <div class="res-hw-head">
                     <i class="fa-solid fa-battery-full"></i>
-                    <span>Batería · Dyness</span>
+                    <span>Kit 02 · Piso · 14.3 kWh ficha</span>
                   </div>
-                  <h3>PowerBrick / DL5.0F</h3>
+                  <h3>SPE6000US + HOPE14.3L-A1</h3>
+                  <div class="res-kit-amount">$93,525.09 MXN</div>
                   <ul class="res-hw-specs">
-                    <li>Química litio ferrofosfato (LFP) para vivienda</li>
-                    <li>Diseño compacto, limpio y de operación silenciosa</li>
-                    <li>Integración directa con respaldo de circuitos clave</li>
-                    <li>Escalable según autonomía requerida en casa</li>
+                    <li>Incluye kit de ruedas del anuncio (14.3 kWh nominales / 13.3 kWh útiles DC antes de pérdidas AC)</li>
+                    <li>Edición exacta y accesorios de montaje por aprobar antes de suministro</li>
+                    <li>Instalación, paneles y materiales cotizados aparte</li>
                   </ul>
+                  <button type="button" class="btn-primary add-res-sku" data-sku="KIT-HOPE-FLOOR-14">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>Agregar Kit 02</span>
+                  </button>
                 </div>
               </div>
 
@@ -1645,20 +1748,43 @@
                 <div class="res-hw-thumb">
                   <img
                     src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80"
-                    alt="Vivienda moderna con respaldo energético integral"
+                    alt="Alternativas Dyness DL5.0F y PowerBrick SC por cotizar"
                   >
                 </div>
                 <div class="res-hw-content">
                   <div class="res-hw-head">
                     <i class="fa-solid fa-house-bolt"></i>
-                    <span>Alcance residencial</span>
+                    <span>Por cotizar · Dyness LFP</span>
                   </div>
-                  <h3>Dimensionamiento a medida</h3>
+                  <h3>DL5.0F (5.12) / PowerBrick SC (16.08)</h3>
                   <ul class="res-hw-specs">
-                    <li>Selección de cargas críticas y tiempos de respaldo</li>
-                    <li>Evaluación de combinación con paneles solares</li>
-                    <li>Acompañamiento técnico de SolarK × Grupo 6</li>
+                    <li>DL5.0F: 51.2 V DC · 4.864 kWh útiles DC · CAN/RS485 · IP20 interior (pared/rack/suelo)</li>
+                    <li>PowerBrick SC: 16.076 kWh ficha / 15.272 kWh útiles DC · LCD · CAN/RS485; ruedas y montaje según edición</li>
+                    <li>Evaluación 01 cargas críticas → 02 diseño → 03 instalación cotizada aparte</li>
                   </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="res-compare-card" style="margin-top: 1.5rem;">
+              <div class="bess-panel-header">
+                <h3 class="card-title-md">Visor de fichas, kits y volantes QR</h3>
+                <div class="res-mode-toggle" role="group" aria-label="Seleccionar ficha o volante">
+                  <button type="button" class="res-mode-btn res-viewer-btn active" data-viewer="kit-01">Kit 01 Pared</button>
+                  <button type="button" class="res-mode-btn res-viewer-btn" data-viewer="kit-02">Kit 02 Piso</button>
+                  <button type="button" class="res-mode-btn res-viewer-btn" data-viewer="dl5">Dyness DL5.0F</button>
+                  <button type="button" class="res-mode-btn res-viewer-btn" data-viewer="brick">PowerBrick SC</button>
+                  <button type="button" class="res-mode-btn res-viewer-btn" data-viewer="qr-flyer">Volantes QR</button>
+                </div>
+              </div>
+              <div class="res-viewer-wrap">
+                <div class="res-viewer-media">
+                  <img id="resViewerImg" src="" alt="">
+                </div>
+                <div>
+                  <span class="res-card-label" id="resViewerEyebrow"></span>
+                  <h3 id="resViewerTitle" style="margin-top: 0.35rem;"></h3>
+                  <p id="resViewerDetail" style="margin-top: 0.5rem;"></p>
                 </div>
               </div>
             </div>
@@ -1671,7 +1797,7 @@
               <span class="res-eyebrow">Siguiente paso</span>
               <h2 class="res-heading">Elige cómo equipar tu hogar</h2>
               <p class="res-lead">
-                Agrega una configuración residencial a la lista o solicita un diagnóstico para dimensionar exactamente los circuitos de tu vivienda.
+                Cuéntanos qué necesitas respaldar, en qué zona de Tijuana estás y las horas que buscas; la visita y su fecha se confirman contigo, y los mensajes por WhatsApp solo se envían si tú los confirmas.
               </p>
             </div>
 
@@ -1720,9 +1846,9 @@
                 >
                 <div class="res-img-btn-scrim"></div>
                 <div class="res-img-btn-body">
-                  <span class="res-img-btn-tag">Evaluación técnica</span>
+                  <span class="res-img-btn-tag">Evaluación y QR WhatsApp</span>
                   <span class="res-img-btn-title">Pedir diagnóstico hogar</span>
-                  <span class="res-img-btn-sub">Revisa tu consumo y cargas críticas con SolarK × Grupo 6.</span>
+                  <span class="res-img-btn-sub">Revisa tu consumo, cargas críticas y condiciones de garantía en cotización y póliza.</span>
                   <span class="res-img-btn-action">
                     <i class="fa-solid fa-arrow-right"></i>
                     <span>Ir a cotizar</span>
@@ -1732,7 +1858,7 @@
             </div>
 
             <div class="res-cta-meta">
-              <span>SolarK × Grupo 6 · Tijuana, B.C.</span>
+              <span>SolarK × Grupo 6 · Tijuana, B.C. · Garantía en cotización y póliza</span>
               <a href="tel:+526643623051">+52 664 362 3051 · rlara@constructorag6.com</a>
             </div>
           </div>
@@ -1746,12 +1872,16 @@
         slider.addEventListener('change', (e) => updateResSim(e.target.value));
       }
 
-      document.querySelectorAll('.res-mode-btn').forEach((btn) => {
+      document.querySelectorAll('.res-mode-btn:not(.res-viewer-btn)').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.res-mode-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.res-mode-btn:not(.res-viewer-btn)').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           renderResMode(btn.dataset.mode);
         });
+      });
+
+      document.querySelectorAll('.res-viewer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => updateResViewer(btn.dataset.viewer));
       });
 
       document.querySelectorAll('.res-op-btn').forEach((btn) => {
@@ -1770,6 +1900,7 @@
       updateResSim(resLoadKw);
       renderResMode(activeResMode);
       updateResOpMode(activeResOpMode);
+      updateResViewer(activeViewerKey);
       if (resFlowAnimId) cancelAnimationFrame(resFlowAnimId);
       resFlowAnimId = requestAnimationFrame(loopResCanvases);
     }

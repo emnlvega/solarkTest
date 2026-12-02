@@ -183,6 +183,50 @@
       .com-section-light .com-dual-benefits > div strong i {
         color: #9a6b00;
       }
+      .com-section-light .com-cat-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f4f8fa 100%);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .com-section-light .com-cat-meta {
+        color: #9a6b00;
+      }
+      .com-section-light .com-cat-card h3 {
+        color: #0f172a;
+      }
+      .com-section-light .com-cat-card p {
+        color: #334155;
+      }
+      .com-section-light .com-cat-note {
+        border-top-color: rgba(15, 23, 42, 0.12);
+        color: #475569;
+      }
+      .com-section-light .com-cat-metrics {
+        border-color: rgba(15, 23, 42, 0.12);
+      }
+      .com-section-light .com-cat-metrics > div strong {
+        color: #0f172a;
+      }
+      .com-section-light .com-cat-metrics > div span {
+        color: #475569;
+      }
+      .com-section-light .com-cat-tags span {
+        background: #e2eef3;
+        color: #0f172a;
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .com-section-light .com-cat-link {
+        color: #255263;
+      }
+      .com-section-light .com-cat-banner {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.14);
+        color: #334155;
+      }
+      .com-section-light .com-sector-chip {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.14);
+        color: #0f172a;
+      }
       .com-section-elevated {
         background:
           radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
@@ -904,6 +948,152 @@
         background: var(--gold);
       }
 
+      .com-cat-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+      @media (min-width: 900px) {
+        .com-cat-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      .com-cat-card {
+        background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .com-cat-media {
+        aspect-ratio: 4 / 3;
+        min-height: 290px;
+        overflow: hidden;
+        background: var(--bg-void);
+      }
+      .com-cat-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .com-cat-body {
+        padding: 1.55rem 1.65rem 1.7rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        flex-grow: 1;
+      }
+      .com-cat-meta {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+      }
+      .com-cat-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.36rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.15;
+      }
+      .com-cat-card p {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .com-cat-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        padding: 0.85rem 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .com-cat-metrics > div strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.1;
+      }
+      .com-cat-metrics > div span {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        margin-top: 0.2rem;
+      }
+      .com-cat-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .com-cat-tags span {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.25rem 0.55rem;
+        background: var(--bg-void);
+        border: 1px solid var(--border-strong);
+        color: var(--text-main);
+      }
+      .com-cat-note {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        border-top: 1px solid var(--border);
+        padding-top: 0.7rem;
+        margin-top: auto;
+      }
+      .com-cat-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        text-decoration: none;
+      }
+      .com-cat-link:hover {
+        color: var(--grid-teal);
+      }
+      .com-cat-banner {
+        margin-top: 1.35rem;
+        padding: 1.15rem 1.35rem;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-teal);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      .com-sector-chips {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        margin-top: 1.5rem;
+      }
+      @media (min-width: 720px) {
+        .com-sector-chips { grid-template-columns: repeat(5, 1fr); }
+      }
+      .com-sector-chip {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.48;
+      }
+      .com-sector-chip strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        color: var(--text-main);
+        margin-bottom: 0.25rem;
+      }
+
       .com-photo-cta-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -1163,6 +1353,31 @@
         }
         .com-hw-card h3 {
           font-size: 1.18rem;
+        }
+        .com-cat-grid {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 0.85rem;
+          padding-bottom: 0.4rem;
+          scrollbar-width: none;
+        }
+        .com-cat-grid::-webkit-scrollbar {
+          display: none;
+        }
+        .com-cat-card {
+          flex: 0 0 84%;
+          scroll-snap-align: start;
+        }
+        .com-cat-media {
+          aspect-ratio: 4 / 3;
+          min-height: 220px;
+        }
+        .com-cat-body {
+          padding: 1.15rem 1.2rem 1.3rem;
+        }
+        .com-sector-chips {
+          grid-template-columns: repeat(2, 1fr);
         }
         .com-photo-cta-grid {
           display: grid;
@@ -1644,7 +1859,7 @@
               <span class="com-eyebrow">Operativa diaria</span>
               <h2 class="com-heading">Cómo opera un BESS en tarifa GDMTH</h2>
               <p class="com-lead">
-                Definimos qué cargas críticas entran al respaldo y cuáles quedan fuera; el banco comercial carga en ventanas económicas, entrega onda senoidal pura constante y descarga en bloques de mayor costo o demanda.
+                Definimos qué conservar funcionando y qué queda fuera: no toda la cocina, maquinaria o climatización entra automáticamente al respaldo, y el banco comercial carga en ventanas económicas, entrega onda senoidal pura constante y descarga en bloques de mayor costo o demanda.
               </p>
             </div>
 
@@ -1700,7 +1915,7 @@
                 </div>
                 <span class="com-cycle-phase">Horario base</span>
                 <h3>Carga económica</h3>
-                <p>El banco se carga de red CFE o desde paneles solares durante horas de baja tarifa, acumulando energía cuando el costo por kWh es menor.</p>
+                <p>El banco se carga de red CFE o desde paneles solares durante horas de baja tarifa, acumulando energía cuando el costo por kWh es menor; la corriente se limita al banco, al inversor y al circuito.</p>
                 <div class="com-cycle-stat">
                   <span>$0.61</span><small>MXN / kWh</small>
                 </div>
@@ -1713,7 +1928,7 @@
                 </div>
                 <span class="com-cycle-phase">Filtrado continuo</span>
                 <h3>Energía limpia y respaldo</h3>
-                <p>El inversor entrega onda senoidal pura constante para punto de venta, internet, CCTV, iluminación esencial y refrigeración o cadena fría seleccionada; el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.</p>
+                <p>El inversor entrega onda senoidal pura constante para punto de venta, internet, CCTV, iluminación esencial y refrigeración o cadena fría seleccionada; en refrigeración sanitaria o veterinaria no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.</p>
                 <div class="com-cycle-stat">
                   <span>98.2%</span><small>eficiencia</small>
                 </div>
@@ -1730,6 +1945,29 @@
                 <div class="com-cycle-stat">
                   <span>$1.28</span><small>MXN / kWh evitado</small>
                 </div>
+              </div>
+            </div>
+
+            <div class="com-sector-chips">
+              <div class="com-sector-chip">
+                <strong>Comercio</strong>
+                Cobro, comunicación, seguridad y refrigeración elegida.
+              </div>
+              <div class="com-sector-chip">
+                <strong>Restaurantes</strong>
+                Refrigeración elegida, iluminación, cobro e internet.
+              </div>
+              <div class="com-sector-chip">
+                <strong>Veterinarias</strong>
+                Conservación seleccionada, recepción y seguridad.
+              </div>
+              <div class="com-sector-chip">
+                <strong>Cafeterías</strong>
+                Refrigeración de leche, cobro e iluminación esencial.
+              </div>
+              <div class="com-sector-chip">
+                <strong>Farmacias</strong>
+                Cadena fría seleccionada, punto de venta y comunicación.
               </div>
             </div>
           </div>
@@ -1911,7 +2149,7 @@
               <span class="com-eyebrow">Arquitectura</span>
               <h2 class="com-heading">Solar + BESS: dos estrategias que se suman</h2>
               <p class="com-lead">
-                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente, y el diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos.
+                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente, y el diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos; no se autoriza inyectar a CFE ni hacer puentes entre fuentes.
               </p>
             </div>
 
@@ -2030,13 +2268,183 @@
           </div>
         </section>
 
+        <section class="com-section com-section-light">
+          <div class="container">
+            <div class="com-section-head">
+              <span class="com-eyebrow">Ingeniería que se adapta a tu espacio</span>
+              <h2 class="com-heading">Energía bien guardada. Respaldo bien pensado.</h2>
+              <p class="com-lead">
+                Una batería almacena energía. El inversor entrega potencia. Elegimos ambas piezas según tus cargas, horas de respaldo y espacio disponible.
+              </p>
+            </div>
+
+            <div class="com-cat-grid">
+              <article class="com-cat-card">
+                <div class="com-cat-media">
+                  <img
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-dl50f-catalogo-oficial-20261029.webp"
+                    alt="Dyness DL5.0F: montaje en pared, suelo y rack en composición original de catálogo"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="com-cat-body">
+                  <span class="com-cat-meta">DYNESS DL5.0F · POR COTIZAR</span>
+                  <h3>Una base compacta. Espacio para crecer.</h3>
+                  <p>
+                    Batería de litio-ferrofosfato para cargas seleccionadas en hogar y pequeño comercio. Su ficha contempla pared, rack o suelo, con accesorios y límites de montaje que deben confirmarse.
+                  </p>
+                  <div class="com-cat-metrics">
+                    <div>
+                      <strong>5.12 kWh</strong>
+                      <span>ENERGÍA NOMINAL POR MÓDULO</span>
+                    </div>
+                    <div>
+                      <strong>51.2 V DC</strong>
+                      <span>TENSIÓN NOMINAL DE BATERÍA</span>
+                    </div>
+                  </div>
+                  <div class="com-cat-tags">
+                    <span>LFP · LiFePO₄</span>
+                    <span>CAN / RS485</span>
+                    <span>IP20 · uso interior</span>
+                  </div>
+                  <p class="com-cat-note">
+                    Imagen original de catálogo Dyness. No es una instalación de SOLARK; accesorios y montaje sujetos a cotización. Ficha: 4.864 kWh útiles DC por módulo, antes de pérdidas AC. La expansión añade energía, no potencia al inversor. Conjunto Growatt/Dyness sujeto a validación de modelos, firmware y BMS.
+                  </p>
+                  <a class="com-cat-link" href="https://solarkpowerbank.manus.space/assets/fichas/Dyness_DL5_0F_ficha_es.pdf" rel="noopener noreferrer" target="_blank">
+                    <span>Consultar ficha Dyness</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </article>
+
+              <article class="com-cat-card">
+                <div class="com-cat-media">
+                  <img
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp"
+                    alt="Dyness PowerBrick SC: imagen original del fabricante en garaje"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="com-cat-body">
+                  <span class="com-cat-meta">DYNESS POWERBRICK SC · POR COTIZAR</span>
+                  <h3>Más reserva. Un formato de piso.</h3>
+                  <p>
+                    Para un proyecto que busca mayor almacenamiento en un solo equipo. La selección de refrigeración, bombas y operación comercial se confirma con mediciones, arranques y cargas simultáneas.
+                  </p>
+                  <div class="com-cat-metrics">
+                    <div>
+                      <strong>16.08 kWh</strong>
+                      <span>NOMINAL · 16.076 kWh EN FICHA</span>
+                    </div>
+                    <div>
+                      <strong>51.2 V DC</strong>
+                      <span>TENSIÓN NOMINAL DE BATERÍA</span>
+                    </div>
+                  </div>
+                  <div class="com-cat-tags">
+                    <span>LFP · LiFePO₄</span>
+                    <span>Pantalla LCD</span>
+                    <span>CAN / RS485</span>
+                  </div>
+                  <p class="com-cat-note">
+                    Imagen original de catálogo Dyness. No es una instalación de SOLARK; accesorios y montaje sujetos a cotización. Ficha: 15.272 kWh útiles DC. Ruedas y accesorios según edición y cotización; no se anuncian incluidos. Capacidad, potencia, montaje y disponibilidad se verifican antes de contratar.
+                  </p>
+                  <a class="com-cat-link" href="https://solarkpowerbank.manus.space/assets/fichas/Dyness_PowerBrick_SC_ficha_es.pdf" rel="noopener noreferrer" target="_blank">
+                    <span>Consultar ficha PowerBrick SC</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="com-cat-banner">
+              Esta línea Dyness se cotiza por separado. Los precios de los kits Growatt/HOPE más abajo corresponden sólo a esos kits; no se trasladan a una batería Dyness. La ficha menciona compatibilidad por marcas, pero no aprueba por sí sola una pareja concreta de inversor, batería y firmware.
+            </div>
+          </div>
+        </section>
+
+        <section class="com-section com-section-void">
+          <div class="container">
+            <div class="com-section-head">
+              <span class="com-eyebrow">Growatt + HOPE · Oferta aprobada</span>
+              <h2 class="com-heading">Dos kits claros. Una evaluación a tu medida.</h2>
+              <p class="com-lead">
+                Estos son los equipos con precio aprobado. La línea Dyness anterior es una alternativa por cotizar; no es la composición de estos kits.
+              </p>
+            </div>
+
+            <div class="com-cat-grid">
+              <article class="com-cat-card">
+                <div class="com-cat-media">
+                  <img
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/kit-1-real.webp"
+                    alt="Kit 1 real: SPE6000US y dos baterías HOPE5.0L-B1"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="com-cat-body">
+                  <span class="com-cat-meta">KIT 01 · OPCIÓN DE PARED</span>
+                  <h3>Una base para lo esencial.</h3>
+                  <p>
+                    SPE6000US + 2 × HOPE5.0L-B1 + 2 kits de montaje. Revisión exacta de batería, accesorios y montaje por confirmar antes de suministro.
+                  </p>
+                  <div class="com-cat-metrics">
+                    <div>
+                      <strong>≈10 kWh</strong>
+                      <span>Energía nominal de referencia</span>
+                    </div>
+                    <div>
+                      <strong>6 kW</strong>
+                      <span>Inversor · banco por validar</span>
+                    </div>
+                  </div>
+                  <p class="com-cat-note">
+                    Kit 1 real: SPE6000US y dos baterías HOPE5.0L-B1.
+                  </p>
+                </div>
+              </article>
+
+              <article class="com-cat-card">
+                <div class="com-cat-media">
+                  <img
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/kit-2-real.webp"
+                    alt="Kit 2 real: SPE6000US y batería HOPE14.3L-A1 de piso"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="com-cat-body">
+                  <span class="com-cat-meta">KIT 02 · OPCIÓN DE PISO</span>
+                  <h3>Más energía almacenada.</h3>
+                  <p>
+                    SPE6000US + HOPE14.3L-A1 + kit de ruedas del anuncio. La edición exacta y accesorios de montaje deben aprobarse.
+                  </p>
+                  <div class="com-cat-metrics">
+                    <div>
+                      <strong>14.3 kWh</strong>
+                      <span>Energía nominal de ficha</span>
+                    </div>
+                    <div>
+                      <strong>6 kW</strong>
+                      <span>Inversor · banco por validar</span>
+                    </div>
+                  </div>
+                  <p class="com-cat-note">
+                    Kit 2 real: SPE6000US y batería HOPE14.3L-A1 de piso.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section class="com-section com-section-elevated">
           <div class="container">
             <div class="com-section-head">
               <span class="com-eyebrow com-eyebrow-gold">Siguiente paso</span>
               <h2 class="com-heading">Diagnóstico y dimensionamiento sin costo</h2>
               <p class="com-lead">
-                Revisamos acometida, tablero, distancias, cargas críticas, arranques y 12 meses de tu recibo CFE; instalación, paneles y protecciones se cotizan por separado tras la evaluación.
+                Revisamos acometida 127 V y/o 220 V, número de fases, fabricante/familia de breakers, conductor, neutro, puesta a tierra, distancias, cargas críticas, arranques y 12 meses de tu recibo CFE; el bypass manual I–0–II sirve para aislar o dar mantenimiento y no es un ATS automático, y la instalación, paneles y protecciones se cotizan por separado tras la evaluación.
               </p>
             </div>
 
