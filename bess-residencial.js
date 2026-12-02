@@ -275,7 +275,7 @@
         display: block;
       }
       .res-op-controls {
-        background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        background: linear-gradient(150deg, color-mix(in srgb, var(--grid-teal) 12%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
         padding: 1.75rem;
         display: flex;
         flex-direction: column;
@@ -1671,7 +1671,7 @@
               <span class="res-eyebrow">Siguiente paso</span>
               <h2 class="res-heading">Elige cómo equipar tu hogar</h2>
               <p class="res-lead">
-                Agrega una configuración residencial al carrito o solicita un diagnóstico para dimensionar exactamente los circuitos de tu vivienda.
+                Agrega una configuración residencial a la lista o solicita un diagnóstico para dimensionar exactamente los circuitos de tu vivienda.
               </p>
             </div>
 
@@ -1689,7 +1689,7 @@
                   <span class="res-img-btn-sub">Respaldo monofásico silencioso de 6 kW para cargas esenciales.</span>
                   <span class="res-img-btn-action">
                     <i class="fa-solid fa-cart-plus"></i>
-                    <span>Agregar al carrito</span>
+                    <span>Agregar a la lista</span>
                   </span>
                 </div>
               </button>
@@ -1707,7 +1707,7 @@
                   <span class="res-img-btn-sub">Mayor autonomía residencial con integración solar y banco LFP.</span>
                   <span class="res-img-btn-action">
                     <i class="fa-solid fa-cart-plus"></i>
-                    <span>Agregar al carrito</span>
+                    <span>Agregar a la lista</span>
                   </span>
                 </div>
               </button>

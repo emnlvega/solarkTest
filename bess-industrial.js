@@ -214,7 +214,7 @@
         display: block;
       }
       .ind-op-controls {
-        background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        background: linear-gradient(150deg, color-mix(in srgb, var(--grid-teal) 12%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
         padding: 1.75rem;
         display: flex;
         flex-direction: column;
@@ -1387,7 +1387,7 @@
                   <span class="ind-photo-btn-desc">Configuración base de 300 kW para arbitraje horario y peak shaving.</span>
                   <span class="ind-photo-btn-cta">
                     <i class="fa-solid fa-cart-plus"></i>
-                    <span>Agregar al carrito</span>
+                    <span>Agregar a la lista</span>
                   </span>
                 </div>
               </button>

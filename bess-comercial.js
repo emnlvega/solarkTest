@@ -262,7 +262,7 @@
         display: block;
       }
       .com-op-controls {
-        background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        background: linear-gradient(150deg, color-mix(in srgb, var(--grid-teal) 12%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
         padding: 1.75rem;
         display: flex;
         flex-direction: column;
@@ -2054,7 +2054,7 @@
                   <span class="com-img-btn-desc">Gabinete trifásico LFP + Growatt WIT para arbitraje y respaldo; instalación aparte.</span>
                   <span class="com-img-btn-cta">
                     <i class="fa-solid fa-cart-plus"></i>
-                    <span>Agregar al carrito</span>
+                    <span>Agregar a la lista</span>
                   </span>
                 </div>
               </button>

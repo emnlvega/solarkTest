@@ -608,209 +608,283 @@ function injectInicioStyles() {
     document.head.appendChild(style);
   }
 
-  function resizeHeroCanvas() {
-    const box = document.getElementById('iniSolarCanvasBox');
-    heroCanvas = document.getElementById('heroSolarCanvas');
-    if (!box || !heroCanvas) return;
-    heroCtx = heroCanvas.getContext('2d');
-    if (!heroCtx) return;
-    const rect = box.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvasWidth = Math.max(320, Math.round(rect.width));
-    canvasHeight = Math.max(190, Math.round(rect.height));
-    heroCanvas.width = Math.round(canvasWidth * dpr);
-    heroCanvas.height = Math.round(canvasHeight * dpr);
-    heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function color(token, alpha) {
+  var v = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  var m = v.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
+  if (m) {
+    var a = alpha === undefined ? (v.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/) ? parseFloat(v.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/)[1]) : 1) : alpha;
+    return 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + a + ')';
   }
+  if (v.charAt(0) === '#') {
+    var h = v.slice(1);
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    var n = parseInt(h, 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha === undefined ? 1 : alpha) + ')';
+  }
+  return alpha === undefined ? v : 'rgba(0,0,0,' + alpha + ')';
+}
 
-  function renderSolarFrame(timeMs) {
-    const appState = window.state;
-    const isActiveHome = appState && appState.activeRoute === 'inicio';
-    if (!isActiveHome) return;
+  function resizeHeroCanvas() {
+  const box = document.getElementById('iniSolarCanvasBox');
+  heroCanvas = document.getElementById('heroSolarCanvas');
+  if (!box || !heroCanvas) return;
+  heroCtx = heroCanvas.getContext('2d');
+  if (!heroCtx) return;
+  const rect = box.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvasWidth = Math.max(320, Math.round(rect.width));
+  canvasHeight = Math.max(190, Math.round(rect.height));
+  heroCanvas.width = Math.round(canvasWidth * dpr);
+  heroCanvas.height = Math.round(canvasHeight * dpr);
+  heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
-    if (!heroCtx || canvasWidth === 0 || canvasHeight === 0) {
-      resizeHeroCanvas();
-    }
-    if (!heroCtx || canvasWidth <= 0 || canvasHeight <= 0) return;
+function renderSolarFrame(timeMs) {
+  const appState = window.state;
+  if (!appState || appState.activeRoute !== 'inicio') return;
 
-    const ctx = heroCtx;
-    const t = (Number(appState.sunPercent) || 52) / 100;
-    const zenith = Math.sin(t * Math.PI);
-    const sunX = canvasWidth * (0.2 + t * 0.62) + (appState.pointerOffsetX || 0) * 20;
-    const sunY = canvasHeight * (0.42 - zenith * 0.28) + (appState.pointerOffsetY || 0) * 10;
+  if (!heroCtx || canvasWidth === 0 || canvasHeight === 0) resizeHeroCanvas();
+  if (!heroCtx || canvasWidth <= 0 || canvasHeight <= 0) return;
 
-    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+  const ctx = heroCtx;
+  const W = canvasWidth;
+  const H = canvasHeight;
 
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
-    skyGrad.addColorStop(0, '#090a0c');
-    skyGrad.addColorStop(0.55, '#19150d');
-    skyGrad.addColorStop(1, '#090a0c');
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+  const t = Math.max(0.05, Math.min(0.95, (Number(appState.sunPercent) || 52) / 100));
+  const elevation = Math.sin(t * Math.PI);
+  const px = (appState.pointerOffsetX || 0);
+  const py = (appState.pointerOffsetY || 0);
 
-    const bloomRadius = Math.max(canvasWidth, canvasHeight) * 0.36;
-    const sunBloom = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, bloomRadius);
-    sunBloom.addColorStop(0, `rgba(240, 215, 140, ${0.38 + zenith * 0.2})`);
-    sunBloom.addColorStop(0.32, `rgba(212, 175, 55, ${0.18 + zenith * 0.12})`);
-    sunBloom.addColorStop(1, 'rgba(9, 10, 12, 0)');
-    ctx.fillStyle = sunBloom;
-    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+  ctx.clearRect(0, 0, W, H);
 
-    const arrayWidth = canvasWidth * 0.68;
-    const roofLeftX = (canvasWidth - arrayWidth) * 0.46 + (appState.pointerOffsetX || 0) * 8;
-    const roofRightX = roofLeftX + arrayWidth;
-    const roofTopY = canvasHeight * 0.46;
-    const roofBottomY = canvasHeight * 0.88;
+  const voidCol = color('--bg-void', 1);
+  const surfaceCol = color('--bg-surface', 1);
+  const elevatedCol = color('--bg-elevated', 1);
+  const goldCol = color('--gold', 1);
+  const goldBrightCol = color('--gold-bright', 1);
 
-    ctx.fillStyle = '#121418';
-    ctx.strokeStyle = 'rgba(240, 215, 140, 0.48)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(roofLeftX, roofBottomY);
-    ctx.lineTo(roofLeftX + arrayWidth * 0.14, roofTopY);
-    ctx.lineTo(roofRightX, roofTopY);
-    ctx.lineTo(roofRightX - arrayWidth * 0.06, roofBottomY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, voidCol);
+  sky.addColorStop(0.55, surfaceCol);
+  sky.addColorStop(1, voidCol);
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
 
-    const rows = 3;
-    const cols = 6;
-    const sweepPhase = isReducedMotion() ? 0.5 : (((timeMs * 0.00018) + t) % 1);
+  const sunX = W * (0.15 + t * 0.7) + px * 24;
+  const sunY = H * (0.62 - elevation * 0.46) + py * 12;
+  const sunR = Math.max(14, Math.min(W, H) * 0.042);
 
-    for (let r = 0; r < rows; r++) {
-      const v0 = r / rows;
-      const v1 = (r + 0.82) / rows;
-      const yRowTop = roofTopY + 10 + v0 * (roofBottomY - roofTopY - 20);
-      const yRowBot = roofTopY + 10 + v1 * (roofBottomY - roofTopY - 20);
-      const xRowStartTop = (roofLeftX + arrayWidth * 0.14) * (1 - v0 * 0.72) + roofLeftX * (v0 * 0.50);
-      const xRowEndTop = roofRightX - arrayWidth * 0.08;
+  const bloom = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, Math.max(W, H) * (0.26 + elevation * 0.16));
+  bloom.addColorStop(0, color('--gold-bright', 0.34 + elevation * 0.28));
+  bloom.addColorStop(0.4, color('--gold', 0.14 + elevation * 0.12));
+  bloom.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = bloom;
+  ctx.fillRect(0, 0, W, H);
 
-      for (let c = 0; c < cols; c++) {
-        const u0 = c / cols;
-        const u1 = (c + 0.91) / cols;
-        const x0 = xRowStartTop + u0 * (xRowEndTop - xRowStartTop);
-        const x1 = xRowStartTop + u1 * (xRowEndTop - xRowStartTop);
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+  ctx.fillStyle = goldBrightCol;
+  ctx.fill();
+  ctx.strokeStyle = goldCol;
+  ctx.lineWidth = 1;
+  ctx.stroke();
 
-        const panelGrad = ctx.createLinearGradient(x0, yRowTop, x1, yRowBot);
-        panelGrad.addColorStop(0, '#222019');
-        panelGrad.addColorStop(0.5, '#13161c');
-        panelGrad.addColorStop(1, '#201c12');
+  const pRows = 4;
+  const pCols = 4;
+  const panelSpan = 2;
+  const isoW = Math.min(W, H) * 0.135;
+  const isoH = isoW * 0.52;
 
-        ctx.fillStyle = panelGrad;
-        ctx.strokeStyle = 'rgba(240, 215, 140, 0.58)';
-        ctx.lineWidth = 1.2;
+  const pU = -pCols * panelSpan / 2;
+  const pV = -pRows * panelSpan / 2;
+
+  const roofCX = W * 0.5 + px * 6;
+  const roofCY = (H * 0.5) + (-(pU + pV) * isoH * 0.5) + py * 4;
+
+  const lift = 5 + elevation * 3;
+  const sweep = isReducedMotion() ? 0.5 : ((timeMs * 0.0001) + t) % 1;
+
+  ctx.lineWidth = 1;
+
+  for (let r = 0; r < pRows; r++) {
+    for (let c = 0; c < pCols; c++) {
+      const u = pU + c * panelSpan;
+      const v = pV + r * panelSpan;
+      const inset = 0.16;
+
+      const u0 = u + inset, u1 = u + 2 - inset;
+      const v0 = v + inset, v1 = v + 2 - inset;
+
+      const pax = roofCX + (u0 - v0) * isoW;
+      const pay = roofCY + (u0 + v0) * isoH * 0.5 - lift;
+      const pbx = roofCX + (u1 - v0) * isoW;
+      const pby = roofCY + (u1 + v0) * isoH * 0.5 - lift;
+      const pcx = roofCX + (u1 - v1) * isoW;
+      const pcy = roofCY + (u1 + v1) * isoH * 0.5;
+      const pdx = roofCX + (u0 - v1) * isoW;
+      const pdy = roofCY + (u0 + v1) * isoH * 0.5;
+
+      const g = ctx.createLinearGradient(pax, pay, pcx, pcy);
+      g.addColorStop(0, elevatedCol);
+      g.addColorStop(1, surfaceCol);
+      ctx.beginPath();
+      ctx.moveTo(pax, pay);
+      ctx.lineTo(pbx, pby);
+      ctx.lineTo(pcx, pcy);
+      ctx.lineTo(pdx, pdy);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = color('--gold', 0.62);
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      ctx.strokeStyle = color('--border', 0.14);
+      ctx.lineWidth = 0.8;
+      for (let k = 1; k < 4; k++) {
+        const f = k / 4;
+        const hx0 = roofCX + (u0 - (v0 + (v1 - v0) * f)) * isoW;
+        const hy0 = roofCY + (u0 + (v0 + (v1 - v0) * f)) * isoH * 0.5;
+        const hx1 = roofCX + (u1 - (v0 + (v1 - v0) * f)) * isoW;
+        const hy1 = roofCY + (u1 + (v0 + (v1 - v0) * f)) * isoH * 0.5;
         ctx.beginPath();
-        ctx.moveTo(x0, yRowTop);
-        ctx.lineTo(x1, yRowTop);
-        ctx.lineTo(x1 - 6, yRowBot);
-        ctx.lineTo(x0 - 6, yRowBot);
+        ctx.moveTo(hx0, hy0);
+        ctx.lineTo(hx1, hy1);
+        ctx.stroke();
+
+        const vx0 = roofCX + ((u0 + (u1 - u0) * f) - v0) * isoW;
+        const vy0 = roofCY + ((u0 + (u1 - u0) * f) + v0) * isoH * 0.5 - lift;
+        const vx1 = roofCX + ((u0 + (u1 - u0) * f) - v1) * isoW;
+        const vy1 = roofCY + ((u0 + (u1 - u0) * f) + v1) * isoH * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(vx0, vy0);
+        ctx.lineTo(vx1, vy1);
+        ctx.stroke();
+      }
+
+      const pcxScreen = (pax + pcx) * 0.5;
+      const normX = pcxScreen / Math.max(1, W);
+      const dist = Math.abs(normX - sweep);
+      if (dist < 0.18) {
+        const a = (1 - dist / 0.18) * (0.10 + elevation * 0.16);
+        ctx.beginPath();
+        ctx.moveTo(pax, pay);
+        ctx.lineTo(pbx, pby);
+        ctx.lineTo(pcx, pcy);
+        ctx.lineTo(pdx, pdy);
         ctx.closePath();
+        ctx.fillStyle = color('--gold-bright', a);
         ctx.fill();
-        ctx.stroke();
+      }
 
-        ctx.strokeStyle = 'rgba(240, 215, 140, 0.25)';
-        ctx.lineWidth = 0.85;
-        const midX0 = (x0 + x1) * 0.5;
-        const midX1 = midX0 - 6;
+      if ((r + c) % 2 === 0) {
+        ctx.strokeStyle = color('--gold-bright', 0.30 + elevation * 0.14);
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 5]);
+        const panelCenterX = (pax + pcx) * 0.5;
+        const panelCenterY = (pay + pcy) * 0.5;
         ctx.beginPath();
-        ctx.moveTo(midX0, yRowTop);
-        ctx.lineTo(midX1, yRowBot);
+        ctx.moveTo(sunX, sunY);
+        ctx.lineTo(panelCenterX, panelCenterY);
         ctx.stroke();
-
-        const cellCenterX = (x0 + x1) * 0.5;
-        const normX = cellCenterX / Math.max(1, canvasWidth);
-        const distFromSweep = Math.abs(normX - sweepPhase);
-        if (distFromSweep < 0.16) {
-          const glowAlpha = (1 - distFromSweep / 0.16) * (0.2 + zenith * 0.2);
-          ctx.fillStyle = `rgba(240, 215, 140, ${glowAlpha.toFixed(3)})`;
-          ctx.fill();
-        }
+        ctx.setLineDash([]);
       }
     }
-
-    ctx.strokeStyle = `rgba(240, 215, 140, ${(0.22 + zenith * 0.2).toFixed(3)})`;
-    ctx.lineWidth = 1.25;
-    for (let i = 0; i < 4; i++) {
-      const targetX = roofLeftX + arrayWidth * (0.2 + i * 0.2);
-      const targetY = roofTopY + 14;
-      ctx.beginPath();
-      ctx.moveTo(sunX, sunY);
-      ctx.lineTo(targetX, targetY);
-      ctx.stroke();
-    }
   }
+}
 
-  function drawSolarBannerScene(timeMs) {
-    renderSolarFrame(timeMs);
-    if (!isReducedMotion() && window.state && window.state.activeRoute === 'inicio') {
-      animFrameId = requestAnimationFrame(drawSolarBannerScene);
+function drawSolarBannerScene(timeMs) {
+  renderSolarFrame(timeMs);
+  if (!isReducedMotion() && window.state && window.state.activeRoute === 'inicio') {
+    if (window.state.sunAuto) {
+      const now = performance.now();
+      const last = window.state.sunAutoLast || now;
+      const dt = Math.min(64, now - last);
+      window.state.sunAutoLast = now;
+      
+      let v = Number(window.state.sunPercent) || 52;
+      v += dt * 0.002;
+      if (v >= 92) v = 8;
+      window.state.sunPercent = v;
+      
+      if (!window.state.lastTelemetryUpdate || (now - window.state.lastTelemetryUpdate) >= 500) {
+        window.state.lastTelemetryUpdate = now;
+        updateSolarTelemetry(v);
+      }
     } else {
-      animFrameId = null;
+      window.state.sunAutoLast = performance.now();
     }
+    animFrameId = requestAnimationFrame(drawSolarBannerScene);
+  } else {
+    animFrameId = null;
+  }
+}
+
+function updateSolarTelemetry(percent) {
+  const appState = window.state;
+  if (!appState) return;
+  appState.sunPercent = Math.max(5, Math.min(95, Number(percent)));
+  const t = appState.sunPercent / 100;
+  const zenithProximity = Math.sin(t * Math.PI);
+  
+  const solarAngleDeg = Math.round(zenithProximity * 90);
+  const irradiance = Math.round(310 + zenithProximity * 725);
+  const cellEff = (20.4 + zenithProximity * 2.4).toFixed(1);
+  const liveKw = (1.85 + zenithProximity * 7.65).toFixed(2);
+
+  const hourFloat = 7 + t * 11;
+  const hrs = Math.floor(hourFloat);
+  const mins = Math.round((hourFloat - hrs) * 60);
+
+  const sliderEl = document.getElementById('sunAngleSlider');
+  const angleEl = document.getElementById('hudAngleVal');
+  const irrEl = document.getElementById('hudIrradianceVal');
+  const effEl = document.getElementById('hudEffVal');
+  const kwEl = document.getElementById('liveWattageOutput');
+  const timeEl = document.getElementById('hudTimeDisplay');
+  const azEl = document.getElementById('azimuthPercentLabel');
+
+  if (sliderEl && Number(sliderEl.value) !== appState.sunPercent) {
+    sliderEl.value = String(appState.sunPercent);
+  }
+  if (angleEl) angleEl.textContent = `${solarAngleDeg}°`;
+  if (irrEl) irrEl.textContent = `${irradiance} W/m²`;
+  if (effEl) effEl.textContent = `${cellEff}% eficiencia`;
+  if (kwEl) kwEl.textContent = `${liveKw} kW`;
+  if (timeEl) timeEl.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')} hrs`;
+  
+  if (azEl) {
+    const roundedPercent = Math.round(appState.sunPercent);
+    azEl.textContent = `${roundedPercent}% trayectoria`;
   }
 
-  function updateSolarTelemetry(percent) {
-    const appState = window.state;
-    if (!appState) return;
-    appState.sunPercent = Math.max(5, Math.min(95, Number(percent)));
-    const t = appState.sunPercent / 100;
-    const zenithProximity = Math.sin(t * Math.PI);
-    const solarAngleDeg = Math.round(14 + zenithProximity * 68);
-    const irradiance = Math.round(310 + zenithProximity * 725);
-    const cellEff = (20.4 + zenithProximity * 2.4).toFixed(1);
-    const liveKw = (1.85 + zenithProximity * 7.65).toFixed(2);
+  const angleRad = Math.PI * (1 - t);
+  const sunX = 320 + 205 * Math.cos(angleRad);
+  const sunY = 205 - 140 * Math.sin(angleRad);
 
-    const hourFloat = 7 + t * 11;
-    const hrs = Math.floor(hourFloat);
-    const mins = Math.round((hourFloat - hrs) * 60);
-
-    const sliderEl = document.getElementById('sunAngleSlider');
-    const angleEl = document.getElementById('hudAngleVal');
-    const irrEl = document.getElementById('hudIrradianceVal');
-    const effEl = document.getElementById('hudEffVal');
-    const kwEl = document.getElementById('liveWattageOutput');
-    const timeEl = document.getElementById('hudTimeDisplay');
-    const azEl = document.getElementById('azimuthPercentLabel');
-
-    if (sliderEl && Number(sliderEl.value) !== appState.sunPercent) {
-      sliderEl.value = String(appState.sunPercent);
-    }
-    if (angleEl) angleEl.textContent = `${solarAngleDeg}°`;
-    if (irrEl) irrEl.textContent = `${irradiance} W/m²`;
-    if (effEl) effEl.textContent = `${cellEff}% eficiencia`;
-    if (kwEl) kwEl.textContent = `${liveKw} kW`;
-    if (timeEl) timeEl.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')} hrs`;
-    if (azEl) {
-      azEl.textContent = zenithProximity > 0.85 ? `${appState.sunPercent}% cenit` : `${appState.sunPercent}% trayectoria`;
-    }
-
-    const angleRad = Math.PI * (1 - t);
-    const sunX = 320 + 205 * Math.cos(angleRad);
-    const sunY = 205 - 140 * Math.sin(angleRad);
-
-    const sunOrb = document.getElementById('sunOrbGroup');
-    if (sunOrb) {
-      sunOrb.setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
-    }
-
-    const raysGroup = document.getElementById('solarRaysGroup');
-    if (raysGroup) {
-      const targets = [
-        { x: 249, y: 211 },
-        { x: 307, y: 233 },
-        { x: 347, y: 211 },
-        { x: 400, y: 231 }
-      ];
-      raysGroup.innerHTML = targets.map(pt =>
-        `<line x1="${sunX.toFixed(1)}" y1="${sunY.toFixed(1)}" x2="${pt.x}" y2="${pt.y}" stroke="url(#goldRayGrad)" stroke-width="1.5" stroke-dasharray="5 4" />`
-      ).join('');
-    }
-
-    if (isReducedMotion()) {
-      renderSolarFrame(0);
-    }
+  const sunOrb = document.getElementById('sunOrbGroup');
+  if (sunOrb) {
+    sunOrb.setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
   }
+
+  const raysGroup = document.getElementById('solarRaysGroup');
+  if (raysGroup) {
+    const targets = [
+      { x: 249, y: 211 },
+      { x: 307, y: 233 },
+      { x: 347, y: 211 },
+      { x: 400, y: 231 }
+    ];
+    raysGroup.innerHTML = targets.map(pt =>
+      `<line x1="${sunX.toFixed(1)}" y1="${sunY.toFixed(1)}" x2="${pt.x}" y2="${pt.y}" stroke="url(#goldRayGrad)" stroke-width="1.5" stroke-dasharray="5 4" />`
+    ).join('');
+  }
+
+  if (isReducedMotion()) {
+    renderSolarFrame(0);
+  }
+}
 
   window.resizeHeroCanvas = resizeHeroCanvas;
 
@@ -867,7 +941,7 @@ function injectInicioStyles() {
                 <div class="ini-anim-slider-bar">
                   <div class="ini-anim-control-head">
                     <label for="sunAngleSlider">Trayectoria solar y reflexión</label>
-                    <span id="azimuthPercentLabel" style="font-weight: 600;">52% cenit</span>
+                    <span id="azimuthPercentLabel" style="font-weight: 600;">52% trayectoria</span>
                   </div>
                   <input type="range" id="sunAngleSlider" min="5" max="95" value="${currentSun}" aria-label="Control de ángulo solar en la animación">
                 </div>
@@ -986,7 +1060,7 @@ function injectInicioStyles() {
 
           <div class="home-preview-grid">
             <div class="schematic-card">
-              <div class="schematic-header">
+              <div class="schematic-headerdark">
                 <span>Esquema vectorial de captación e inversión</span>
                 <span class="schematic-eff" id="hudEffVal">22.6% eficiencia</span>
               </div>
@@ -1114,12 +1188,47 @@ function injectInicioStyles() {
       const slider = document.getElementById('sunAngleSlider');
       const box = document.getElementById('iniSolarCanvasBox');
 
+      if (appState && appState.sunAuto === undefined) appState.sunAuto = true;
+      if (appState && appState.sunAutoLast === undefined) appState.sunAutoLast = performance.now();
+      if (appState && appState.lastTelemetryUpdate === undefined) appState.lastTelemetryUpdate = 0;
+
+      let autoResumeTimer = null;
+
       if (slider) {
         const handleSliderChange = (e) => {
+          if (appState) appState.sunAuto = false;
           updateSolarTelemetry(e.target.value);
+          
+          clearTimeout(autoResumeTimer);
+          autoResumeTimer = setTimeout(() => {
+            if (appState) {
+              appState.sunAuto = true;
+              appState.sunAutoLast = performance.now();
+            }
+          }, 5000);
         };
+
+        const handleSliderStart = () => {
+          if (appState) appState.sunAuto = false;
+          clearTimeout(autoResumeTimer);
+        };
+
+        const handleSliderEnd = () => {
+          clearTimeout(autoResumeTimer);
+          autoResumeTimer = setTimeout(() => {
+            if (appState) {
+              appState.sunAuto = true;
+              appState.sunAutoLast = performance.now();
+            }
+          }, 5000);
+        };
+
         slider.addEventListener('input', handleSliderChange);
         slider.addEventListener('change', handleSliderChange);
+        slider.addEventListener('pointerdown', handleSliderStart);
+        slider.addEventListener('touchstart', handleSliderStart, { passive: true });
+        slider.addEventListener('pointerup', handleSliderEnd);
+        slider.addEventListener('touchend', handleSliderEnd);
       }
 
       if (box && appState) {

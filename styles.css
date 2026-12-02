@@ -461,32 +461,6 @@ main {
   background-size: 72px 72px;
 }
 
-.cart-trigger-btn {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, var(--color-transparent) 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, var(--color-transparent) 1px);
-  background-size: 72px 72px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-}
-
-.cart-trigger-btn:hover {
-  border-color: var(--gold);
-  background: var(--bg-elevated);
-}
-
-.mobile-menu-btn {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  color: var(--gold);
-}
-
-.mobile-menu-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold-bright);
-}
-
 .mobile-drawer {
   background: var(--bg-surface);
   border-top: none;
@@ -606,9 +580,10 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background:
+  background-color: var(--bg-void);
+  background-image:
     linear-gradient(155deg, var(--gold-dim) 0%, transparent 65%),
-    linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 80%);
+    linear-gradient(205deg, var(--grid-teal-dim) 0%, transparent 80%);
   border: 1px solid var(--border-gold);
   color: var(--text-main);
   padding: 0.62rem 0.95rem;
@@ -642,8 +617,8 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background:
-    linear-gradient(155deg, var(--gold-dim) 0%, var(--bg-surface) 85%);
+  background-color: var(--bg-void);
+  background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
   color: var(--text-main);
   font-family: var(--font-body);
   font-size: 0.86rem;
@@ -656,9 +631,10 @@ main {
 }
 
 .btn-primary:hover {
-  border-color: var(--gold-bright);
-  background: var(--bg-elevated);
-  color: var(--gold-bright);
+  border-color: var(--grid-teal);
+  background-color: var(--bg-void);
+  background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
+  color: var(--grid-teal);
 }
 
 .btn-secondary {
@@ -666,8 +642,8 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background:
-    linear-gradient(155deg, var(--grid-teal-dim) 0%, var(--bg-surface) 85%);
+  background-color: var(--bg-void);
+  background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
   color: var(--text-main);
   font-family: var(--font-body);
   font-size: 0.86rem;
@@ -681,8 +657,9 @@ main {
 
 .btn-secondary:hover {
   border-color: var(--gold);
-  background: var(--bg-elevated);
-  color: var(--gold-bright);
+  background-color: var(--bg-void);
+  background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+  color: var(--gold);
 }
 
 .btn-block {
@@ -720,7 +697,6 @@ main {
   .nav-cta-desktop {
     display: inline-flex;
   }
-
 }
 
 .mobile-menu-btn {
@@ -729,17 +705,16 @@ main {
   justify-content: center;
   width: 40px;
   height: 40px;
-  background:
-    linear-gradient(155deg, var(--gold-dim) 0%, transparent 65%),
-    var(--bg-surface);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-bright);
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 65%);
+  border: 1px solid var(--border-teal);
+  color: var(--grid-teal);
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .mobile-menu-btn:hover {
-  border-color: var(--gold-bright);
+  border-color: var(--grid-teal);
   color: var(--text-main);
 }
 
@@ -1231,7 +1206,18 @@ input[type="range"]::-moz-range-thumb {
   justify-content: space-between;
   padding: 0.85rem 1.2rem;
   border-bottom: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: linear-gradient(155deg, #ffffff 0%, #f4f8fa 100%);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.schematic-headerdark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 65%);
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -1580,9 +1566,10 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .hw-card {
-  background:
+  background-color: var(--bg-void);
+  background-image:
     linear-gradient(155deg, var(--gold-dim) 0%, transparent 55%),
-    linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+    linear-gradient(205deg, var(--grid-teal-dim) 0%, transparent 75%);
   border: 1px solid var(--grid-teal-dim);
   display: flex;
   flex-direction: column;
@@ -1675,6 +1662,7 @@ input[type="range"]::-moz-range-thumb {
 .hw-title {
   font-family: var(--font-display);
   font-size: 1.45rem;
+  color: var(--text-main);
   font-weight: 700;
   line-height: 1.12;
   margin-bottom: 0.45rem;
@@ -2300,9 +2288,10 @@ input[type="range"]::-moz-range-thumb {
   width: 100%;
   max-width: 440px;
   height: 100vh;
-  background:
+  background-color: var(--bg-void);
+  background-image:
     linear-gradient(155deg, var(--gold-dim) 0%, transparent 45%),
-    linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 75%);
+    linear-gradient(205deg, var(--grid-teal-dim) 0%, transparent 75%);
   border-left: 1px solid var(--border-gold);
   z-index: 210;
   display: flex;
@@ -2495,9 +2484,10 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .modal-card {
-  background:
+  background-color: var(--bg-void);
+  background-image:
     linear-gradient(155deg, var(--gold-dim) 0%, transparent 45%),
-    linear-gradient(205deg, var(--grid-teal-dim) 0%, var(--bg-surface) 80%);
+    linear-gradient(205deg, var(--grid-teal-dim) 0%, transparent 80%);
   border: 1px solid var(--border-gold);
   width: 100%;
   max-width: 840px;
