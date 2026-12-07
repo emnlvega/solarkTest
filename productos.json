@@ -1,0 +1,932 @@
+[
+  {
+    "sku": "SLK-N620-PRO",
+    "category": "paneles",
+    "badge": "Panel Tier-1",
+    "stock": "En stock",
+    "manufacturer": "SOLARK, Serie Tier-1 TOPCon",
+    "title": "Modulo Monocristalino N-Type 620W",
+    "desc": "Celda TOPCon bifacial con doble vidrio templado antirreflejante para maxima produccion en cubierta residencial e industrial.",
+    "image": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Modulo fotovoltaico monocristalino sobre cubierta",
+    "primaryMetric": {
+      "icon": "fa-solid fa-bolt",
+      "value": "620 Wp"
+    },
+    "specs": [
+      {
+        "k": "Eficiencia",
+        "v": "22.8%"
+      },
+      {
+        "k": "Potencia",
+        "v": "620 Wp"
+      },
+      {
+        "k": "Garantia",
+        "v": "25 anos"
+      }
+    ],
+    "datasheet": [
+      [
+        "Tecnologia de celda",
+        "N-Type TOPCon Monocristalina Bifacial (132 medias celdas)"
+      ],
+      [
+        "Potencia nominal (STC)",
+        "620 Wp (Tolerancia positiva 0 ~ +5W)"
+      ],
+      [
+        "Eficiencia del modulo",
+        "22.8% / Bifacialidad 80% +/- 5%"
+      ],
+      [
+        "Dimensiones y peso",
+        "2382 x 1134 x 30 mm, 32.6 kg (Doble vidrio 2.0 mm)"
+      ],
+      [
+        "Temperatura operativa",
+        "-40C a +85C, Coeficiente Pmax -0.29%/C"
+      ],
+      [
+        "Grado de proteccion",
+        "IP68 caja de conexiones con 3 diodos bypass"
+      ],
+      [
+        "Certificaciones",
+        "IEC 61215, IEC 61730, UL 61730, FIDE y NOM-001-SEDE"
+      ],
+      [
+        "Garantia lineal",
+        "12 anos producto, 30 anos potencia lineal (87.4% al ano 30)"
+      ]
+    ],
+    "highlights": [
+      "Degradacion menor al 1% durante el primer ano de operacion.",
+      "Resistencia certificada a carga de viento de 2400 Pa y granizo de 25 mm.",
+      "Marco de aluminio anodizado negro de alta rigidez torsional."
+    ],
+    "compatibility": "Compatible con inversores hibridos y de cadena de 1000V/1500V DC, asi como microinversores de alta corriente de entrada (hasta 20A).",
+    "price": 4890,
+    "priceLabel": null
+  },
+  {
+    "sku": "SLK-BLK-550",
+    "category": "paneles",
+    "badge": "Full-Black",
+    "stock": "En stock",
+    "manufacturer": "SOLARK, Linea arquitectonica Obsidian",
+    "title": "Panel Arquitectonico Full-Black 550W",
+    "desc": "Acabado negro mate uniforme disenado para residencias donde se prioriza integracion arquitectonica y estetica limpia.",
+    "image": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Panel solar arquitectonico en cubierta residencial",
+    "primaryMetric": {
+      "icon": "fa-solid fa-solar-panel",
+      "value": "550 Wp"
+    },
+    "specs": [
+      {
+        "k": "Eficiencia",
+        "v": "22.3%"
+      },
+      {
+        "k": "Potencia",
+        "v": "550 Wp"
+      },
+      {
+        "k": "Acabado",
+        "v": "Mate"
+      }
+    ],
+    "datasheet": [
+      [
+        "Tecnologia de celda",
+        "Monocristalina N-Type Full-Black (144 medias celdas)"
+      ],
+      [
+        "Potencia nominal (STC)",
+        "550 Wp"
+      ],
+      [
+        "Eficiencia del modulo",
+        "22.3% con recubrimiento antirreflejante AR"
+      ],
+      [
+        "Dimensiones y peso",
+        "2278 x 1134 x 30 mm, 27.8 kg"
+      ],
+      [
+        "Temperatura operativa",
+        "-40C a +85C, Coeficiente Pmax -0.30%/C"
+      ],
+      [
+        "Grado de proteccion",
+        "IP68 sellado hermetico con conectores MC4 EVO2"
+      ],
+      [
+        "Certificaciones",
+        "IEC 61215, IEC 61730, NOM-001-SEDE"
+      ],
+      [
+        "Garantia lineal",
+        "15 anos producto, 25 anos potencia lineal"
+      ]
+    ],
+    "highlights": [
+      "Backsheet y busbars oscurecidos para una superficie monolitica continua.",
+      "Respuesta espectral estable en condiciones de baja irradiacion matutina.",
+      "Compatible con sistemas de montaje coplanar oculto."
+    ],
+    "compatibility": "Ideal para cubiertas inclinadas residenciales y pergolas arquitectonicas con microinversores o inversores hibridos.",
+    "price": 4620,
+    "priceLabel": null
+  },
+  {
+    "sku": "SLK-HYB-12K",
+    "category": "inversores",
+    "badge": "Inversor hibrido",
+    "stock": "En stock",
+    "manufacturer": "SOLARK, Electronica de potencia hibrida",
+    "title": "Inversor Hibrido 12 kW Dual MPPT",
+    "desc": "Operacion interconectada y con respaldo en bateria, conmutacion rapida y monitoreo remoto continuo.",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Equipo de electronica de potencia e inversion solar",
+    "primaryMetric": {
+      "icon": "fa-solid fa-microchip",
+      "value": "12 kW"
+    },
+    "specs": [
+      {
+        "k": "Eficiencia",
+        "v": "98.4%"
+      },
+      {
+        "k": "MPPT",
+        "v": "Dual 26A"
+      },
+      {
+        "k": "Proteccion",
+        "v": "IP65"
+      }
+    ],
+    "datasheet": [
+      [
+        "Potencia nominal AC",
+        "12,000 W (Bifasico 120/240V o Trifasico 208/220V)"
+      ],
+      [
+        "Maxima entrada fotovoltaica",
+        "15,600 Wp DC, 2 Seguidores MPPT independientes"
+      ],
+      [
+        "Eficiencia maxima",
+        "98.4%, Eficiencia MPPT 99.9%"
+      ],
+      [
+        "Tiempo de transferencia",
+        "< 10 ms (Grado UPS para cargas criticas)"
+      ],
+      [
+        "Dimensiones y peso",
+        "460 x 680 x 220 mm, 34.5 kg"
+      ],
+      [
+        "Grado de proteccion",
+        "IP65 interior / exterior con disipacion termica"
+      ],
+      [
+        "Certificaciones",
+        "UL 1741 SA/SB, IEEE 1547, Interconexion CFE"
+      ],
+      [
+        "Garantia de fabrica",
+        "10 anos estandar"
+      ]
+    ],
+    "highlights": [
+      "Opera con o sin banco de baterias e integra generador de respaldo.",
+      "Gestion horaria programable para optimizacion de tarifas CFE.",
+      "Telemetria en tiempo real via Wi-Fi, RS485 y CAN."
+    ],
+    "compatibility": "Compatible con baterias LiFePO4 de bajo y alto voltaje (48V / HV) y arreglos de paneles de hasta 650W por unidad.",
+    "price": 38500,
+    "priceLabel": null
+  },
+  {
+    "sku": "SLK-MIC-2000",
+    "category": "inversores",
+    "badge": "Microinversor",
+    "stock": "En stock",
+    "manufacturer": "SOLARK, Electronica a nivel modulo",
+    "title": "Microinversor Quad MPPT 2000W",
+    "desc": "Seguimiento independiente por modulo para cubiertas con distintas orientaciones o sombras parciales.",
+    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Modulo de conversion y control fotovoltaico",
+    "primaryMetric": {
+      "icon": "fa-solid fa-plug-circle-bolt",
+      "value": "2000W"
+    },
+    "specs": [
+      {
+        "k": "Canales",
+        "v": "4 MPPT"
+      },
+      {
+        "k": "Proteccion",
+        "v": "IP67"
+      },
+      {
+        "k": "Garantia",
+        "v": "25 anos"
+      }
+    ],
+    "datasheet": [
+      [
+        "Potencia nominal salida",
+        "2,000 VA (4 entradas independientes de hasta 670W c/u)"
+      ],
+      [
+        "Rango voltaje MPPT",
+        "16V - 60V DC, Corriente max. 20A por canal"
+      ],
+      [
+        "Eficiencia CEC",
+        "96.7%"
+      ],
+      [
+        "Dimensiones y peso",
+        "331 x 218 x 36.6 mm, 4.7 kg"
+      ],
+      [
+        "Temperatura operativa",
+        "-40C a +65C"
+      ],
+      [
+        "Grado de proteccion",
+        "IP67 encapsulado contra humedad y polvo extremo"
+      ],
+      [
+        "Certificaciones",
+        "UL 1741, NEC 2020 Rapid Shutdown integrado"
+      ],
+      [
+        "Garantia de fabrica",
+        "25 anos"
+      ]
+    ],
+    "highlights": [
+      "Elimina el punto unico de falla al operar cada panel de forma autonoma.",
+      "Cumple nativamente con apagado rapido (Rapid Shutdown) de seguridad electrica.",
+      "Monitoreo individual panel por panel en plataforma movil y web."
+    ],
+    "compatibility": "Disenado para modulos de 450W a 670W en redes monofasicas 127V o bifasicas 220/240V.",
+    "price": 7650,
+    "priceLabel": null
+  },
+  {
+    "sku": "SLK-LFP-15KWH",
+    "category": "baterias",
+    "badge": "BESS LiFePO4",
+    "stock": "En stock",
+    "manufacturer": "SOLARK, Almacenamiento LiFePO4",
+    "title": "Bateria Modular LiFePO4 15.3 kWh",
+    "desc": "Almacenamiento de fosfato de hierro y litio con gestion termica y BMS integrado para respaldo de cargas.",
+    "image": "https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Gabinete modular de almacenamiento energetico LiFePO4",
+    "primaryMetric": {
+      "icon": "fa-solid fa-battery-full",
+      "value": "15.3 kWh"
+    },
+    "specs": [
+      {
+        "k": "Ciclos",
+        "v": "8,000+"
+      },
+      {
+        "k": "Profundidad",
+        "v": "95% DoD"
+      },
+      {
+        "k": "Garantia",
+        "v": "10 anos"
+      }
+    ],
+    "datasheet": [
+      [
+        "Quimica de celda",
+        "LiFePO4 (Fosfato de Hierro y Litio grado automotriz)"
+      ],
+      [
+        "Capacidad energetica",
+        "15.36 kWh nominales (14.59 kWh utiles al 95% DoD)"
+      ],
+      [
+        "Voltaje nominal",
+        "51.2 V DC (Escalable en paralelo hasta 15 unidades)"
+      ],
+      [
+        "Ciclos de vida util",
+        "> 8,000 ciclos al 80% de retencion de capacidad"
+      ],
+      [
+        "Dimensiones y peso",
+        "580 x 760 x 195 mm, 128 kg (Montaje piso o muro)"
+      ],
+      [
+        "Grado de proteccion",
+        "IP65 con interruptor termomagnetico integrado"
+      ],
+      [
+        "Certificaciones",
+        "UN38.3, UL 1973, UL 9540A, IEC 62619"
+      ],
+      [
+        "Garantia de fabrica",
+        "10 anos"
+      ]
+    ],
+    "highlights": [
+      "Quimica termicamente estable sin riesgo de embalamiento termico.",
+      "BMS inteligente con balanceo activo de celdas y proteccion contra sobrecorriente.",
+      "Adecuada para respaldo residencial completo y recorte de picos de demanda."
+    ],
+    "compatibility": "Comunicacion directa CAN/RS485 con inversores hibridos SOLARK y principales marcas hibridas del mercado.",
+    "price": 64900,
+    "priceLabel": null
+  },
+  {
+    "sku": "SLK-KIT-8KWP",
+    "category": "kits",
+    "badge": "Kit completo",
+    "stock": "Disponible",
+    "manufacturer": "SOLARK, Paquete integral pre-ingenierizado",
+    "title": "Kit Residencial 8.68 kWp + Estructura",
+    "desc": "14 modulos N-Type 620W, inversor hibrido, rieles de aluminio anodizado, tornilleria y protecciones DC/AC.",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Sistema fotovoltaico residencial pre-ingenierizado",
+    "primaryMetric": {
+      "icon": "fa-solid fa-layer-group",
+      "value": "8.68 kWp"
+    },
+    "specs": [
+      {
+        "k": "Potencia",
+        "v": "8.68 kWp"
+      },
+      {
+        "k": "Modulos",
+        "v": "14x 620W"
+      },
+      {
+        "k": "Estructura",
+        "v": "Aluminio"
+      }
+    ],
+    "datasheet": [
+      [
+        "Generacion estimada",
+        "1,250 - 1,520 kWh mensuales (segun irradiacion local)"
+      ],
+      [
+        "Modulos incluidos",
+        "14 x Modulo Monocristalino N-Type 620W Tier-1"
+      ],
+      [
+        "Inversor incluido",
+        "1 x Inversor Hibrido 10 kW Dual MPPT con monitoreo"
+      ],
+      [
+        "Sistema de montaje",
+        "Rieles aluminio 6005-T5 anodizado + tornilleria inox 304"
+      ],
+      [
+        "Protecciones electricas",
+        "Gabinete IP65 con supresores SPD Tipo II y fusibles DC/AC"
+      ],
+      [
+        "Cableado fotovoltaico",
+        "100 m cable solar calibre 10 AWG doble aislamiento UV"
+      ],
+      [
+        "Cumplimiento normativo",
+        "Disenado conforme a NOM-001-SEDE-2012"
+      ],
+      [
+        "Garantia integral",
+        "25 anos en modulos, 10 anos en inversor y estructura"
+      ]
+    ],
+    "highlights": [
+      "Paquete pre-ingenierizado listo para reducir recibos CFE en tarifa DAC o 1F.",
+      "Incluye memoria de calculo basica y diagrama unifilar para tramite CFE.",
+      "Preparado para agregar banco de baterias LiFePO4 en cualquier momento."
+    ],
+    "compatibility": "Apto para losa de concreto plana o inclinada; incluye anclajes quimicos y selladores poliuretanicos.",
+    "price": 168900,
+    "priceLabel": null
+  },
+  {
+    "kitId": "kit-01",
+    "sku": "KIT-01-WALL-10",
+    "category": "kits",
+    "badge": "KIT 01 · PARED / RACK",
+    "stock": "Sujeto a validacion",
+    "manufacturer": "SOLARK · Growatt SPE 6000 US + HOPE 5.0L-B1 (Blanco real)",
+    "title": "SPE 6000 US + 2x HOPE 5.0L-B1",
+    "desc": "Configuracion de respaldo y almacenamiento en acabado blanco real con inversor split-phase 6 kW y dos baterias modulares 5.12 kWh para pared o rack.",
+    "image": "./imgs/kit_1.jpg",
+    "imageAlt": "Kit 01 Growatt SPE 6000 US con dos baterias HOPE 5.0L-B1 en acabado blanco",
+    "primaryMetric": {
+      "icon": "fa-solid fa-bolt",
+      "value": "6 kW · ~10 kWh"
+    },
+    "specs": [
+      {
+        "k": "Potencia",
+        "v": "6 kW Split"
+      },
+      {
+        "k": "Capacidad",
+        "v": "~10 kWh nom."
+      },
+      {
+        "k": "Montaje",
+        "v": "Pared / Rack"
+      }
+    ],
+    "datasheet": [
+      [
+        "Inversor base",
+        "Growatt SPE 6000 US (6,000 W / 6,000 VA nominales, salida split-phase 120/240V AC, 60 Hz, onda senoidal pura)"
+      ],
+      [
+        "Entrada solar MPPT",
+        "Doble MPPT, hasta 9,000 Wp PV recomendado (max. 12,000 Wp), voltaje max. 550 VDC, corriente hasta 27A"
+      ],
+      [
+        "Baterias incluidas",
+        "2 x HOPE 5.0L-B1 (51.2 V LiFePO4, 5.12 kWh nominales c/u, ~10.0 kWh utiles DC ref. / 9.98-10.24 kWh segun revision)"
+      ],
+      [
+        "Montaje y herrajes",
+        "Opcion pared o rack con 2 kits de montaje incluidos; validacion de estructura y cargas en sitio"
+      ],
+      [
+        "Corriente y BMS",
+        "Corriente limitada por banco, inversor y circuito; comunicacion CAN / RS485 y gestion BMS"
+      ],
+      [
+        "Transferencia y red",
+        "Aislamiento de red en corte via transferencia adecuada; revision de acometida 127/220V vs 120/240V ref. US y selector/bypass I-0-II"
+      ],
+      [
+        "Alcance de cotizacion",
+        "Precio de referencia de equipo; no incluye instalacion, paneles solares ni materiales/accesorios adicionales"
+      ],
+      [
+        "Autoconsumo ref.",
+        "~75 W DC de referencia publicada en serie SPE US; sin inyeccion a CFE por cuenta propia"
+      ]
+    ],
+    "highlights": [
+      "Aprox. 10 kWh nominales con 6 kW split-phase y 2 baterias modulares 5.12 kWh en acabado blanco real.",
+      "Doble MPPT y opcion de montaje en pared o rack con 2 kits de montaje.",
+      "Escalable hasta el 100% de autonomia y dimensionado segun cargas criticas en residencial, comercio o planta."
+    ],
+    "compatibility": "Requiere validar acometida (127/220V vs 120/240V ref. US), fases, breakers, conductor, neutro, tierra continua, BMS y subtablero de cargas criticas.",
+    "price": 72430.4,
+    "priceLabel": "$72,430.40 MXN"
+  },
+  {
+    "kitId": "kit-02",
+    "sku": "KIT-02-FLOOR-14",
+    "category": "kits",
+    "badge": "KIT 02 · PISO",
+    "stock": "Sujeto a validacion",
+    "manufacturer": "SOLARK · Growatt SPE 6000 US + HOPE 14.3L-A1 (Blanco real)",
+    "title": "SPE 6000 US + HOPE 14.3L-A1",
+    "desc": "Inversor split-phase 6 kW combinado con bateria de piso HOPE 14.3L-A1 en acabado blanco real con 14.3 kWh nominales y 13.3 kWh utiles DC de referencia.",
+    "image": "./imgs/kit_2.jpg",
+    "imageAlt": "Kit 02 Growatt SPE 6000 US con bateria HOPE 14.3L-A1 de piso en acabado blanco",
+    "primaryMetric": {
+      "icon": "fa-solid fa-battery-full",
+      "value": "14.3 kWh"
+    },
+    "specs": [
+      {
+        "k": "Capacidad",
+        "v": "14.3 kWh nom."
+      },
+      {
+        "k": "Util DC",
+        "v": "13.3 kWh ref."
+      },
+      {
+        "k": "Formato",
+        "v": "Piso + Ruedas"
+      }
+    ],
+    "datasheet": [
+      [
+        "Inversor base",
+        "Growatt SPE 6000 US (6,000 W continuos, split-phase 120/240V AC, 60 Hz, doble MPPT hasta 9,000 Wp recomendado)"
+      ],
+      [
+        "Bateria incluida",
+        "HOPE 14.3L-A1 LiFePO4 51.2V (14.3 kWh nominales, 13.3 kWh utiles DC antes de perdidas AC, >= 6,000 ciclos, 10 anos garantia ref.)"
+      ],
+      [
+        "Movilidad y piso",
+        "Gabinete de piso en blanco real con kit de ruedas para acomodo limpio en cuarto tecnico, garage o area de servicio"
+      ],
+      [
+        "Limites de carga/descarga",
+        "Corriente maxima limitada por banco (140A ref. ficha), inversor, BMS y calibre de circuito"
+      ],
+      [
+        "Seguridad y aislamiento",
+        "Aislamiento de red ante falla CFE, revision de acometida 127/220V, fases, puesta a tierra y selector/bypass I-0-II"
+      ],
+      [
+        "Alcance de cotizacion",
+        "Precio de referencia de equipo; edicion exacta, instalacion, paneles y accesorios sujetos a aprobacion y cotizacion aparte"
+      ],
+      [
+        "Escalamiento",
+        "Sumar energia (kWh) no incrementa los kW del inversor; escalable por etapas hasta 100% de autonomia"
+      ],
+      [
+        "Telemetria y red",
+        "Monitoreo sujeto a conectividad/internet; sin inyeccion a CFE por cuenta propia ni puentes entre fuentes"
+      ]
+    ],
+    "highlights": [
+      "14.3 kWh nominales y 13.3 kWh utiles DC de referencia con inversor de 6 kW y gabinete de piso blanco.",
+      "Incluye kit de ruedas para acomodo ordenado en vivienda, comercio o area tecnica.",
+      "Escalable y adaptable a cargas criticas reales con validacion previa de circuito, BMS y protecciones."
+    ],
+    "compatibility": "Sujeto a aprobacion tecnica en sitio, validacion de BMS, acometida 127/220V, breakers, neutro, tierra continua y cargas simultaneas.",
+    "price": 93525.09,
+    "priceLabel": "$93,525.09 MXN"
+  },
+  {
+    "kitId": "kit-03",
+    "sku": "KIT-03-BASE-5KWH",
+    "category": "kits",
+    "badge": "KIT 03 · BASE 5 KWH",
+    "stock": "Por cotizar",
+    "manufacturer": "SOLARK · Configuracion base modular blanca escalable",
+    "title": "5 kWh · Cargas criticas base",
+    "desc": "Configuracion base modular en acabado blanco escalable para cargas criticas esenciales en hogar, punto de venta, oficina o planta.",
+    "image": "./imgs/kit_3.jpg",
+    "imageAlt": "Kit 03 base de 5 kWh para cargas criticas modulares",
+    "primaryMetric": {
+      "icon": "fa-solid fa-plug",
+      "value": "5 kWh base"
+    },
+    "specs": [
+      {
+        "k": "Capacidad",
+        "v": "5 kWh ref."
+      },
+      {
+        "k": "Enfoque",
+        "v": "Cargas criticas"
+      },
+      {
+        "k": "Cotizacion",
+        "v": "Por cotizar"
+      }
+    ],
+    "datasheet": [
+      [
+        "Configuracion",
+        "Base modular blanca escalable (referencia 5 kWh / modulo 5.12 kWh LFP segun modelo validado)"
+      ],
+      [
+        "Cargas tipicas",
+        "Iluminacion esencial, Wi-Fi/comunicacion, CCTV/seguridad, POS/caja o refrigeracion/control critico seleccionado"
+      ],
+      [
+        "Regla kW vs kWh",
+        "kW definen potencia y picos de arranque; kWh definen horas de respaldo; sumar bateria agrega kWh, no kW del inversor"
+      ],
+      [
+        "Aislamiento y tablero",
+        "Subtablero de cargas criticas con aislamiento de red en corte y selector/bypass manual I-0-II (no ATS automatico por si solo)"
+      ],
+      [
+        "Acometida y tierras",
+        "Validacion de acometida 127/220V (vs 120/240V ref. US), fases, familia de breakers, conductor, neutro y puesta a tierra"
+      ],
+      [
+        "Alcance por cotizar",
+        "Precio, instalacion, paneles solares, BMS y materiales de conexion cotizados aparte tras levantamiento"
+      ],
+      [
+        "Escalamiento",
+        "Ampliable por etapas hacia mayor capacidad energetica y autonomia progresiva"
+      ],
+      [
+        "Restricciones",
+        "Sin inyeccion a CFE por cuenta propia ni puentes entre fuentes; en cadena fria o sanitaria no se alteran protocolos"
+      ]
+    ],
+    "highlights": [
+      "Configuracion base modular blanca escalable enfocada en cargas criticas reales.",
+      "Dimensionado a prioridades de continuidad sin sobredimensionar circuitos no criticos.",
+      "Escalable por etapas hacia mayor respaldo y autonomia integral."
+    ],
+    "compatibility": "Requiere dimensionamiento de cargas reales, verificacion de picos de arranque, acometida, fases y protecciones en sitio.",
+    "price": null,
+    "priceLabel": "POR COTIZAR"
+  },
+  {
+    "kitId": "kit-04",
+    "sku": "KIT-04-20KWH",
+    "category": "kits",
+    "badge": "KIT 04 · 20 KWH",
+    "stock": "Por cotizar",
+    "manufacturer": "SOLARK · Escalamiento de capacidad LFP",
+    "title": "20 kWh · Escalado comercial / nave / hogar",
+    "desc": "Mayor capacidad energetica escalable para residencias amplias, comercios medianos o naves industriales con soporte de cargas y peak shaving.",
+    "image": "./imgs/kit_4.jpg",
+    "imageAlt": "Kit 04 de 20 kWh para escalamiento de respaldo y autonomia",
+    "primaryMetric": {
+      "icon": "fa-solid fa-layer-group",
+      "value": "20 kWh ref."
+    },
+    "specs": [
+      {
+        "k": "Capacidad",
+        "v": "20 kWh ref."
+      },
+      {
+        "k": "Perfil",
+        "v": "Mayor respaldo"
+      },
+      {
+        "k": "Cotizacion",
+        "v": "Por cotizar"
+      }
+    ],
+    "datasheet": [
+      [
+        "Capacidad objetivo",
+        "Configuracion de referencia ~20 kWh escalable por modulos/bancos compatibles"
+      ],
+      [
+        "Aplicacion",
+        "Respaldo extendido en vivienda amplia, comercio/restaurante/plaza o apoyo en nave y procesos industriales"
+      ],
+      [
+        "Gestion de carga",
+        "Soporte de cargas seleccionadas, climatizacion/ventilacion/compresion y recorte de picos segun dimensionamiento"
+      ],
+      [
+        "Limite de potencia",
+        "La potencia continua y de arranque depende del inversor (kW), corriente de bateria, BMS y fase"
+      ],
+      [
+        "Integracion electrica",
+        "Acometida 127/220V, fases, breakers, conductor, neutro, tierra continua y selector/bypass manual I-0-II"
+      ],
+      [
+        "Medicion previa",
+        "Sujeto a medicion de carga, revision de 01 Distancia, 02 Circuitos, 03 Conexion y 04 Solar"
+      ],
+      [
+        "Alcance por cotizar",
+        "Precio, instalacion, paneles solares y protecciones cotizados aparte"
+      ],
+      [
+        "Seguridad operativa",
+        "Aislamiento de red en corte; sin puentes entre fuentes ni inyeccion a CFE por cuenta propia"
+      ]
+    ],
+    "highlights": [
+      "Mayor capacidad energetica para extender horas de respaldo y apoyo en picos de demanda.",
+      "Escalable por etapas y adaptable a turnos, cargas comerciales o circuitos de vivienda.",
+      "Sujeto a medicion de carga, validacion de BMS y revision electrica del inmueble o planta."
+    ],
+    "compatibility": "Compatible con arquitecturas LFP y conversion dimensionada tras validar demanda, arranques simultaneos y espacio en sitio.",
+    "price": null,
+    "priceLabel": "POR COTIZAR"
+  },
+  {
+    "kitId": "kit-05",
+    "sku": "KIT-05-15PLUS-KWH",
+    "category": "kits",
+    "badge": "KIT 05 · 15+ KWH",
+    "stock": "Por cotizar",
+    "manufacturer": "SOLARK · Configuracion intermedia escalable",
+    "title": "15+ kWh · Configuracion intermedia escalable",
+    "desc": "Capacidad intermedia escalable por etapas para equilibrar respaldo en turnos, horarios pico y cargas criticas ampliadas.",
+    "image": "./imgs/kit_5.jpg",
+    "imageAlt": "Kit 05 intermedio escalable de 15+ kWh",
+    "primaryMetric": {
+      "icon": "fa-solid fa-chart-line",
+      "value": "15+ kWh"
+    },
+    "specs": [
+      {
+        "k": "Capacidad",
+        "v": "15+ kWh"
+      },
+      {
+        "k": "Etapas",
+        "v": "Escalable"
+      },
+      {
+        "k": "Cotizacion",
+        "v": "Por cotizar"
+      }
+    ],
+    "datasheet": [
+      [
+        "Capacidad objetivo",
+        "Configuracion intermedia de 15+ kWh escalable por modulos compatibles"
+      ],
+      [
+        "Uso operativo",
+        "Equilibra respaldo nocturno/diurno, continuidad de circuitos criticos y gestion de ventanas de carga/descarga"
+      ],
+      [
+        "Validacion de corriente",
+        "Corriente maxima de carga y descarga sujeta a limites del banco, BMS, inversor, temperatura y calibre de cable"
+      ],
+      [
+        "Ubicacion y espacio",
+        "Integracion ordenada en cuarto tecnico, patio protegido, garage o area de servicio"
+      ],
+      [
+        "Aislamiento y protecciones",
+        "Entrada protegida, subtablero de cargas criticas y selector/bypass manual I-0-II"
+      ],
+      [
+        "Alcance por cotizar",
+        "Precio, instalacion, paneles solares, BMS y accesorios cotizados por separado"
+      ],
+      [
+        "Autonomia y solar",
+        "La autonomia real depende de cargas, picos y perdidas; apoyo solar sujeto a clima, sombras, orientacion y temporada"
+      ],
+      [
+        "Normativa y limites",
+        "Sin inyeccion a CFE por cuenta propia ni puentes entre fuentes; validacion previa obligatoria"
+      ]
+    ],
+    "highlights": [
+      "Capacidad intermedia de 15+ kWh pensada para crecer de forma ordenada por etapas.",
+      "Adapta respaldo y gestion energetica a perfiles reales de consumo y turnos.",
+      "Requiere validacion previa de BMS, corriente, protecciones y cargas en sitio."
+    ],
+    "compatibility": "Sujeto a validacion tecnica de BMS, limites de corriente, acometida, puesta a tierra y compatibilidad de equipos.",
+    "price": null,
+    "priceLabel": "POR COTIZAR"
+  },
+  {
+    "kitId": "kit-06",
+    "sku": "KIT-06-12KW-PAR",
+    "category": "kits",
+    "badge": "KIT 06 · 12 KW PARALELO",
+    "stock": "Por cotizar",
+    "manufacturer": "SOLARK · Arquitectura en paralelo de mayor potencia",
+    "title": "Paralelo 12 kW · Mayor potencia y arranques",
+    "desc": "Esquema con dos inversores en paralelo o mayor potencia para soportar picos de arranque, cargas simultaneas y escalamiento modular.",
+    "image": "./imgs/kit_6.jpg",
+    "imageAlt": "Kit 06 paralelo de 12 kW para mayor potencia y cargas simultaneas",
+    "primaryMetric": {
+      "icon": "fa-solid fa-microchip",
+      "value": "12 kW par."
+    },
+    "specs": [
+      {
+        "k": "Potencia",
+        "v": "12 kW ref."
+      },
+      {
+        "k": "Arranques",
+        "v": "Alta demanda"
+      },
+      {
+        "k": "Cotizacion",
+        "v": "Por cotizar"
+      }
+    ],
+    "datasheet": [
+      [
+        "Potencia de referencia",
+        "Esquema de 12 kW en paralelo (o configuracion equivalente de mayor potencia sujeta a validacion)"
+      ],
+      [
+        "Cargas y picos",
+        "Diseñado para soportar picos de arranque de motores, compresores, bombas o aires acondicionados y cargas simultaneas"
+      ],
+      [
+        "Energia vs potencia",
+        "La potencia (kW) atiende demanda instantanea y arranque; la energia (kWh) del banco determina la duracion del respaldo"
+      ],
+      [
+        "Requisitos de red",
+        "Validacion estricta de acometida 127/220V (vs 120/240V ref. US), fases, balanceo, breakers y conductores"
+      ],
+      [
+        "Comunicacion y BMS",
+        "Sincronizacion de unidades y comunicacion BMS/CAN/RS485 verificadas en diseño"
+      ],
+      [
+        "Transferencia y seguridad",
+        "Aislamiento de red en corte y selector/bypass manual I-0-II sin fuentes en paralelo no aprobadas"
+      ],
+      [
+        "Alcance por cotizar",
+        "Precio, instalacion, paneles solares, tableros y materiales cotizados aparte"
+      ],
+      [
+        "Visita tecnica",
+        "Sujeto a levantamiento de cargas simultaneas, picos de arranque y condiciones electricas del sitio"
+      ]
+    ],
+    "highlights": [
+      "Mayor potencia para picos de arranque y cargas simultaneas en hogar, comercio o nave.",
+      "Separa claramente la potencia de arranque (kW) de la capacidad energetica del banco (kWh).",
+      "Sujeto a validacion tecnica de acometida, fases, sincronizacion, BMS y cargas simultaneas."
+    ],
+    "compatibility": "Requiere revision de fases, balanceo de carga, corriente de bateria/BMS, conductores y protecciones en sitio.",
+    "price": null,
+    "priceLabel": "POR COTIZAR"
+  },
+  {
+    "kitId": "kit-07",
+    "sku": "KIT-07-LLAVE-EN-MANO",
+    "category": "kits",
+    "badge": "KIT 07 · LLAVE EN MANO",
+    "stock": "Por cotizar",
+    "manufacturer": "SOLARK · Proyecto integral a la medida (hasta 100% autonomia)",
+    "title": "Llave en mano · Disenado a la medida",
+    "desc": "Sistema completo dimensionado y disenado a la medida del sitio, con ruta escalable hasta el 100% de autonomia y cotizacion integral.",
+    "image": "./imgs/kit_7.jpg",
+    "imageAlt": "Kit 07 llave en mano disenado a la medida para autonomia escalable",
+    "primaryMetric": {
+      "icon": "fa-solid fa-file-contract",
+      "value": "A la medida"
+    },
+    "specs": [
+      {
+        "k": "Alcance",
+        "v": "Integral"
+      },
+      {
+        "k": "Autonomia",
+        "v": "Escalable"
+      },
+      {
+        "k": "Cotizacion",
+        "v": "Por cotizar"
+      }
+    ],
+    "datasheet": [
+      [
+        "Alcance integral",
+        "Ingenieria, seleccion de equipos, protecciones, instalacion, puesta en marcha y soporte cotizados segun proyecto"
+      ],
+      [
+        "Ruta de autonomia",
+        "Diseno escalable por etapas hasta el 100% de autonomia segun cargas criticas, perfil horario y meta del cliente"
+      ],
+      [
+        "Levantamiento tecnico",
+        "Evaluacion de 01 Distancia, 02 Circuitos (que entra, que arranca junto y que queda fuera), 03 Conexion y 04 Solar"
+      ],
+      [
+        "Analisis energetico",
+        "Revision de historial CFE / curva de 15 minutos, picos de arranque, espacio disponible y condiciones de red"
+      ],
+      [
+        "Arquitectura de seguridad",
+        "Aislamiento de red en corte, subtablero de cargas criticas, puesta a tierra continua y selector/bypass manual I-0-II"
+      ],
+      [
+        "Esquemas y alcances",
+        "Cotizacion integral segun planta, comercio o vivienda y meta; vigencia, disponibilidad y compatibilidad confirmadas al cotizar"
+      ],
+      [
+        "Monitoreo",
+        "Telemetria y gestion energetica sujetas a conectividad/internet y configuracion del sistema"
+      ],
+      [
+        "Cumplimiento",
+        "Sin puentes entre fuentes ni inyeccion a CFE por cuenta propia; en cadena fria o sanitaria no se alteran protocolos"
+      ]
+    ],
+    "highlights": [
+      "Solucion integral a la medida desde el levantamiento y dimensionamiento hasta la puesta en marcha.",
+      "Escalable por etapas hasta el 100% de autonomia conforme evolucionan las necesidades del sitio.",
+      "Cotizacion clara y detallada segun cargas reales, espacio, protecciones y meta de respaldo o ahorro."
+    ],
+    "compatibility": "Se define y valida tras levantamiento tecnico, medicion de carga, revision de acometida/tablero y confirmacion de compatibilidad de equipos.",
+    "price": null,
+    "priceLabel": "POR COTIZAR"
+  }
+]

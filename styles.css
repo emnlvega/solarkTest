@@ -628,10 +628,17 @@ main {
 }
 
 .btn-primary:hover {
-  border-color: var(--grid-teal);
+  border-color: var(--gold);
   background-color: var(--bg-void);
-  background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
-  color: var(--grid-teal);
+  background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+  color: var(--gold);
+}
+
+.btn-primary.active {
+  border-color: var(--gold-dark);
+  background-color: var(--gold);
+  background-image: linear-gradient(155deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--text-main);
 }
 
 .btn-secondary {
@@ -653,10 +660,10 @@ main {
 }
 
 .btn-secondary:hover {
-  border-color: var(--gold);
+  border-color: var(--grid-teal);
   background-color: var(--bg-void);
-  background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
-  color: var(--gold);
+  background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
+  color: var(--grid-teal);
 }
 
 .btn-block {

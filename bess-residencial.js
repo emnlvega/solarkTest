@@ -22,128 +22,6 @@
     }
   ];
 
-  const RES_KITS = [
-    {
-      tag: 'KIT 01 · PARED / RACK',
-      price: '$72,430.40 MXN',
-      sku: 'KIT-01-WALL-10',
-      name: 'SPE 6000 US + 2x HOPE 5.0L-B1',
-      rawPrice: 72430.40,
-      title: 'SPE 6000 US + 2x HOPE 5.0L-B1',
-      icon: 'fa-bolt',
-      specs: [
-        'Aprox. 10 kWh nominales · 6 kW split-phase',
-        '2 baterías modulares 5.12 kWh · blanco real',
-        'Opción pared o rack · 2 kits de montaje',
-        'Ideal para garage o cuarto de servicio en casa'
-      ],
-      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial 01 Growatt SPE 6000 US con dos baterías HOPE 5.0L-B1'
-    },
-    {
-      tag: 'KIT 02 · PISO',
-      price: '$93,525.09 MXN',
-      sku: 'KIT-02-FLOOR-14',
-      name: 'SPE 6000 US + HOPE 14.3L-A1',
-      rawPrice: 93525.09,
-      title: 'SPE 6000 US + HOPE 14.3L-A1',
-      icon: 'fa-battery-full',
-      specs: [
-        '14.3 kWh nominales · 13.3 kWh útiles DC ref.',
-        'Inversor 6 kW + gabinete de piso · blanco real',
-        'Incluye kit de ruedas para acomodo limpio',
-        'Instalación, paneles y conexión cotizados aparte'
-      ],
-      image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial 02 Growatt SPE 6000 US con batería HOPE 14.3L-A1 de piso'
-    },
-    {
-      tag: 'KIT 03 · BASE 5 KWH',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: '5 kWh · cargas críticas del hogar',
-      icon: 'fa-house-bolt',
-      specs: [
-        'Configuración base modular blanca para vivienda',
-        'Respaldo para refrigerador, luz, Wi-Fi y seguridad',
-        'Dimensionado a circuitos esenciales de la casa',
-        'Escalable conforme crecen las necesidades'
-      ],
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial base de 5 kWh para cargas críticas del hogar'
-    },
-    {
-      tag: 'KIT 04 · 20 KWH HOGAR',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: '20 kWh · residencia de alta demanda',
-      icon: 'fa-plug',
-      specs: [
-        'Mayor capacidad para residencias amplias',
-        'Soporta más horas de respaldo y climatización ligera',
-        'Integración limpia junto al centro de carga',
-        'Sujeto a revisión de acometida y picos'
-      ],
-      image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial de 20 kWh para mayor autonomía en vivienda'
-    },
-    {
-      tag: 'KIT 05 · 15+ KWH',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: '15+ kWh · escalamiento intermedio',
-      icon: 'fa-layer-group',
-      specs: [
-        'Reserva intermedia escalable por etapas',
-        'Equilibra respaldo nocturno y apoyo diurno',
-        'Diseño limpio en patio técnico o cuarto de lavado',
-        'Validación de BMS, corriente y protecciones'
-      ],
-      image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial intermedio de 15+ kWh con respaldo continuo'
-    },
-    {
-      tag: 'KIT 06 · 12 KW PARALELO',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: 'Paralelo 12 kW · mayor potencia hogar',
-      icon: 'fa-microchip',
-      specs: [
-        'Dos inversores en paralelo o mayor potencia',
-        'Respalda arranques simultáneos y cargas exigentes',
-        'Escalable hacia mayor autonomía energética',
-        'Requiere validación de fases, tablero y carga'
-      ],
-      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial paralelo de 12 kW para mayor potencia'
-    },
-    {
-      tag: 'KIT 07 · LLAVE EN MANO',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: 'Llave en mano · a la medida de tu casa',
-      icon: 'fa-shield-halved',
-      specs: [
-        'Solución residencial diseñada a la medida',
-        'Equipos blancos + instalación y protecciones a validar',
-        'Levantamiento en vivienda y puesta en marcha',
-        'Ruta escalable hasta 100% de autonomía'
-      ],
-      image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit residencial llave en mano a la medida de la vivienda'
-    }
-  ];
-
   const RES_MODES = {
     respaldo: {
       badge: 'Respaldo continuo',
@@ -173,39 +51,6 @@
     }
   };
 
-  const RES_VIEWER_ITEMS = {
-    'kit-01': {
-      eyebrow: 'Equipo real · Opción de pared · ≈ 10 kWh ref.',
-      title: 'Kit 01 · SPE 6000 US + 2x HOPE 5.0L-B1',
-      img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-      detail: 'Precio de equipo $72,430.40 MXN + 2 kits de montaje (9.98/10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad). Inversor 6 kW y banco sujetos a validación de revisión, firmware, BMS y acometida; instalación fija, paneles y materiales de conexión cotizados aparte.'
-    },
-    'kit-02': {
-      eyebrow: 'Equipo real · Opción de piso · 14.3 kWh ficha',
-      title: 'Kit 02 · SPE 6000 US + HOPE 14.3L-A1',
-      img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=1200&q=80',
-      detail: 'Precio de equipo $93,525.09 MXN + kit de ruedas del anuncio (14.3 kWh nominales / 13.3 kWh útiles DC antes de pérdidas AC). La edición exacta y accesorios de montaje deben aprobarse; no incluye instalación, paneles ni materiales de conexión.'
-    },
-    'dl5': {
-      eyebrow: 'Catálogo Dyness · Por cotizar · 5.12 kWh LFP',
-      title: 'Dyness DL5.0F · Pared, rack o suelo',
-      img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
-      detail: '51.2 V DC · 4.864 kWh útiles DC por módulo antes de pérdidas AC · CAN / RS485 · IP20 uso interior. Ampliar batería suma energía, no potencia al inversor, y no hereda precios de kits HOPE.'
-    },
-    'brick': {
-      eyebrow: 'Catálogo Dyness · Por cotizar · 16.08 kWh LFP',
-      title: 'Dyness PowerBrick SC · Formato de piso',
-      img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-      detail: '16.076 kWh en ficha / 15.272 kWh útiles DC · 51.2 V DC · Pantalla LCD · CAN / RS485. Ruedas y accesorios según edición y cotización; no se anuncian incluidos ni se trasladan precios de kits Growatt/HOPE.'
-    },
-    'garage-bay': {
-      eyebrow: 'Garage y cuarto de servicio · Hogar',
-      title: 'Integración limpia junto al centro de carga',
-      img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-      detail: 'Instalación ordenada en garage, cuarto de servicio o patio técnico en residencias de Tijuana y Playas de Tijuana. Cada sistema se dimensiona a las cargas críticas reales del hogar.'
-    }
-  };
-
   let resLoadKw = 0.35;
   let resHoursDay = 8;
   let resPvWp = 0;
@@ -216,7 +61,6 @@
   let resSelfW = 75;
   let activeResMode = 'respaldo';
   let activeResOpMode = 'charging';
-  let activeViewerKey = 'kit-01';
   let resFlowAnimId = null;
 
   function resolveColorToken(tokenName, fallback) {
@@ -284,49 +128,6 @@
     }
   }
 
-  function splitViewerDetail(detail) {
-    const parts = detail.split('. ');
-    const hasMultiple = parts.length > 1;
-    return {
-      main: hasMultiple ? parts.slice(0, -1).join('. ') + '.' : detail,
-      note: hasMultiple ? parts[parts.length - 1] : ''
-    };
-  }
-
-  function updateResViewer(key) {
-    activeViewerKey = RES_VIEWER_ITEMS[key] ? key : 'kit-01';
-    const item = RES_VIEWER_ITEMS[activeViewerKey];
-
-    const imgEl = document.getElementById('resViewerImg');
-    const eyeEl = document.getElementById('resViewerEyebrow');
-    const titleEl = document.getElementById('resViewerTitle');
-    const detailEl = document.getElementById('resViewerDetail');
-    const noteEl = document.getElementById('resViewerNote');
-
-    if (imgEl) {
-      imgEl.src = item.img;
-      imgEl.alt = item.title;
-    }
-    if (eyeEl) eyeEl.textContent = item.eyebrow;
-    if (titleEl) titleEl.textContent = item.title;
-
-    const split = splitViewerDetail(item.detail);
-    if (detailEl) detailEl.textContent = split.main;
-    if (noteEl) {
-      if (split.note) {
-        noteEl.textContent = split.note;
-        noteEl.style.display = '';
-      } else {
-        noteEl.textContent = '';
-        noteEl.style.display = 'none';
-      }
-    }
-
-    document.querySelectorAll('.viewer-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.viewer === activeViewerKey);
-    });
-  }
-
   function renderResMode(mode) {
     activeResMode = RES_MODES[mode] ? mode : 'respaldo';
     const cfg = RES_MODES[activeResMode];
@@ -349,25 +150,39 @@
     });
   }
 
+
   function renderResidentialKitsGrid() {
-    return RES_KITS.map((kit, idx) => {
-      const actionHtml = kit.rawPrice !== null
-        ? `<button type="button" class="btn-primary add-res-kit-sku" data-kit-index="${idx}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+    const icons = ['fa-bolt', 'fa-battery-full', 'fa-house-bolt', 'fa-plug', 'fa-layer-group', 'fa-microchip', 'fa-shield-halved'];
+    const catalog = window.SOLARK_CATALOG && typeof window.SOLARK_CATALOG.getKits === 'function'
+      ? window.SOLARK_CATALOG.getKits()
+      : [];
+
+    if (!catalog.length && typeof window.SOLARK_CATALOG?.load === 'function') {
+      window.SOLARK_CATALOG.load().then(() => {
+        const grid = document.querySelector('.band-elevated .hw-grid');
+        if (grid) grid.innerHTML = renderResidentialKitsGrid();
+      });
+    }
+
+    return catalog.map((kit, idx) => {
+      const priceText = kit.priceLabel || (typeof kit.price === 'number' ? `$${Number(kit.price).toLocaleString('es-MX', { minimumFractionDigits: kit.price % 1 === 0 ? 0 : 2 })} MXN` : 'POR COTIZAR');
+      const actionHtml = typeof kit.price === 'number'
+        ? `<button type="button" class="btn-primary add-res-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
         : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`;
       return `
         <div class="hw-item">
           <div class="hw-media">
-            <img src="${kit.image}" alt="${kit.alt}" loading="lazy">
+            <img src="${kit.image}" alt="${kit.imageAlt || kit.title}" loading="lazy">
           </div>
           <div class="hw-body">
             <div class="hw-card-head">
-              <i class="fa-solid ${kit.icon}"></i>
-              <span>${kit.tag}</span>
+              <i class="fa-solid ${icons[idx] || 'fa-bolt'}"></i>
+              <span>${kit.badge}</span>
             </div>
             <h3>${kit.title}</h3>
-            <div class="kit-price">${kit.price}</div>
+            <div class="kit-price">${priceText}</div>
             <ul class="hw-specs">
-              ${kit.specs.map((s) => `<li>${s}</li>`).join('')}
+              ${(kit.specs || []).map((s) => `<li>${s.k}: ${s.v}</li>`).join('')}
             </ul>
             <div class="cat-note">
               ${actionHtml}
@@ -894,8 +709,6 @@
 
   registerPage('bess-residencial', {
     render() {
-      const initialViewer = RES_VIEWER_ITEMS['kit-01'];
-      const initialViewerSplit = splitViewerDetail(initialViewer.detail);
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
@@ -1101,20 +914,10 @@
               </p>
             </div>
 
-            <div class="photo-banner">
+            <div class="photo-banner is-single" style="grid-template-columns: 1fr;">
               <div class="photo-box">
                 <img
-                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
-                  alt="Paneles solares residenciales y respaldo en patio técnico del hogar"
-                >
-                <div class="photo-label">
-                  <strong>Garage, cuarto de servicio o patio técnico</strong>
-                  <span>Apoyo y recarga en isla según diseño</span>
-                </div>
-              </div>
-              <div class="photo-box">
-                <img
-                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+                  src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp"
                   alt="Interior residencial iluminado con respaldo junto al centro de carga"
                 >
                 <div class="photo-label">
@@ -1216,34 +1019,6 @@
             <div class="hw-grid">
               ${renderResidentialKitsGrid()}
             </div>
-
-            <div class="compare-card" style="margin-top: 1.5rem;">
-              <div class="bess-panel-header">
-                <h3 class="card-title-md">Visor de kits residenciales y fichas Dyness</h3>
-                <div class="mode-toggle" role="group" aria-label="Seleccionar kit o ficha">
-                  <button type="button" class="mode-btn viewer-btn active" data-viewer="kit-01">Kit 01 Pared</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="kit-02">Kit 02 Piso</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="dl5">Dyness DL5.0F</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="brick">PowerBrick SC</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="garage-bay">Zona Hogar</button>
-                </div>
-              </div>
-              <div class="viewer-box">
-                <div class="viewer-frame">
-                  <img
-                    id="resViewerImg"
-                    src="${initialViewer.img}"
-                    alt="${initialViewer.title}"
-                  >
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 0.75rem; justify-content: center; min-width: 0;">
-                  <span class="kicker" id="resViewerEyebrow" style="margin-bottom: 0;">${initialViewer.eyebrow}</span>
-                  <h3 class="card-title-md" id="resViewerTitle" style="margin: 0;">${initialViewer.title}</h3>
-                  <p class="lead" id="resViewerDetail" style="margin: 0;">${initialViewerSplit.main}</p>
-                  <p class="bess-note" id="resViewerNote" style="border-top: 1px solid var(--border); padding-top: 0.7rem; margin: 0; ${initialViewerSplit.note ? '' : 'display: none;'}">${initialViewerSplit.note}</p>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1260,8 +1035,8 @@
             <div class="img-cta-grid">
               <button type="button" class="photo-btn add-sku" data-sku="BESS-SPE6K">
                 <img
-                  src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80"
-                  alt="Sala residencial iluminada con respaldo continuo"
+                  src="./imgs/kit_1.jpg"
+                  alt="Growatt SPE 6000 US y respaldo residencial"
                   class="photo-btn-img"
                 >
                 <div class="photo-btn-scrim"></div>
@@ -1278,8 +1053,8 @@
 
               <button type="button" class="photo-btn add-sku" data-sku="BESS-HYB10">
                 <img
-                  src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80"
-                  alt="Arreglo solar residencial al atardecer"
+                  src="./imgs/kit_5.jpg"
+                  alt="Batería y almacenamiento residencial"
                   class="photo-btn-img"
                 >
                 <div class="photo-btn-scrim"></div>
@@ -1296,8 +1071,8 @@
 
               <a href="https://wa.me/526643299742" target="_blank" rel="noopener noreferrer" class="photo-btn">
                 <img
-                  src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80"
-                  alt="Fachada residencial moderna con energía limpia"
+                  src="https://d36hbw14aib5lz.cloudfront.net/310519664008793078/aTzwf3a4vrqNVx5S7ji4pf/ambiente-solar_fcf14cc8.webp?Expires=1796678934&Signature=L1gBZG9yjTKRtygPJgb-tfmKm4kRpo7cchf3ytWcC1q5Wt1oFV4MESGfF1tJeTA05udyTxOHFozWRhpqVNtwk~q-Xma-E-WS-Opw6F4wDTSOJ~7WCK-eC-DVDWfDAifOIlbX57RElw-wbW5pQM~a2g-W27Po-iONwVZLjFw8Iq2ny3n1yMg8nGN5GMY6iDnEsxajmwCodPWNnqrNsDwvMx5SkXv5IEgCOxdUwNJb9dX6btYRJfNkIcW1MKAWuIs~ytPV8HY9h6yNE8FkC3uv-Ue6tJZjXRIAoDBJJs0LEQNig4z2~Uaj2SJ-DRagdO42AhQUp-ZMcVnFY1-AnTDeww__&Key-Pair-Id=K321XI5W1LNKUL"
+                  alt="Evaluación de energía solar y respaldo en vivienda"
                   class="photo-btn-img"
                 >
                 <div class="photo-btn-scrim"></div>
@@ -1373,17 +1148,13 @@
         });
       }
 
-      document.querySelectorAll('.mode-btn:not(.viewer-btn)').forEach((btn) => {
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
         if (!btn.dataset.mode) return;
         btn.addEventListener('click', () => {
           document.querySelectorAll('.mode-btn[data-mode]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           renderResMode(btn.dataset.mode);
         });
-      });
-
-      document.querySelectorAll('.viewer-btn').forEach((btn) => {
-        btn.addEventListener('click', () => updateResViewer(btn.dataset.viewer));
       });
 
       document.querySelectorAll('.com-op-btn').forEach((btn) => {
@@ -1399,6 +1170,16 @@
         });
       });
 
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-res-kit-sku, [data-prod-sku]');
+        if (!btn || typeof addToCart !== 'function') return;
+        const sku = btn.dataset.sku || btn.dataset.prodSku;
+        const kit = window.SOLARK_CATALOG?.getBySku?.(sku);
+        if (kit && typeof kit.price === 'number') {
+          addToCart(kit.sku, kit.title, kit.price, 1);
+        }
+      });
+
       document.querySelectorAll('.add-res-kit-sku').forEach((btn) => {
         btn.addEventListener('click', () => {
           const kit = RES_KITS[Number(btn.dataset.kitIndex)];
@@ -1410,7 +1191,6 @@
 
       updateResSim(resLoadKw);
       updateResOpMode(activeResOpMode);
-      updateResViewer(activeViewerKey);
       if (resFlowAnimId) cancelAnimationFrame(resFlowAnimId);
       resFlowAnimId = requestAnimationFrame(loopResCanvases);
     }

@@ -56,107 +56,6 @@
     }
   };
 
-  const COM_KITS = [
-    {
-      tag: 'KIT 01 · PARED',
-      price: '$72,430.40 MXN',
-      title: 'SPE 6000 US + 2 × HOPE 5.0L-B1',
-      icon: 'fa-bolt',
-      specs: [
-        '≈10 kWh nominales · 6 kW',
-        '2 baterías modulares 5.12 kWh',
-        'Doble MPPT · pared / rack',
-        'Caja, POS, internet y CCTV'
-      ],
-      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit comercial Growatt SPE 6000 US con dos baterías HOPE 5.0L-B1'
-    },
-    {
-      tag: 'KIT 02 · PISO',
-      price: '$93,525.09 MXN',
-      title: 'SPE 6000 US + HOPE 14.3L-A1',
-      icon: 'fa-battery-full',
-      specs: [
-        '14.3 kWh nominales · 6 kW',
-        'Gabinete de piso · ruedas',
-        'Refrigeración elegida y POS',
-        'Cadena fría seleccionada'
-      ],
-      image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit comercial Growatt SPE 6000 US con batería HOPE 14.3L-A1 de piso'
-    },
-    {
-      tag: 'KIT 03 · ENTRADA',
-      price: 'POR COTIZAR',
-      title: '5 kWh · punto de venta y oficina',
-      icon: 'fa-plug',
-      specs: [
-        'Configuración base modular',
-        'Caja, POS e iluminación',
-        'Ideal para local pequeño',
-        'Sujeto a visita y dimensionamiento'
-      ],
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit 5 kWh para punto de venta y oficina pequeña'
-    },
-    {
-      tag: 'KIT 04 · COMERCIAL',
-      price: 'POR COTIZAR',
-      title: '20 kWh · comercio mediano',
-      icon: 'fa-store',
-      specs: [
-        'Mayor capacidad de respaldo',
-        'Restaurante, farmacia o plaza',
-        'Refrigeración y climatización',
-        'Escalable a más kWh'
-      ],
-      image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit comercial de 20 kWh para comercio mediano'
-    },
-    {
-      tag: 'KIT 05 · ESCALABLE',
-      price: 'POR COTIZAR',
-      title: '15+ kWh · comercio en crecimiento',
-      icon: 'fa-chart-line',
-      specs: [
-        'Configuración intermedia',
-        'Cargas críticas ampliadas',
-        'Ampliable por etapas',
-        'Diseño a tu medida'
-      ],
-      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit comercial escalable de 15+ kWh'
-    },
-    {
-      tag: 'KIT 06 · POTENCIA',
-      price: 'POR COTIZAR',
-      title: 'Paralelo 12 kW · cargas simultáneas',
-      icon: 'fa-microchip',
-      specs: [
-        'Dos inversores en paralelo',
-        'Mayor potencia instantánea',
-        'Arranques de compresores',
-        'Comercio con alta demanda'
-      ],
-      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit paralelo 12 kW para cargas simultáneas'
-    },
-    {
-      tag: 'KIT 07 · LLAVE EN MANO',
-      price: 'POR COTIZAR',
-      title: 'Sistema completo a tu medida',
-      icon: 'fa-file-contract',
-      specs: [
-        'Equipos + instalación',
-        'Ingeniería y puesta en marcha',
-        'Capacitación y seguimiento',
-        'Cotización por proyecto'
-      ],
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit llave en mano para proyecto comercial completo'
-    }
-  ];
-
   function resolveColorToken(tokenName, fallback) {
     const root = getComputedStyle(document.documentElement);
     const val = root.getPropertyValue(tokenName).trim();
@@ -636,7 +535,7 @@
             <div class="photo-banner" style="margin-top:1.75rem;">
               <div class="photo-box">
                 <img
-                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80"
+                  src="https://solarkpowerbank.manus.space/manus-storage/SOLARK_Farmacias_QR_Escalable_2026-10-21_37075965.png"
                   alt="Punto de venta y operación comercial activa"
                 >
                 <div class="photo-label">
@@ -646,7 +545,7 @@
               </div>
               <div class="photo-box">
                 <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                  src="https://solarkpowerbank.manus.space/manus-storage/SOLARK_Veterinarias_QR_Escalable_2026-10-21_6b9a6491.png"
                   alt="Oficinas corporativas y climatización comercial"
                 >
                 <div class="photo-label">
@@ -1012,26 +911,7 @@
               </p>
             </div>
 
-            <div class="hw-grid">
-              ${COM_KITS.map((kit) => `
-                <div class="hw-item">
-                  <div class="hw-media">
-                    <img src="${kit.image}" alt="${kit.alt}" loading="lazy">
-                  </div>
-                  <div class="hw-body">
-                    <div class="hw-card-head">
-                      <i class="fa-solid ${kit.icon}"></i>
-                      <span>${kit.tag}</span>
-                    </div>
-                    <h3>${kit.title}</h3>
-                    <div class="kit-price">${kit.price}</div>
-                    <ul class="hw-specs">
-                      ${kit.specs.map((s) => `<li>${s}</li>`).join('')}
-                    </ul>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
+            <div class="hw-grid" id="comKitsGrid"></div>
 
           </div>
         </section>
@@ -1050,7 +930,7 @@
               <article class="cat-card">
                 <div class="cat-media">
                   <img
-                    src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80"
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-dl50f-catalogo-oficial-20261029.webp"
                     alt="Batería Dyness DL5.0F montaje en pared o rack para pequeño comercio"
                     loading="lazy"
                   >
@@ -1089,7 +969,7 @@
               <article class="cat-card">
                 <div class="cat-media">
                   <img
-                    src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp"
                     alt="Batería Dyness PowerBrick SC en formato de piso para comercio"
                     loading="lazy"
                   >
@@ -1145,7 +1025,7 @@
             <div class="img-cta-grid">
               <button type="button" class="photo-btn add-sku">
                 <img
-                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+                  src="https://www.shop-rebor.com/cdn/shop/files/dyness-dh200f-enercore-215kwh-outdoor-energieopsla-ge-nstalleerd-op-bedrijfsterrein-200f_3.jpg?v=1795183710&width=1445"
                   alt="Sistema comercial Dyness DH200F y respaldo solar"
                   class="photo-btn-img"
                 >
@@ -1206,6 +1086,48 @@
       `;
     },
     init() {
+      const kitsGrid = document.getElementById('comKitsGrid');
+      if (kitsGrid) {
+        const kitIcons = ['fa-bolt', 'fa-battery-full', 'fa-plug', 'fa-store', 'fa-chart-line', 'fa-microchip', 'fa-file-contract'];
+        const renderKits = (items) => {
+          const kits = (items || []).filter((p) => p.category === 'kits' && p.kitId);
+          kitsGrid.innerHTML = kits.map((kit, idx) => `
+            <div class="hw-item">
+              <div class="hw-media">
+                <img src="${kit.image}" alt="${kit.imageAlt || kit.title}" loading="lazy">
+              </div>
+              <div class="hw-body">
+                <div class="hw-card-head">
+                  <i class="fa-solid ${kitIcons[idx] || (kit.primaryMetric && kit.primaryMetric.icon ? kit.primaryMetric.icon.replace('fa-solid ', '') : 'fa-bolt')}"></i>
+                  <span>${kit.badge}</span>
+                </div>
+                <h3>${kit.title}</h3>
+                <div class="kit-price">${kit.priceLabel || (typeof kit.price === 'number' ? `$${kit.price.toLocaleString('es-MX', { minimumFractionDigits: 2 })} MXN` : 'POR COTIZAR')}</div>
+                <ul class="hw-specs">
+                  ${(kit.specs || []).map((s) => `<li>${s.k}: ${s.v}</li>`).join('')}
+                </ul>
+                ${typeof kit.price === 'number'
+                  ? `<button type="button" class="btn-primary add-com-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+                  : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`}
+              </div>
+            </div>
+          `).join('');
+        };
+
+        if (window.SOLARK_CATALOG) {
+          const current = window.SOLARK_CATALOG.getKits();
+          if (current.length) renderKits(current);
+          if (typeof window.SOLARK_CATALOG.load === 'function') {
+            window.SOLARK_CATALOG.load().then((all) => renderKits(all));
+          }
+        } else {
+          fetch('./productos.json', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : []))
+            .then((all) => renderKits(all))
+            .catch(() => {});
+        }
+      }
+
       document.querySelectorAll('.com-op-btn').forEach((btn) => {
         btn.addEventListener('click', () => updateComOpMode(btn.dataset.op));
       });
@@ -1232,6 +1154,15 @@
             addToCart(COM_ITEM.sku, COM_ITEM.name, COM_ITEM.price, 1);
           }
         });
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-com-kit-sku');
+        if (!btn || typeof addToCart !== 'function') return;
+        const kit = window.SOLARK_CATALOG?.getBySku?.(btn.dataset.sku);
+        if (kit && typeof kit.price === 'number') {
+          addToCart(kit.sku, kit.title, kit.price, 1);
+        }
       });
 
       updateComOpMode(activeComOpMode);

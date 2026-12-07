@@ -5,157 +5,39 @@
     price: 3885000
   };
 
-  const IND_KITS = [
-    {
-      tag: 'KIT 01 · PARED / RACK',
-      price: '$72,430.40 MXN',
-      sku: 'KIT-01-WALL-10',
-      name: 'SPE 6000 US + 2x HOPE 5.0L-B1',
-      rawPrice: 72430.40,
-      title: 'SPE 6000 US + 2x HOPE 5.0L-B1',
-      icon: 'fa-bolt',
-      specs: [
-        'Aprox. 10 kWh nominales · 6 kW split-phase',
-        '2 baterias modulares 5.12 kWh · blanco real',
-        'Opcion pared / rack · 2 kits de montaje',
-        'Validar revision, BMS, acometida y accesorios'
-      ],
-      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial 01 Growatt SPE 6000 US con dos baterias HOPE 5.0L-B1'
-    },
-    {
-      tag: 'KIT 02 · PISO',
-      price: '$93,525.09 MXN',
-      sku: 'KIT-02-FLOOR-14',
-      name: 'SPE 6000 US + HOPE 14.3L-A1',
-      rawPrice: 93525.09,
-      title: 'SPE 6000 US + HOPE 14.3L-A1',
-      icon: 'fa-battery-full',
-      specs: [
-        '14.3 kWh nominales · 13.3 kWh utiles DC ref.',
-        'Inversor 6 kW + gabinete de piso · blanco real',
-        'Incluye kit de ruedas del anuncio',
-        'Edicion exacta y accesorios sujetos a aprobacion'
-      ],
-      image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial 02 Growatt SPE 6000 US con bateria HOPE 14.3L-A1 de piso'
-    },
-    {
-      tag: 'KIT 03 · BASE 5 KWH',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: '5 kWh · cargas criticas base',
-      icon: 'fa-plug',
-      specs: [
-        'Configuracion base modular blanca escalable',
-        'Tableros de control, PLC y respaldo puntual',
-        'Dimensionado a cargas reales de planta',
-        'Instalacion y materiales cotizados aparte'
-      ],
-      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial base de 5 kWh para cargas criticas'
-    },
-    {
-      tag: 'KIT 04 · 20 KWH',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: '20 kWh · escalado comercial / nave',
-      icon: 'fa-industry',
-      specs: [
-        'Mayor capacidad para naves y procesos',
-        'Soporte de ventilacion, compresion y peak shaving',
-        'Escalable en etapas hacia mayor autonomia',
-        'Sujeto a medicion de carga y sitio'
-      ],
-      image: 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial de 20 kWh para escalado en nave y comercio'
-    },
-    {
-      tag: 'KIT 05 · 15+ KWH',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: '15+ kWh · configuracion intermedia',
-      icon: 'fa-layer-group',
-      specs: [
-        'Capacidad intermedia escalable por etapas',
-        'Adapta respaldo a turnos y perfiles reales',
-        'Integracion ordenada en area o cuarto tecnico',
-        'Validacion de corriente, BMS y protecciones'
-      ],
-      image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial intermedio escalable de 15+ kWh'
-    },
-    {
-      tag: 'KIT 06 · 12 KW PARALELO',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: 'Paralelo 12 kW · mayor potencia',
-      icon: 'fa-microchip',
-      specs: [
-        'Dos inversores en paralelo o mayor potencia',
-        'Soporte para picos de arranque y cargas simultaneas',
-        'Escalamiento modular de energia y respaldo',
-        'Sujeto a validacion tecnica y acometida'
-      ],
-      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial paralelo de 12 kW para mayor potencia'
-    },
-    {
-      tag: 'KIT 07 · LLAVE EN MANO',
-      price: 'POR COTIZAR',
-      sku: null,
-      name: null,
-      rawPrice: null,
-      title: 'Llave en mano · a la medida',
-      icon: 'fa-file-contract',
-      specs: [
-        'Sistema completo disenado a la medida',
-        'Equipos + instalacion y protecciones a validar',
-        'Levantamiento tecnico, puesta en marcha y soporte',
-        'Cotizacion integral segun planta y meta'
-      ],
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
-      alt: 'Kit industrial llave en mano disenado a la medida'
-    }
-  ];
+  const IMG_GARAGE = 'https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp';
+  const IMG_AMBIENTE = 'https://d36hbw14aib5lz.cloudfront.net/310519664008793078/aTzwf3a4vrqNVx5S7ji4pf/ambiente-solar_fcf14cc8.webp?Expires=1796678934&Signature=L1gBZG9yjTKRtygPJgb-tfmKm4kRpo7cchf3ytWcC1q5Wt1oFV4MESGfF1tJeTA05udyTxOHFozWRhpqVNtwk~q-Xma-E-WS-Opw6F4wDTSOJ~7WCK-eC-DVDWfDAifOIlbX57RElw-wbW5pQM~a2g-W27Po-iONwVZLjFw8Iq2ny3n1yMg8nGN5GMY6iDnEsxajmwCodPWNnqrNsDwvMx5SkXv5IEgCOxdUwNJb9dX6btYRJfNkIcW1MKAWuIs~ytPV8HY9h6yNE8FkC3uv-Ue6tJZjXRIAoDBJJs0LEQNig4z2~Uaj2SJ-DRagdO42AhQUp-ZMcVnFY1-AnTDeww__&Key-Pair-Id=K321XI5W1LNKUL';
+
 
   const MEDIA_GALLERY = {
     'wall-10': {
       eyebrow: 'Equipo blanco · Opcion pared',
       title: 'Kit 01 · SPE 6000 US + 2x HOPE 5.0L-B1',
-      img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+      img: './imgs/kit_1.jpg',
       note: 'Aprox. 10 kWh nominales (9.98/10.24 kWh segun revision; 10.0 kWh utiles DC en ficha 5.12 kWh/unidad) + 2 kits de montaje. Reemplazar con foto blanca real de rocksolar.io, growattportable.com, self2solar.com o igrowattinverter.com; no incluye instalacion, paneles ni accesorios.'
     },
     'floor-14': {
       eyebrow: 'Equipo blanco · Opcion piso',
       title: 'Kit 02 · SPE 6000 US + HOPE 14.3L-A1',
-      img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=1200&q=80',
+      img: './imgs/kit_2.jpg',
       note: '14.3 kWh nominales / 13.3 kWh utiles DC antes de perdidas AC + kit de ruedas. Validar con foto blanca real de passolar.co o igrowattinverter.com; sujeto a aprobacion tecnica en planta.'
     },
     'dl5-5kwh': {
       eyebrow: 'Catalogo LFP · Por cotizar',
       title: 'Dyness DL5.0F · 5.12 kWh LFP',
-      img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+      img: './imgs/kit_3.jpg',
       note: '51.2 V DC · 4.864 kWh utiles DC por modulo antes de perdidas AC · CAN / RS485 · IP20 uso interior. Validar ficha y acabado blanco en dyness.com y distribuidores.'
     },
     'brick-16kwh': {
       eyebrow: 'Catalogo LFP · Por cotizar',
       title: 'Dyness PowerBrick SC · 16.08 kWh LFP',
-      img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+      img: './imgs/kit_4.jpg',
       note: '16.076 kWh en ficha / 15.272 kWh utiles DC · 51.2 V DC · Pantalla LCD · CAN / RS485. Escalamiento modular sujeto a validacion de carga y protecciones en sitio.'
     },
     'plant-bay': {
       eyebrow: 'Cuarto tecnico · Nave industrial',
       title: 'Integracion limpia en area electrica',
-      img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
+      img: IMG_GARAGE,
       note: 'Instalacion ordenada junto al tablero y centro de carga en cuarto tecnico o patio protegido. Cada configuracion se dimensiona segun demanda real y continuidad critica.'
     }
   };
@@ -781,24 +663,37 @@
   }
 
   function renderIndustrialKitsGrid() {
-    return IND_KITS.map((kit, idx) => {
-      const actionHtml = kit.rawPrice !== null
-        ? `<button type="button" class="btn-primary add-kit-sku" data-kit-index="${idx}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+    const icons = ['fa-bolt', 'fa-battery-full', 'fa-plug', 'fa-industry', 'fa-layer-group', 'fa-microchip', 'fa-file-contract'];
+    const catalog = window.SOLARK_CATALOG && typeof window.SOLARK_CATALOG.getKits === 'function'
+      ? window.SOLARK_CATALOG.getKits()
+      : [];
+
+    if (!catalog.length && typeof window.SOLARK_CATALOG?.load === 'function') {
+      window.SOLARK_CATALOG.load().then(() => {
+        const grid = document.querySelector('.band-light .hw-grid');
+        if (grid) grid.innerHTML = renderIndustrialKitsGrid();
+      });
+    }
+
+    return catalog.map((kit, idx) => {
+      const priceText = kit.priceLabel || (typeof kit.price === 'number' ? `$${formatMxn(kit.price)} MXN` : 'POR COTIZAR');
+      const actionHtml = typeof kit.price === 'number'
+        ? `<button type="button" class="btn-primary add-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
         : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`;
       return `
         <div class="hw-item">
           <div class="hw-media">
-            <img src="${kit.image}" alt="${kit.alt}" loading="lazy">
+            <img src="${kit.image}" alt="${kit.imageAlt || kit.title}" loading="lazy">
           </div>
           <div class="hw-body">
             <div class="hw-card-head">
-              <i class="fa-solid ${kit.icon}"></i>
-              <span>${kit.tag}</span>
+              <i class="fa-solid ${icons[idx] || 'fa-bolt'}"></i>
+              <span>${kit.badge}</span>
             </div>
             <h3>${kit.title}</h3>
-            <div class="kit-price">${kit.price}</div>
+            <div class="kit-price">${priceText}</div>
             <ul class="hw-specs hw-specs-light">
-              ${kit.specs.map((s) => `<li class="hw-spec-light">${s}</li>`).join('')}
+              ${(kit.specs || []).map((s) => `<li class="hw-spec-light">${s.k}: ${s.v}</li>`).join('')}
             </ul>
             <div class="cat-note">
               ${actionHtml}
@@ -951,20 +846,10 @@
               </div>
             </div>
 
-            <div class="photo-banner">
+            <div class="photo-banner is-single" style="grid-template-columns: 1fr;">
               <div class="photo-box">
                 <img
-                  src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80"
-                  alt="Instalacion limpia en area tecnica y patio industrial de nave manufacturera"
-                >
-                <div class="photo-label">
-                  <strong>Corredor Pacifico · Otay · Natura</strong>
-                  <span>Area tecnica y patio · 8,000–18,400 m2</span>
-                </div>
-              </div>
-              <div class="photo-box">
-                <img
-                  src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80"
+                  src="${IMG_GARAGE}"
                   alt="Operacion continua de maquinaria y lineas industriales con respaldo"
                 >
                 <div class="photo-label">
@@ -1162,7 +1047,7 @@
               <div class="hw-item">
                 <div class="hw-media">
                   <img
-                    src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
+                    src="./imgs/kit_1.jpg"
                     alt="Electronica de potencia y conversion trifasica"
                   >
                 </div>
@@ -1178,7 +1063,7 @@
               <div class="hw-item">
                 <div class="hw-media">
                   <img
-                    src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80"
+                    src="./imgs/kit_2.jpg"
                     alt="Gabinetes modulares de almacenamiento energetico LFP"
                   >
                 </div>
@@ -1194,7 +1079,7 @@
               <div class="hw-item">
                 <div class="hw-media">
                   <img
-                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+                    src="./imgs/kit_5.jpg"
                     alt="Sistemas contenerizados de alta capacidad para parques y plantas"
                   >
                 </div>
@@ -1470,7 +1355,7 @@
             <div class="img-cta-grid">
               <button type="button" class="photo-btn add-sku">
                 <img
-                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+                  src="./imgs/kit_1.jpg"
                   alt="Energia solar y almacenamiento industrial"
                   class="photo-btn-img"
                 >
@@ -1488,7 +1373,7 @@
 
               <a href="#cotizar" data-route="cotizar" class="photo-btn">
                 <img
-                  src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80"
+                  src="./imgs/kit_5.jpg"
                   alt="Analisis de consumo y facturacion electrica industrial"
                   class="photo-btn-img"
                 >
@@ -1506,7 +1391,7 @@
 
               <a href="tel:+526643623051" class="photo-btn">
                 <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+                  src="${IMG_AMBIENTE}"
                   alt="Alianza tecnica Grupo 6 y SolarK en Tijuana"
                   class="photo-btn-img"
                 >
@@ -1599,13 +1484,13 @@
         });
       });
 
-      document.querySelectorAll('.add-kit-sku').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const kit = IND_KITS[Number(btn.dataset.kitIndex)];
-          if (kit && kit.rawPrice !== null && kit.sku && kit.name && typeof addToCart === 'function') {
-            addToCart(kit.sku, kit.name, kit.rawPrice, 1);
-          }
-        });
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-kit-sku');
+        if (!btn || typeof addToCart !== 'function') return;
+        const kit = window.SOLARK_CATALOG?.getBySku?.(btn.dataset.sku);
+        if (kit && typeof kit.price === 'number') {
+          addToCart(kit.sku, kit.title, kit.price, 1);
+        }
       });
 
       updateOpMode(indOpMode);
