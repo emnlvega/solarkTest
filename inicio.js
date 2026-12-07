@@ -653,8 +653,8 @@ function renderSolarFrame(timeMs) {
 
   const t = Math.max(0.05, Math.min(0.95, (Number(appState.sunPercent) || 52) / 100));
   const elevation = Math.sin(t * Math.PI);
-  const px = (appState.pointerOffsetX || 0);
-  const py = (appState.pointerOffsetY || 0);
+  const px = 0;
+  const py = 0;
 
   ctx.clearRect(0, 0, W, H);
 
@@ -1229,25 +1229,6 @@ function updateSolarTelemetry(percent) {
         slider.addEventListener('touchstart', handleSliderStart, { passive: true });
         slider.addEventListener('pointerup', handleSliderEnd);
         slider.addEventListener('touchend', handleSliderEnd);
-      }
-
-      if (box && appState) {
-        box.addEventListener('mousemove', (e) => {
-          const rect = box.getBoundingClientRect();
-          appState.pointerOffsetX = ((e.clientX - rect.left) / rect.width) - 0.5;
-          appState.pointerOffsetY = ((e.clientY - rect.top) / rect.height) - 0.5;
-          if (isReducedMotion()) {
-            renderSolarFrame(0);
-          }
-        });
-
-        box.addEventListener('mouseleave', () => {
-          appState.pointerOffsetX = 0;
-          appState.pointerOffsetY = 0;
-          if (isReducedMotion()) {
-            renderSolarFrame(0);
-          }
-        });
       }
 
       if (!window._heroResizeBound) {
