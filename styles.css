@@ -3,10 +3,12 @@
   --bg-surface: #0a0a0a;
   --bg-elevated: #141414;
   --gold: #d4af37;
+  --gold-dark: #a57b2e;
   --gold-bright: #f0d78c;
   --gold-hover: #e4c151;
   --gold-dim: rgba(212, 175, 55, 0.16);
   --grid-teal: #6f9eb0;
+  --teal-dark: #1e2427;
   --grid-teal-dim: rgba(111, 158, 176, 0.14);
   --text-main: #ffffff;
   --text-muted: rgba(255, 255, 255, 0.72);
@@ -490,11 +492,6 @@ main {
 
 .nav-dropdown-trigger:hover {
   color: var(--text-main);
-}
-
-.nav-dropdown-menu {
-  background: var(--bg-surface);
-  padding: 0.45rem 0;
 }
 
 .nav-inner {
@@ -2846,15 +2843,16 @@ input[type="range"]::-moz-range-thumb {
 .nav-dropdown-menu {
   display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 6px);
   left: 0;
-  min-width: 215px;
+  min-width: 225px;
   list-style: none;
   background:
-    linear-gradient(155deg, var(--gold-dim) 0%, transparent 65%),
-    var(--bg-surface);
-  border: 1px solid var(--border-gold);
-  padding: 0.45rem 0;
+    radial-gradient(ellipse at top left, var(--gold-dim), transparent 52%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-surface) 100%);
+  border: 1px solid var(--border-gold-strong);
+  border-top: 2px solid var(--gold);
+  padding: 0.35rem 0;
   z-index: 150;
   box-shadow: var(--shadow-elevation);
 }
@@ -2862,20 +2860,35 @@ input[type="range"]::-moz-range-thumb {
 .nav-dropdown-menu::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -12px;
   left: 0;
   right: 0;
-  height: 10px;
+  height: 12px;
 }
 
 .nav-has-dropdown.is-open .nav-dropdown-menu {
   display: block;
 }
 
+.nav-dropdown-menu li {
+  position: relative;
+}
+
+.nav-dropdown-menu li + li {
+  border-top: 1px solid var(--border);
+}
+
 .nav-dropdown-menu li a {
-  display: block;
-  padding: 0.55rem 1rem;
-  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.05rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
 }
 
 .nav-dropdown-menu li a::after {
@@ -2883,8 +2896,10 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .nav-dropdown-menu li a:hover {
-  background: var(--bg-elevated);
+  background: linear-gradient(90deg, var(--gold-dim) 0%, var(--bg-elevated) 100%);
   color: var(--gold-bright);
+  padding-left: 1.25rem;
+  box-shadow: inset 2px 0 0 var(--gold-bright);
 }
 
 .mobile-sub-item a {

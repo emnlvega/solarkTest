@@ -1,58 +1,169 @@
 (function () {
   const IND_ITEM = {
     sku: 'BESS-GDMTH-300',
-    name: 'Sistema BESS Industrial 300 kW (Alianza Grupo 6 × SolarK)',
+    name: 'Sistema BESS Industrial 300 kW (Alianza Grupo 6 x SolarK)',
     price: 3885000
   };
 
   const IND_KITS = [
     {
-      sku: 'KIT-HOPE-WALL-10',
-      name: 'Kit 01 · Growatt SPE 6000 US + 2× HOPE5.0L-B1 (Opción de pared)',
-      price: 72430.40
+      tag: 'KIT 01 · PARED / RACK',
+      price: '$72,430.40 MXN',
+      sku: 'KIT-01-WALL-10',
+      name: 'SPE 6000 US + 2x HOPE 5.0L-B1',
+      rawPrice: 72430.40,
+      title: 'SPE 6000 US + 2x HOPE 5.0L-B1',
+      icon: 'fa-bolt',
+      specs: [
+        'Aprox. 10 kWh nominales · 6 kW split-phase',
+        '2 baterias modulares 5.12 kWh · blanco real',
+        'Opcion pared / rack · 2 kits de montaje',
+        'Validar revision, BMS, acometida y accesorios'
+      ],
+      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial 01 Growatt SPE 6000 US con dos baterias HOPE 5.0L-B1'
     },
     {
-      sku: 'KIT-HOPE-FLOOR-14',
-      name: 'Kit 02 · Growatt SPE 6000 US + HOPE14.3L-A1 (Opción de piso)',
-      price: 93525.09
+      tag: 'KIT 02 · PISO',
+      price: '$93,525.09 MXN',
+      sku: 'KIT-02-FLOOR-14',
+      name: 'SPE 6000 US + HOPE 14.3L-A1',
+      rawPrice: 93525.09,
+      title: 'SPE 6000 US + HOPE 14.3L-A1',
+      icon: 'fa-battery-full',
+      specs: [
+        '14.3 kWh nominales · 13.3 kWh utiles DC ref.',
+        'Inversor 6 kW + gabinete de piso · blanco real',
+        'Incluye kit de ruedas del anuncio',
+        'Edicion exacta y accesorios sujetos a aprobacion'
+      ],
+      image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial 02 Growatt SPE 6000 US con bateria HOPE 14.3L-A1 de piso'
+    },
+    {
+      tag: 'KIT 03 · BASE 5 KWH',
+      price: 'POR COTIZAR',
+      sku: null,
+      name: null,
+      rawPrice: null,
+      title: '5 kWh · cargas criticas base',
+      icon: 'fa-plug',
+      specs: [
+        'Configuracion base modular blanca escalable',
+        'Tableros de control, PLC y respaldo puntual',
+        'Dimensionado a cargas reales de planta',
+        'Instalacion y materiales cotizados aparte'
+      ],
+      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial base de 5 kWh para cargas criticas'
+    },
+    {
+      tag: 'KIT 04 · 20 KWH',
+      price: 'POR COTIZAR',
+      sku: null,
+      name: null,
+      rawPrice: null,
+      title: '20 kWh · escalado comercial / nave',
+      icon: 'fa-industry',
+      specs: [
+        'Mayor capacidad para naves y procesos',
+        'Soporte de ventilacion, compresion y peak shaving',
+        'Escalable en etapas hacia mayor autonomia',
+        'Sujeto a medicion de carga y sitio'
+      ],
+      image: 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial de 20 kWh para escalado en nave y comercio'
+    },
+    {
+      tag: 'KIT 05 · 15+ KWH',
+      price: 'POR COTIZAR',
+      sku: null,
+      name: null,
+      rawPrice: null,
+      title: '15+ kWh · configuracion intermedia',
+      icon: 'fa-layer-group',
+      specs: [
+        'Capacidad intermedia escalable por etapas',
+        'Adapta respaldo a turnos y perfiles reales',
+        'Integracion ordenada en area o cuarto tecnico',
+        'Validacion de corriente, BMS y protecciones'
+      ],
+      image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial intermedio escalable de 15+ kWh'
+    },
+    {
+      tag: 'KIT 06 · 12 KW PARALELO',
+      price: 'POR COTIZAR',
+      sku: null,
+      name: null,
+      rawPrice: null,
+      title: 'Paralelo 12 kW · mayor potencia',
+      icon: 'fa-microchip',
+      specs: [
+        'Dos inversores en paralelo o mayor potencia',
+        'Soporte para picos de arranque y cargas simultaneas',
+        'Escalamiento modular de energia y respaldo',
+        'Sujeto a validacion tecnica y acometida'
+      ],
+      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial paralelo de 12 kW para mayor potencia'
+    },
+    {
+      tag: 'KIT 07 · LLAVE EN MANO',
+      price: 'POR COTIZAR',
+      sku: null,
+      name: null,
+      rawPrice: null,
+      title: 'Llave en mano · a la medida',
+      icon: 'fa-file-contract',
+      specs: [
+        'Sistema completo disenado a la medida',
+        'Equipos + instalacion y protecciones a validar',
+        'Levantamiento tecnico, puesta en marcha y soporte',
+        'Cotizacion integral segun planta y meta'
+      ],
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+      alt: 'Kit industrial llave en mano disenado a la medida'
     }
   ];
 
   const MEDIA_GALLERY = {
     'wall-10': {
-      eyebrow: 'Equipo real · Opción de pared',
-      title: 'Kit 01 · SPE6000US + 2 × HOPE5.0L-B1',
+      eyebrow: 'Equipo blanco · Opcion pared',
+      title: 'Kit 01 · SPE 6000 US + 2x HOPE 5.0L-B1',
       img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-      note: 'Aprox. 10 kWh nominales (9.98/10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad) + 2 kits de montaje. Inversor 6 kW y banco sujetos a validación de revisión, firmware, BMS y acometida; instalación, paneles y accesorios se cotizan aparte.'
+      note: 'Aprox. 10 kWh nominales (9.98/10.24 kWh segun revision; 10.0 kWh utiles DC en ficha 5.12 kWh/unidad) + 2 kits de montaje. Reemplazar con foto blanca real de rocksolar.io, growattportable.com, self2solar.com o igrowattinverter.com; no incluye instalacion, paneles ni accesorios.'
     },
     'floor-14': {
-      eyebrow: 'Equipo real · Opción de piso',
-      title: 'Kit 02 · SPE6000US + HOPE14.3L-A1',
+      eyebrow: 'Equipo blanco · Opcion piso',
+      title: 'Kit 02 · SPE 6000 US + HOPE 14.3L-A1',
       img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=1200&q=80',
-      note: '14.3 kWh nominales / 13.3 kWh útiles DC antes de pérdidas AC + kit de ruedas del anuncio. La edición exacta y accesorios de montaje deben aprobarse; no incluye instalación, paneles ni materiales de conexión.'
+      note: '14.3 kWh nominales / 13.3 kWh utiles DC antes de perdidas AC + kit de ruedas. Validar con foto blanca real de passolar.co o igrowattinverter.com; sujeto a aprobacion tecnica en planta.'
     },
     'dl5-5kwh': {
-      eyebrow: 'Catálogo Dyness · Por cotizar',
+      eyebrow: 'Catalogo LFP · Por cotizar',
       title: 'Dyness DL5.0F · 5.12 kWh LFP',
       img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
-      note: '51.2 V DC · 4.864 kWh útiles DC por módulo antes de pérdidas AC · CAN / RS485 · IP20 uso interior (pared, rack o suelo según ficha). Imagen original de catálogo Dyness, no es instalación de SolarK; no hereda precios de kits HOPE.'
+      note: '51.2 V DC · 4.864 kWh utiles DC por modulo antes de perdidas AC · CAN / RS485 · IP20 uso interior. Validar ficha y acabado blanco en dyness.com y distribuidores.'
     },
     'brick-16kwh': {
-      eyebrow: 'Catálogo Dyness · Por cotizar',
+      eyebrow: 'Catalogo LFP · Por cotizar',
       title: 'Dyness PowerBrick SC · 16.08 kWh LFP',
       img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-      note: '16.076 kWh en ficha / 15.272 kWh útiles DC · 51.2 V DC · Pantalla LCD · CAN / RS485. Ruedas y accesorios según edición y cotización; no se anuncian incluidos ni se trasladan precios de kits Growatt/HOPE.'
+      note: '16.076 kWh en ficha / 15.272 kWh utiles DC · 51.2 V DC · Pantalla LCD · CAN / RS485. Escalamiento modular sujeto a validacion de carga y protecciones en sitio.'
     },
-    'flyer-qr': {
-      eyebrow: 'Material con QR · WhatsApp',
-      title: 'Volantes y evaluación por QR',
-      img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
-      note: 'Los volantes y códigos QR preparan un mensaje hacia WhatsApp para revisión y envío por el usuario; no agendan citas por sí solos, y las escenas ilustrativas no sustituyen dimensionamiento en planta.'
+    'plant-bay': {
+      eyebrow: 'Cuarto tecnico · Nave industrial',
+      title: 'Integracion limpia en area electrica',
+      img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
+      note: 'Instalacion ordenada junto al tablero y centro de carga en cuarto tecnico o patio protegido. Cada configuracion se dimensiona segun demanda real y continuidad critica.'
     }
   };
 
   let indExecRole = 'ceo';
   let indOpMode = 'charging';
+  let indSeason = 'summer';
+  let indTierIdx = 1;
   let indMediaKey = 'wall-10';
   let indEstLoadW = 4500;
   let indEstHours = 6;
@@ -64,39 +175,59 @@
   let indEstIdleW = 75;
   let indAnimId = null;
 
+  const SAVINGS_TIERS = [
+    { label: '150 kW', savingsMxn: 37500, annualMxn: 450000, kwhMonth: 90000, note: 'Nave compacta o linea selectiva en GDMTH con respaldo puntual.' },
+    { label: '300 kW', savingsMxn: 72500, annualMxn: 870000, kwhMonth: 180000, note: 'Referencia base nave 10,000 m2 con arbitraje y peak shaving.' },
+    { label: '600 kW', savingsMxn: 145000, annualMxn: 1740000, kwhMonth: 360000, note: 'Planta de mayor demanda con escalamiento modular de potencia.' },
+    { label: '1,000+ kW', savingsMxn: 245000, annualMxn: 2940000, kwhMonth: 600000, note: 'Parque o complejo industrial con arquitectura multi-gabinete / contenedor.' }
+  ];
+
+  const SEASON_HOURS = {
+    summer: Array.from({ length: 24 }, (_, h) => {
+      if (h >= 14 && h <= 18) return { h, period: 'punta', load: 95, action: 'D', title: 'Descarga peak shaving' };
+      if (h >= 0 && h <= 5) return { h, period: 'base', load: 78, action: 'C', title: 'Carga ventana economica' };
+      return { h, period: 'intermedio', load: 56, action: '-', title: 'Operacion / vigilancia' };
+    }),
+    winter: Array.from({ length: 24 }, (_, h) => {
+      if (h >= 18 && h <= 21) return { h, period: 'punta', load: 84, action: 'D', title: 'Descarga perfil vespertino' };
+      if (h >= 1 && h <= 5) return { h, period: 'base', load: 72, action: 'C', title: 'Carga base nocturna' };
+      return { h, period: 'intermedio', load: 52, action: '-', title: 'Operacion / vigilancia' };
+    })
+  };
+
   const OP_MODES = {
     charging: {
       label: 'CARGA',
-      modeText: 'Carga en horario económico',
-      desc: 'El banco BESS se carga en ventanas de 3 a 5 horas desde la red o energía solar disponible, elevando el estado de carga de las celdas.'
+      modeText: 'Carga en horario economico',
+      desc: 'El banco BESS se carga en ventanas de 3 a 5 horas desde la red o energia solar disponible, elevando el estado de carga de las celdas.'
     },
     discharging: {
       label: 'DESCARGA',
       modeText: 'Descarga y respaldo activo',
-      desc: 'Las baterías entregan corriente regulada y onda pura hacia la planta y el centro de carga principal ante picos o cortes de red, cuidando cargas seleccionadas y picos de arranque.'
+      desc: 'Las baterias entregan corriente regulada y onda pura hacia la planta y el centro de carga principal ante picos o cortes de red, cuidando cargas seleccionadas y picos de arranque.'
     },
     standby: {
       label: 'ESPERA',
       modeText: 'Modo espera / vigilancia',
-      desc: 'El sistema permanece listo en espera vigilando la red local para actuar en milisegundos vía transfer switch cuando se requiera.'
+      desc: 'El sistema permanece listo en espera vigilando la red local para actuar en milisegundos via transfer switch cuando se requiera.'
     }
   };
 
   const ROLE_COPY = {
     ceo: {
-      badge: 'Dirección General · CEO',
+      badge: 'Direccion General · CEO',
       title: 'Ventaja competitiva de costo regional',
-      text: 'Convierte un gasto eléctrico variable e impredecible en ventaja de costo frente a otras plantas de la región, respaldado por la alianza SolarK × Grupo 6 (G6 Ventures LLC).'
+      text: 'Convierte un gasto electrico variable e impredecible en ventaja de costo frente a otras plantas de la region, respaldado por la alianza SolarK x Grupo 6 (G6 Ventures LLC).'
     },
     ops: {
       badge: 'Operaciones · Continuidad',
-      title: 'Cero paros por apagón en planta y línea',
-      text: 'Respalda carga industrial incluyendo líneas de producción, carga en ventanas de 3 a 5 horas, entrega corriente regulada y entra en milisegundos vía transfer switch.'
+      title: 'Cero paros por apagon en planta y linea',
+      text: 'Respalda carga industrial incluyendo lineas de produccion, carga en ventanas de 3 a 5 horas, entrega corriente regulada y entra en milisegundos via transfer switch.'
     },
     cfo: {
       badge: 'Finanzas · CFO / Controller',
       title: 'ROI medible y esquemas flexibles',
-      text: 'Presupuesto de energía predecible y retorno medible contra historial real CFE, con compra directa (CAPEX), PPA sin inversión inicial o financiamiento directo con fianza (70% anticipo).'
+      text: 'Presupuesto de energia predecible y retorno medible contra historial real CFE, con compra directa (CAPEX), PPA sin inversion inicial o financiamiento directo con fianza (70% anticipo).'
     }
   };
 
@@ -106,764 +237,11 @@
     return val || fallback;
   }
 
-  function injectBessIndStyles() {
-    if (document.getElementById('bessIndVariedStyles')) return;
-    const style = document.createElement('style');
-    style.id = 'bessIndVariedStyles';
-    style.textContent = `
-      .ind-band {
-        padding: 4.5rem 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .ind-band-teal {
-        background:
-          radial-gradient(ellipse at top left, var(--grid-teal-dim), transparent 62%),
-          linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
-      }
-      .ind-band-light {
-        background:
-          radial-gradient(ellipse at 12% 10%, rgba(111, 158, 176, 0.24), transparent 55%),
-          radial-gradient(ellipse at 88% 82%, rgba(212, 175, 55, 0.16), transparent 58%),
-          linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
-        color: #0f172a;
-      }
-      .ind-band-light h2,
-      .ind-band-light h3,
-      .ind-band-light strong {
-        color: #0f172a;
-      }
-      .ind-band-light p,
-      .ind-band-light span,
-      .ind-band-light li,
-      .ind-band-light th,
-      .ind-band-light td,
-      .ind-band-light label,
-      .ind-band-light .bess-note,
-      .ind-band-light .bess-table th,
-      .ind-band-light .bess-table td,
-      .ind-band-light .ind-matrix-list li {
-        color: #334155;
-      }
-      .ind-band-light .ind-kicker {
-        color: #255263;
-      }
-      .ind-band-light .ind-kicker-gold,
-      .ind-band-light .ind-matrix-metric,
-      .ind-band-light .bess-step-num {
-        color: #9a6b00;
-      }
-      .ind-band-light .ind-matrix-cell {
-        background: linear-gradient(160deg, #ffffff 0%, #eef5f8 65%, #f9f6ee 100%);
-        border: 1px solid rgba(37, 82, 99, 0.18);
-      }
-      .ind-band-light .ind-card-teal {
-        background: linear-gradient(155deg, #e8f2f6 0%, #f7fbfd 55%, #ffffff 100%);
-        border: 1px solid rgba(37, 82, 99, 0.22);
-      }
-      .ind-band-light .ind-card-gold {
-        background: linear-gradient(155deg, #fbf5e4 0%, #f4f8fa 55%, #ffffff 100%);
-        border: 1px solid #b47d00;
-      }
-      .ind-band-light .ind-card-neutral {
-        background: linear-gradient(165deg, #ffffff 0%, #f1f6f9 60%, #faf6ec 100%);
-        border: 1px solid rgba(15, 23, 42, 0.14);
-      }
-      .ind-band-light .ind-role-panel {
-        background: linear-gradient(140deg, rgba(111, 158, 176, 0.2) 0%, rgba(244, 248, 250, 0.92) 55%, rgba(212, 175, 55, 0.14) 100%);
-        border: 1px solid rgba(37, 82, 99, 0.18);
-      }
-      .ind-band-light .bess-table tr.highlight-row td {
-        color: #0f172a;
-        background: linear-gradient(90deg, rgba(180, 125, 0, 0.12) 0%, transparent 100%);
-      }
-      .ind-band-light .add-kit-sku,
-      .ind-band-light .add-kit-sku span,
-      .ind-band-light .add-kit-sku i {
-        color: #ffffff;
-      }
-      .ind-band-light .add-kit-sku {
-        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
-        border: 1px solid rgba(37, 82, 99, 0.35);
-      }
-      .ind-band-light .add-kit-sku:hover {
-        background: linear-gradient(135deg, #b47d00 0%, #9a6b00 100%);
-      }
-      .ind-band-elevated {
-        background:
-          radial-gradient(ellipse at top right, var(--gold-dim), transparent 64%),
-          linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-      }
-      .ind-band-void {
-        background:
-          radial-gradient(ellipse at bottom left, var(--grid-teal-dim), transparent 58%),
-          var(--bg-void);
-      }
-
-      .ind-head {
-        max-width: 740px;
-        margin-bottom: 2.5rem;
-      }
-      .ind-head.is-split {
-        max-width: none;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-      @media (min-width: 840px) {
-        .ind-head.is-split {
-          flex-direction: row;
-          align-items: flex-end;
-          justify-content: space-between;
-        }
-        .ind-head.is-split > div:first-child { max-width: 640px; }
-      }
-      .ind-kicker {
-        display: inline-block;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--grid-teal);
-        margin-bottom: 0.6rem;
-      }
-      .ind-kicker-gold {
-        color: var(--gold-bright);
-      }
-      .ind-title {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
-        line-height: 1.06;
-        letter-spacing: -0.01em;
-        color: var(--text-main);
-        margin-bottom: 0.8rem;
-      }
-      .ind-lead {
-        color: var(--text-muted);
-        font-size: 0.98rem;
-        line-height: 1.65;
-        max-width: 64ch;
-      }
-      .ind-catalog-strip {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.9rem;
-        margin-top: 1.25rem;
-      }
-      @media (min-width: 820px) {
-        .ind-catalog-strip { grid-template-columns: repeat(3, 1fr); }
-      }
-      .ind-catalog-pill {
-        background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(237, 244, 247, 0.92) 100%);
-        border: 1px solid #255263;
-        padding: 0.9rem 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-      .ind-catalog-pill:nth-child(2) {
-        border: 1px solid #b47d00;
-      }
-      .ind-catalog-pill:nth-child(3) {
-        border: 1px solid #255263;
-      }
-      .ind-catalog-pill strong {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #0f172a;
-      }
-      .ind-catalog-pill span {
-        font-size: 0.82rem;
-        line-height: 1.45;
-        color: #334155;
-      }
-
-      .ind-op-stage {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        align-items: stretch;
-      }
-      @media (min-width: 980px) {
-        .ind-op-stage { grid-template-columns: 1.35fr 0.65fr; }
-      }
-      .ind-canvas-wrap {
-        background: radial-gradient(circle at 60% 45%, var(--grid-teal-dim), transparent 65%), var(--bg-void);
-        border: 1px solid var(--border-teal);
-        overflow: hidden;
-      }
-      .ind-op-canvas {
-        width: 100%;
-        height: 290px;
-        display: block;
-      }
-      .ind-op-controls {
-        background: linear-gradient(150deg, color-mix(in srgb, var(--grid-teal) 12%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
-        padding: 1.75rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 1.25rem;
-      }
-      .com-op-group {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        border: 1px solid var(--border-strong);
-        background: var(--bg-void);
-      }
-      .com-op-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: var(--bg-void);
-        background-image: linear-gradient(155deg, var(--grid-teal-dim) 0%, transparent 85%);
-        color: var(--text-main);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 700;
-        padding: 0.65rem 0.55rem;
-        cursor: pointer;
-        transition: background-color 0.2s ease, background-image 0.2s ease, color 0.2s ease;
-        border: none !important;
-        outline: none !important;
-      }
-      .com-op-btn.active {
-        background-color: var(--bg-void);
-        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
-        color: var(--gold-bright);
-        border: none !important;
-        outline: none !important;
-      }
-      .com-op-btn:not(.active):hover {
-        background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
-        color: var(--gold);
-        border: none !important;
-        outline: none !important;
-      }
-      .ind-op-status {
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 700;
-        color: var(--gold-bright);
-      }
-
-      .ind-grid-2 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      @media (min-width: 960px) {
-        .ind-grid-2 { grid-template-columns: 1fr 1fr; }
-      }
-
-      .ind-matrix-3 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-      }
-      @media (min-width: 920px) {
-        .ind-matrix-3 { grid-template-columns: repeat(3, 1fr); }
-      }
-      .ind-matrix-cell {
-        background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-        border: 1px solid var(--border);
-        padding: 1.55rem 1.65rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-      .ind-matrix-cell:nth-child(2) {
-        border-color: var(--border-teal);
-      }
-      .ind-matrix-cell:nth-child(3) {
-        border-color: var(--border-gold);
-      }
-      .ind-matrix-metric {
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--gold-bright);
-      }
-      .ind-matrix-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-      }
-      .ind-matrix-list li {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        line-height: 1.48;
-        padding-left: 1rem;
-        position: relative;
-      }
-      .ind-matrix-list li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.55em;
-        width: 5px;
-        height: 5px;
-        background: var(--grid-teal);
-      }
-
-      .ind-card-teal {
-        background: linear-gradient(155deg, color-mix(in srgb, var(--grid-teal) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
-        padding: 1.85rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .ind-card-gold {
-        background: linear-gradient(155deg, color-mix(in srgb, var(--gold) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
-        border: 1px solid var(--border-gold);
-        padding: 1.85rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .ind-card-neutral {
-        background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-        padding: 1.85rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      .ind-photo-banner {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-        margin-bottom: 1.75rem;
-      }
-      @media (min-width: 900px) {
-        .ind-photo-banner { grid-template-columns: repeat(2, 1fr); }
-      }
-      .ind-photo-box {
-        position: relative;
-        aspect-ratio: 4 / 3;
-        min-height: 290px;
-        overflow: hidden;
-        background: var(--bg-void);
-      }
-      .ind-photo-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .ind-photo-box:hover img {
-        transform: scale(1.06);
-      }
-      .ind-photo-label {
-        position: absolute;
-        inset: auto 0 0 0;
-        padding: 1.35rem 1.3rem 1rem;
-        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 100%);
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.75rem;
-      }
-      .ind-photo-label strong {
-        font-family: var(--font-display);
-        font-size: 1.15rem;
-        color: var(--text-main);
-      }
-      .ind-photo-label span {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--gold-bright);
-      }
-
-      .ind-hw-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.35rem;
-      }
-      @media (min-width: 920px) {
-        .ind-hw-grid { grid-template-columns: repeat(3, 1fr); }
-      }
-      .ind-hw-item {
-        background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .ind-hw-item:nth-child(1) { border-top: 3px solid var(--grid-teal); }
-      .ind-hw-item:nth-child(2) { border-top: 3px solid var(--gold); }
-      .ind-hw-item:nth-child(3) { border-top: 3px solid var(--gold-bright); }
-
-      .ind-hw-media {
-        aspect-ratio: 4 / 3;
-        min-height: 220px;
-        overflow: hidden;
-        background: var(--bg-void);
-      }
-      .ind-hw-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.5s ease;
-      }
-      .ind-hw-item:hover .ind-hw-media img {
-        transform: scale(1.06);
-      }
-      .ind-hw-body {
-        padding: 1.45rem 1.55rem 1.65rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.7rem;
-      }
-      .ind-hw-body h3 {
-        font-family: var(--font-display);
-        font-size: 1.38rem;
-        font-weight: 700;
-        color: var(--text-main);
-      }
-
-      .ind-role-panel {
-        background: linear-gradient(135deg, var(--grid-teal-dim) 0%, var(--bg-void) 100%);
-        padding: 1.35rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-      }
-
-      .ind-kit-price {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--gold-bright);
-      }
-      .ind-viewer-box {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-        align-items: center;
-      }
-      @media (min-width: 820px) {
-        .ind-viewer-box { grid-template-columns: 0.95fr 1.05fr; }
-      }
-      .ind-viewer-frame {
-        aspect-ratio: 4 / 3;
-        overflow: hidden;
-        background: var(--bg-void);
-        border: 1px solid var(--border-teal);
-      }
-      .ind-viewer-frame img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .ind-media-strip {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-        padding: 0.35rem;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(232, 242, 246, 0.95) 100%);
-        border: 1px solid rgba(37, 82, 99, 0.22);
-      }
-      .ind-media-chip {
-        flex: 1 1 auto;
-        min-width: 105px;
-        background: transparent;
-        border: none;
-        border-bottom: 2px solid transparent;
-        color: #1e293b;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 0.58rem 0.7rem;
-        cursor: pointer;
-        text-align: center;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-      }
-      .ind-media-chip.active {
-        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
-        border-bottom-color: #b47d00;
-        color: #ffffff;
-      }
-      .ind-media-chip:not(.active):hover {
-        background: rgba(37, 82, 99, 0.1);
-        border-bottom-color: #b47d00;
-        color: #0f172a;
-      }
-
-      .ind-est-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        align-items: start;
-      }
-      @media (min-width: 960px) {
-        .ind-est-grid { grid-template-columns: 1.15fr 0.85fr; }
-      }
-      .ind-slider-row {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-      }
-      .ind-slider-top {
-        display: flex;
-        justify-content: space-between;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-      }
-      .ind-slider-inputs {
-        display: grid;
-        grid-template-columns: 1fr 86px;
-        gap: 0.65rem;
-        align-items: center;
-      }
-      .ind-num-input {
-        background: var(--bg-void);
-        color: var(--text-main);
-        border: 1px solid var(--border-strong);
-        padding: 0.38rem 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-      }
-      .ind-est-metrics {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.85rem;
-      }
-      .ind-est-kpi {
-        background: var(--bg-void);
-        border: 1px solid var(--border);
-        padding: 0.85rem;
-      }
-      .ind-est-kpi strong {
-        display: block;
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        color: var(--gold-bright);
-      }
-
-      .ind-img-cta-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-      }
-      @media (min-width: 900px) {
-        .ind-img-cta-grid { grid-template-columns: repeat(3, 1fr); }
-      }
-
-      .ind-photo-btn {
-        position: relative;
-        display: flex;
-        align-items: flex-end;
-        min-height: 270px;
-        width: 100%;
-        padding: 1.65rem;
-        text-align: left;
-        text-decoration: none;
-        overflow: hidden;
-        cursor: pointer;
-        background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-void) 100%);
-        border: 1px solid var(--border-gold);
-        transition: border-color 0.28s ease, box-shadow 0.28s ease;
-      }
-      .ind-photo-btn:hover {
-        border-color: var(--gold-bright);
-        box-shadow: var(--shadow-elevation);
-      }
-      .ind-photo-btn-img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0.44;
-        filter: saturate(0.85) contrast(1.05);
-        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease;
-        z-index: 0;
-      }
-      .ind-photo-btn:hover .ind-photo-btn-img {
-        transform: scale(1.08);
-        opacity: 0.64;
-        filter: saturate(1.12) contrast(1.1);
-      }
-      .ind-photo-btn-scrim {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.9) 100%);
-        transition: background 0.3s ease;
-        z-index: 1;
-      }
-      .ind-photo-btn:hover .ind-photo-btn-scrim {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.84) 100%);
-      }
-      .ind-photo-btn-content {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-        transform: translateY(0);
-        transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .ind-photo-btn:hover .ind-photo-btn-content {
-        transform: translateY(-4px);
-      }
-      .ind-photo-btn-eyebrow {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--gold-bright);
-      }
-      .ind-photo-btn-title {
-        font-family: var(--font-display);
-        font-size: 1.42rem;
-        font-weight: 700;
-        line-height: 1.12;
-        color: var(--text-main);
-      }
-      .ind-photo-btn-desc {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        line-height: 1.45;
-      }
-      .ind-photo-btn-cta {
-        margin-top: 0.45rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        font-weight: 700;
-        color: var(--gold-bright);
-        transition: color 0.25s ease;
-      }
-      .ind-photo-btn-cta i {
-        transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .ind-photo-btn:hover .ind-photo-btn-cta {
-        color: var(--text-main);
-      }
-      .ind-photo-btn:hover .ind-photo-btn-cta i {
-        transform: translateX(6px) scale(1.12);
-      }
-
-      @media (max-width: 899px) {
-        .bess-sub-hero .hero-content-layer {
-          padding-left: 1.25rem;
-          padding-right: 1.25rem;
-        }
-        .ind-band {
-          padding: 3rem 0;
-        }
-        .ind-op-canvas {
-          height: 205px;
-        }
-        .ind-op-controls {
-          padding: 1.2rem;
-          gap: 0.9rem;
-        }
-        .ind-photo-banner {
-          display: flex;
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          gap: 0.85rem;
-          padding-bottom: 0.4rem;
-          margin-bottom: 1.4rem;
-          scrollbar-width: none;
-        }
-        .ind-photo-banner::-webkit-scrollbar {
-          display: none;
-        }
-        .ind-photo-box {
-          flex: 0 0 82%;
-          aspect-ratio: 4 / 3;
-          min-height: 215px;
-          scroll-snap-align: start;
-        }
-        .ind-grid-2 {
-          gap: 1rem;
-        }
-        .ind-card-teal,
-        .ind-card-gold,
-        .ind-card-neutral,
-        .ind-matrix-cell {
-          padding: 1.15rem;
-          gap: 0.75rem;
-        }
-        .ind-card-teal .bess-table,
-        .ind-card-gold .bess-table {
-          font-size: 0.78rem;
-        }
-        .ind-card-teal .bess-table th,
-        .ind-card-teal .bess-table td,
-        .ind-card-gold .bess-table th,
-        .ind-card-gold .bess-table td {
-          padding: 0.5rem 0.4rem;
-        }
-        .ind-hw-grid {
-          display: flex;
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          gap: 0.85rem;
-          padding-bottom: 0.4rem;
-          scrollbar-width: none;
-        }
-        .ind-hw-grid::-webkit-scrollbar {
-          display: none;
-        }
-        .ind-hw-item {
-          flex: 0 0 82%;
-          scroll-snap-align: start;
-        }
-        .ind-hw-media {
-          aspect-ratio: 4 / 3;
-          min-height: 185px;
-        }
-        .ind-hw-body {
-          padding: 1.15rem 1.2rem 1.3rem;
-          gap: 0.55rem;
-        }
-        .ind-hw-body h3 {
-          font-size: 1.18rem;
-        }
-        .ind-img-cta-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 0.85rem;
-        }
-        .ind-img-cta-grid .ind-photo-btn:last-child {
-          grid-column: 1 / -1;
-          min-height: 205px;
-        }
-        .ind-photo-btn {
-          min-height: 205px;
-          padding: 1.1rem;
-        }
-        .ind-photo-btn-title {
-          font-size: 1.12rem;
-        }
-        .ind-photo-btn-desc {
-          font-size: 0.78rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .ind-photo-box img,
-        .ind-hw-media img,
-        .ind-photo-btn-img,
-        .ind-photo-btn-content,
-        .ind-photo-btn-cta i { transition: none; }
-      }
-    `;
-    document.head.appendChild(style);
+  function formatMxn(val) {
+    return Number(val).toLocaleString('es-MX', {
+      minimumFractionDigits: val % 1 === 0 ? 0 : 2,
+      maximumFractionDigits: 2
+    });
   }
 
   function drawFactoryStructure(ctx, fx, fy, fw, fh, isActiveLoad, accentColor, timeMs) {
@@ -1203,7 +581,7 @@
 
   function loopIndCycleCanvas(now) {
     renderIndCycleCanvas(now || 0);
-    if (window.state && window.state.activeRoute === 'bess-industrial') {
+    if (!window.state || window.state.activeRoute === 'bess-industrial') {
       indAnimId = requestAnimationFrame(loopIndCycleCanvas);
     }
   }
@@ -1215,7 +593,7 @@
     const descEl = document.getElementById('indOpModeDesc');
     if (titleEl) titleEl.textContent = info.modeText;
     if (descEl) descEl.textContent = info.desc;
-    document.querySelectorAll('.com-op-btn').forEach((btn) => {
+    document.querySelectorAll('.com-op-btn[data-op]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.op === indOpMode);
     });
   }
@@ -1236,22 +614,98 @@
     });
   }
 
+  function renderSeasonClock(seasonKey) {
+    indSeason = SEASON_HOURS[seasonKey] ? seasonKey : 'summer';
+    const track = document.getElementById('indSeasonTrack');
+    if (!track) return;
+    const rows = SEASON_HOURS[indSeason];
+    track.innerHTML = rows.map((item) => {
+      const hLabel = String(item.h).padStart(2, '0');
+      const showHour = item.h % 3 === 0 ? `<span class="reloj-hour">${hLabel}h</span>` : '';
+      const badge = item.action !== '-' ? `<span class="reloj-action">${item.action}</span>` : '';
+      return `
+        <div class="reloj-col" title="${hLabel}:00 · ${item.title}">
+          <div class="reloj-bar-wrap">
+            <div class="reloj-bar period-${item.period}" style="height: ${item.load}%;">
+              ${badge}
+            </div>
+          </div>
+          ${showHour}
+        </div>
+      `;
+    }).join('');
+    document.querySelectorAll('.season-btn[data-season]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.season === indSeason);
+    });
+  }
+
+  function updateSavingsTier(idx) {
+    const safeIdx = Math.max(0, Math.min(SAVINGS_TIERS.length - 1, Number(idx) || 0));
+    indTierIdx = safeIdx;
+    const tier = SAVINGS_TIERS[safeIdx];
+    const numEl = document.getElementById('indCalcSavings');
+    const annEl = document.getElementById('indCalcAnnual');
+    const kwhEl = document.getElementById('indCalcKwh');
+    const tagEl = document.getElementById('indCalcTag');
+    const noteEl = document.getElementById('indCalcNote');
+    const fillEl = document.getElementById('indTierMeterFill');
+
+    if (numEl) {
+      numEl.textContent = formatMxn(tier.savingsMxn);
+      numEl.classList.remove('pulse');
+      void numEl.offsetWidth;
+      numEl.classList.add('pulse');
+    }
+    if (annEl) annEl.textContent = `Proyeccion anual referencial: $${formatMxn(tier.annualMxn)} MXN`;
+    if (kwhEl) kwhEl.textContent = `Perfil estimado: ${formatMxn(tier.kwhMonth)} kWh/mes en planta`;
+    if (tagEl) tagEl.textContent = tier.label;
+    if (noteEl) noteEl.innerHTML = `<i class="fa-solid fa-circle-info"></i>${tier.note}`;
+    if (fillEl) fillEl.style.width = `${((safeIdx + 1) / SAVINGS_TIERS.length) * 100}%`;
+
+    document.querySelectorAll('.tier-btn[data-tier]').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.tier) === safeIdx);
+    });
+  }
+
+  function splitMediaNote(note) {
+    const parts = note.split('. ');
+    const hasMultiple = parts.length > 1;
+    return {
+      main: hasMultiple ? parts.slice(0, -1).join('. ') + '.' : note,
+      note: hasMultiple ? parts[parts.length - 1] : ''
+    };
+  }
+
   function updateMediaViewer(mediaKey) {
     indMediaKey = MEDIA_GALLERY[mediaKey] ? mediaKey : 'wall-10';
     const item = MEDIA_GALLERY[indMediaKey];
     const imgEl = document.getElementById('indViewerImg');
     const eyeEl = document.getElementById('indViewerEyebrow');
     const titleEl = document.getElementById('indViewerTitle');
+    const detailEl = document.getElementById('indViewerDetail');
     const noteEl = document.getElementById('indViewerNote');
+
     if (imgEl) {
       imgEl.src = item.img;
       imgEl.alt = item.title;
     }
     if (eyeEl) eyeEl.textContent = item.eyebrow;
     if (titleEl) titleEl.textContent = item.title;
-    if (noteEl) noteEl.textContent = item.note;
-    document.querySelectorAll('.ind-media-chip').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.media === indMediaKey);
+
+    const split = splitMediaNote(item.note);
+    if (detailEl) detailEl.textContent = split.main;
+    if (noteEl) {
+      if (split.note) {
+        noteEl.textContent = split.note;
+        noteEl.style.display = '';
+      } else {
+        noteEl.textContent = '';
+        noteEl.style.display = 'none';
+      }
+    }
+
+    document.querySelectorAll('.viewer-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.viewer === indMediaKey);
     });
   }
 
@@ -1288,8 +742,8 @@
       ['idle', indEstIdleW]
     ];
     pairs.forEach(([key, val]) => {
-      const rangeEl = document.querySelector(`.ind-est-range[data-est="${key}"]`);
-      const numEl = document.querySelector(`.ind-est-num[data-est="${key}"]`);
+      const rangeEl = document.querySelector(`.est-range[data-est="${key}"]`);
+      const numEl = document.querySelector(`.est-num[data-est="${key}"]`);
       if (rangeEl) rangeEl.value = val;
       if (numEl) numEl.value = val;
     });
@@ -1321,19 +775,50 @@
 
   function buildEstimatorSummary() {
     return [
-      `Estimación de referencia (supuestos no medidos): carga ${indEstLoadW} W, ${indEstHours} h/día, solar ${indEstPvWp} Wp (${indEstPsh} h sol), arranque ${indEstSurgeW} W.`,
-      `Parámetros: reserva ${indEstReservePct}%, eficiencia ${indEstEffPct}%, autoconsumo ${indEstIdleW} W DC. Sujeto a validación de BMS, corriente, transfer switch y visita en Tijuana.`
+      `Estimacion de referencia Industrial (supuestos no medidos): carga ${indEstLoadW} W, ${indEstHours} h/dia, solar ${indEstPvWp} Wp (${indEstPsh} h sol), arranque ${indEstSurgeW} W.`,
+      `Parametros: reserva ${indEstReservePct}%, eficiencia ${indEstEffPct}%, autoconsumo ${indEstIdleW} W DC. Sujeto a validacion de BMS, corriente, transfer switch y visita en Tijuana.`
     ].join(' ');
   }
 
+  function renderIndustrialKitsGrid() {
+    return IND_KITS.map((kit, idx) => {
+      const actionHtml = kit.rawPrice !== null
+        ? `<button type="button" class="btn-primary add-kit-sku" data-kit-index="${idx}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+        : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`;
+      return `
+        <div class="hw-item">
+          <div class="hw-media">
+            <img src="${kit.image}" alt="${kit.alt}" loading="lazy">
+          </div>
+          <div class="hw-body">
+            <div class="hw-card-head">
+              <i class="fa-solid ${kit.icon}"></i>
+              <span>${kit.tag}</span>
+            </div>
+            <h3>${kit.title}</h3>
+            <div class="kit-price">${kit.price}</div>
+            <ul class="hw-specs hw-specs-light">
+              ${kit.specs.map((s) => `<li class="hw-spec-light">${s}</li>`).join('')}
+            </ul>
+            <div class="cat-note">
+              ${actionHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+
   registerPage('bess-industrial', {
     render() {
-      injectBessIndStyles();
+      const initialMedia = MEDIA_GALLERY['wall-10'];
+      const initialMediaSplit = splitMediaNote(initialMedia.note);
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
             src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80"
-            alt="Planta y nave industrial en operación continua"
+            alt="Planta y nave industrial en operacion continua con respaldo energetico"
             class="bess-sub-hero-img"
           >
           <div class="bess-sub-hero-overlay bess-overlay-light"></div>
@@ -1341,12 +826,12 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">BESS Industrial: controlar el costo, proteger la continuidad</h1>
+                <h1 class="hero-title">BESS Industrial: escalar hacia el 100% de autonomia y controlar el costo</h1>
                 <p class="hero-subtitle">
-                  Almacenamiento trifásico y escalable en Tijuana y Playas de Tijuana para plantas, motores, bombas, compresores y subtableros en tarifa GDMTH: carga económica, respaldo local, evaluación previa en sitio y respaldo de SOLARKPOWERBANK.MANUS.SPACE, POWERED BY GRUPO 6 CONSTRUCTORA (constructorag6.com) y ConstruyeBC (construyebc.replit.app).
+                  Los bancos de energia y sistemas de respaldo son el presente y el futuro de la operacion industrial en Tijuana y Baja California: escalables hasta el 100% de autonomia y disenados a la medida de cada planta con SOLARK x Grupo 6.
                 </p>
                 <div class="hero-cta-row">
-                  <button type="button" class="btn-primary add-ind-sku">
+                  <button type="button" class="btn-primary add-sku">
                     <i class="fa-solid fa-cart-plus"></i>
                     <span>Agregar BESS 300 kW</span>
                   </button>
@@ -1360,21 +845,23 @@
           </div>
         </section>
 
-        <section class="ind-band ind-band-void">
+        <section class="band band-void">
           <div class="container">
-            <div class="ind-head">
-              <span class="ind-kicker">Operación del banco BESS</span>
-              <h2 class="ind-title">Carga, descarga y modo espera en planta</h2>
-              <p class="ind-lead">
-                Todo proyecto exige medición de consumos, validación de compatibilidad y cálculo específico: visualiza cómo el banco carga en ventanas de 3 a 5 horas sin prometer tiempos universales, entrega corriente regulada ante picos o cortes de red y vigila la red local.
-              </p>
+            <div class="head is-split">
+              <div>
+                <span class="kicker">Vision industrial · Presente y futuro</span>
+                <h2 class="title">Operacion escalable disenada a la medida de tu planta</h2>
+                <p class="lead">
+                  Cada sistema se dimensiona segun las cargas reales y criticas de tu nave, cuarto de servicio o patio tecnico, escalando por etapas hasta el 100% de autonomia sin depender de paquetes genericos.
+                </p>
+              </div>
             </div>
 
-            <div class="ind-op-stage">
-              <div class="ind-canvas-wrap">
-                <canvas id="indCycleCanvas" class="ind-op-canvas"></canvas>
+            <div class="op-stage">
+              <div class="canvas-wrap">
+                <canvas id="indCycleCanvas" class="op-canvas"></canvas>
               </div>
-              <div class="ind-op-controls">
+              <div class="op-controls">
                 <div>
                   <div class="com-op-group" role="group" aria-label="Estado operativo del BESS">
                     <button type="button" class="com-op-btn active" data-op="charging">CARGA</button>
@@ -1383,59 +870,118 @@
                   </div>
                 </div>
                 <div>
-                  <div class="ind-op-status" id="indOpModeTitle">Carga en horario económico</div>
+                  <div class="op-status" id="indOpModeTitle">Carga en horario economico</div>
                   <p class="bess-note" id="indOpModeDesc" style="margin-top: 0.5rem;">
-                    El banco BESS se carga en ventanas de 3 a 5 horas desde la red o energía solar disponible, elevando el estado de carga de las celdas.
+                    El banco BESS se carga en ventanas de 3 a 5 horas desde la red o energia solar disponible, elevando el estado de carga de las celdas.
                   </p>
                 </div>
+              </div>
+            </div>
+
+            <div class="cycle-track" style="margin-top: 1.75rem;">
+              <div class="cycle-step">
+                <div class="cycle-marker">
+                  <span class="cycle-num">01</span>
+                  <i class="fa-solid fa-bolt"></i>
+                  <span class="cycle-phase">Presente operativo</span>
+                </div>
+                <h3>Respaldo inmediato y control de punta</h3>
+                <p>Absorbe picos de demanda, protege lineas y motores ante variaciones o cortes y reduce cargos en GDMTH desde el primer dia.</p>
+                <div class="cycle-stat">
+                  <span>ms</span>
+                  <small>transfer switch y soporte continuo</small>
+                </div>
+              </div>
+
+              <div class="cycle-step">
+                <div class="cycle-marker">
+                  <span class="cycle-num">02</span>
+                  <i class="fa-solid fa-layer-group"></i>
+                  <span class="cycle-phase">Crecimiento modular</span>
+                </div>
+                <h3>Dimensionamiento a la medida real</h3>
+                <p>Se adapta a horarios de turno, arranques de compresores o bombas y disponibilidad de espacio en area tecnica o patio industrial.</p>
+                <div class="cycle-stat">
+                  <span>100%</span>
+                  <small>enfoque en cargas criticas reales</small>
+                </div>
+              </div>
+
+              <div class="cycle-step">
+                <div class="cycle-marker">
+                  <span class="cycle-num">03</span>
+                  <i class="fa-solid fa-arrows-up-to-line"></i>
+                  <span class="cycle-phase">Futuro escalable</span>
+                </div>
+                <h3>Ruta escalable hasta 100% autonomia</h3>
+                <p>Expande potencia y capacidad energetica conforme crece la planta o se integra generacion solar, manteniendo arquitectura limpia y confiable.</p>
+                <div class="cycle-stat">
+                  <span>3–5h</span>
+                  <small>ventanas de carga de referencia</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-013">
+              <div class="flow-card">
+                <strong>1 · Medicion y diagnostico</strong>
+                <p>Revision de recibos CFE, perfil de carga y condiciones electricas reales antes de definir potencia y capacidad.</p>
+              </div>
+              <div class="flow-card">
+                <strong>2 · Arquitectura a la medida</strong>
+                <p>Seleccion de inversores, bancos LFP blancos y protecciones acorde a lo que tu planta necesita hoy, no a un paquete cerrado.</p>
+              </div>
+              <div class="flow-card">
+                <strong>3 · Escalamiento progresivo</strong>
+                <p>Crecimiento modular hacia mayor respaldo y autonomia integral acompasado con la operacion y el presupuesto de la empresa.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="ind-band ind-band-light">
+        <section class="band band-light">
           <div class="container">
-            <div class="ind-head is-split">
+            <div class="head is-split">
               <div>
-                <span class="ind-kicker">Contexto operativo y financiero</span>
-                <h2 class="ind-title">Red aislada en Baja California y caso nave 10,000 m²</h2>
-                <p class="ind-lead">
-                  Baja California operó como sistema independiente con enlace a Estados Unidos y su primera línea hacia el resto del sistema nacional iniciando operación en 2026; un BESS propio absorbe variaciones y recorta cargos en GDMTH.
+                <span class="kicker">Contexto operativo y financiero</span>
+                <h2 class="title">Red aislada en Baja California y caso nave 10,000 m2</h2>
+                <p class="lead">
+                  Baja California opero como sistema independiente con enlace a Estados Unidos y su primera linea hacia el resto del sistema nacional iniciando operacion en 2026; un BESS propio absorbe variaciones y recorta cargos en GDMTH.
                 </p>
               </div>
             </div>
 
-            <div class="ind-photo-banner">
-              <div class="ind-photo-box">
+            <div class="photo-banner">
+              <div class="photo-box">
                 <img
                   src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80"
-                  alt="Infraestructura industrial y logística en corredor manufacturero"
+                  alt="Instalacion limpia en area tecnica y patio industrial de nave manufacturera"
                 >
-                <div class="ind-photo-label">
-                  <strong>Corredor Pacífico · Otay · Natura</strong>
-                  <span>Naves 8,000–18,400 m²</span>
+                <div class="photo-label">
+                  <strong>Corredor Pacifico · Otay · Natura</strong>
+                  <span>Area tecnica y patio · 8,000–18,400 m2</span>
                 </div>
               </div>
-              <div class="ind-photo-box">
+              <div class="photo-box">
                 <img
                   src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80"
-                  alt="Operación continua de maquinaria y líneas industriales"
+                  alt="Operacion continua de maquinaria y lineas industriales con respaldo"
                 >
-                <div class="ind-photo-label">
+                <div class="photo-label">
                   <strong>Arbitraje + Peak Shaving</strong>
                   <span>≈ $70k–$75k MXN/mes ref.</span>
                 </div>
               </div>
             </div>
 
-            <div class="ind-grid-2">
-              <div class="ind-card-teal">
+            <div class="grid-2">
+              <div class="card-teal">
                 <div class="bess-panel-header">
                   <h3 class="card-title-md">Costo oculto por perfil industrial</h3>
                   <span class="bess-tag-teal">Red BC · GDMTH</span>
                 </div>
                 <p class="bess-note">
-                  Un banco BESS dimensionado para planta respalda carga industrial, incluidas líneas de producción, carga en ventanas de 3 a 5 horas (con recarga desde red limitada por corrientes del banco, inversor y circuito, sin traslados automáticos de otra tecnología) y entra en milisegundos vía transfer switch; en refrigeración sanitaria o de conservación crítica no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.
+                  Un banco BESS dimensionado para planta respalda carga industrial, incluidas lineas de produccion, carga en ventanas de 3 a 5 horas (con recarga desde red limitada por corrientes del banco, inversor y circuito, sin traslados automaticos de otra tecnologia) y entra en milisegundos via transfer switch; en refrigeracion sanitaria o de conservacion critica no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.
                 </p>
                 <table class="bess-table">
                   <thead>
@@ -1447,35 +993,35 @@
                   <tbody>
                     <tr>
                       <td>Propietarios de parques</td>
-                      <td>Consumo en punta eleva factura consolidada más rápido que la renta</td>
+                      <td>Consumo en punta eleva factura consolidada mas rapido que la renta</td>
                     </tr>
                     <tr>
                       <td>Arrendadores de naves</td>
-                      <td>Caídas de tensión y paros generan riesgo reputacional y contractual</td>
+                      <td>Caidas de tension y paros generan riesgo reputacional y contractual</td>
                     </tr>
                     <tr>
                       <td>Maquiladoras</td>
-                      <td>Cargos por demanda contratada, factor de potencia y energía de punta</td>
+                      <td>Cargos por demanda contratada, factor de potencia y energia de punta</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
-              <div class="ind-card-gold">
+              <div class="card-gold">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Caso ilustrativo: nave de 10,000 m²</h3>
-                  <span class="bess-tag-gold">Modelo paramétrico</span>
+                  <h3 class="card-title-md">Caso ilustrativo: nave de 10,000 m2</h3>
+                  <span class="bess-tag-gold">Modelo parametrico</span>
                 </div>
                 <table class="bess-table">
                   <thead>
                     <tr>
-                      <th>Parámetro / Concepto</th>
+                      <th>Parametro / Concepto</th>
                       <th class="num">Referencia</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Demanda contratada / operación</td>
+                      <td>Demanda contratada / operacion</td>
                       <td class="num">900–1,100 kVA / 500–650 kW</td>
                     </tr>
                     <tr>
@@ -1487,104 +1033,173 @@
                       <td class="num">$210,000 USD / ≈ $3,885,000 MXN</td>
                     </tr>
                     <tr>
-                      <td>Arbitraje + Peak Shaving + Distribución</td>
+                      <td>Arbitraje + Peak Shaving + Distribucion</td>
                       <td class="num">≈ $70,000–$75,000 MXN/mes</td>
                     </tr>
                     <tr class="highlight-row">
                       <td>Payback simple estimado</td>
-                      <td class="num">≈ 54 meses (≈ 4.5 años)</td>
+                      <td class="num">≈ 54 meses (≈ 4.5 anos)</td>
                     </tr>
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  Esquemas: compra directa (CAPEX), PPA (financiado e instalado, sin inversión inicial) o financiamiento directo con fianza (70% anticipo). En verano aplica Punta (14:00–18:00) y en invierno la operación se ajusta al perfil estacional de la red local.
+                  Esquemas: compra directa (CAPEX), PPA (financiado e instalado, sin inversion inicial) o financiamiento directo con fianza (70% anticipo). En verano aplica Punta (14:00–18:00) y en invierno la operacion se ajusta al perfil estacional de la red local.
                 </p>
               </div>
             </div>
 
-            <div class="ind-matrix-3" style="margin-top: 1.5rem;">
-              <div class="ind-matrix-cell">
-                <span class="ind-kicker">Potencia · Etapas · MPPT</span>
-                <div class="ind-matrix-metric">kW ≠ kWh · Escalamiento</div>
-                <ul class="ind-matrix-list">
-                  <li>Los kW definen potencia continua y picos de arranque de motores, bombas o compresores; la entrega real depende de corriente de batería, BMS, fase, temperatura, pérdidas y autoconsumo (~75 W DC ref. SPE US).</li>
-                  <li>Al escalar por etapas (01 6 kWh, 02 10 kWh, 03 16 kWh por cotizar y validar), sumar batería agrega energía (kWh), no kW del inversor; en esquema con doble MPPT (ref. SPE 6000 US), PV recomendado de 9 kWp no implica paneles incluidos, sin inyección a CFE por cuenta propia y seguimiento remoto sujeto a conectividad/internet.</li>
+            <div class="matrix-3" style="margin-top: 1.5rem;">
+              <div class="matrix-cell">
+                <span class="kicker">Potencia · Etapas · MPPT</span>
+                <div class="matrix-metric">kW != kWh · Escalamiento</div>
+                <ul class="matrix-list">
+                  <li>Los kW definen potencia continua y picos de arranque de motores, bombas o compresores; la entrega real depende de corriente de bateria, BMS, fase, temperatura, perdidas y autoconsumo (~75 W DC ref. SPE US).</li>
+                  <li>Al escalar por etapas (01 6 kWh, 02 10 kWh, 03 16 kWh por cotizar y validar), sumar bateria agrega energia (kWh), no kW del inversor; en esquema con doble MPPT (ref. SPE 6000 US), PV recomendado de 9 kWp no implica paneles incluidos, sin inyeccion a CFE por cuenta propia y seguimiento remoto sujeto a conectividad/internet.</li>
                 </ul>
               </div>
 
-              <div class="ind-matrix-cell">
-                <span class="ind-kicker">Operación solar + isla</span>
-                <div class="ind-matrix-metric">Aislamiento y circuitos críticos</div>
-                <ul class="ind-matrix-list">
-                  <li>El EMS decide cada 15 minutos entre autoconsumo, carga de batería o exportación de excedentes según el contrato vigente, sin depender de promesas de electricidad gratuita.</li>
-                  <li>Durante un corte de CFE, la transferencia debe aislar de la red para alimentar solo circuitos críticos definidos; con sol y equipo preparado para isla, los paneles apoyan cargas y recargan el banco.</li>
+              <div class="matrix-cell">
+                <span class="kicker">Operacion solar + isla</span>
+                <div class="matrix-metric">Aislamiento y circuitos criticos</div>
+                <ul class="matrix-list">
+                  <li>El EMS decide cada 15 minutos entre autoconsumo, carga de bateria o exportacion de excedentes segun el contrato vigente, sin depender de promesas de electricidad gratuita.</li>
+                  <li>Durante un corte de CFE, la transferencia debe aislar de la red para alimentar solo circuitos criticos definidos; con sol y equipo preparado para isla, los paneles apoyan cargas y recargan el banco.</li>
                 </ul>
               </div>
 
-              <div class="ind-matrix-cell">
-                <span class="ind-kicker ind-kicker-gold">Revisión en sitio</span>
-                <div class="ind-matrix-metric">01 Distancia · 02 Circuitos · 03 Conexión · 04 Solar</div>
-                <ul class="ind-matrix-list">
-                  <li>Acometida 127 V y/o 220 V (frente a 120/240 V ref. US), fases, fabricante y familia de breakers, conductores, neutro, puesta a tierra continua y selector o bypass manual I–0–II (aislamiento o mantenimiento, no ATS automático por sí solo) con subtablero de cargas críticas, sin fuentes en paralelo ni puentes entre fuentes.</li>
-                  <li>La visita verifica 01 Distancia, 02 Circuitos (qué entra, qué arranca junto y qué queda fuera), 03 Conexión y 04 Solar (paneles, estructura, orientación, cableado y sombras) antes de cotizar por separado.</li>
+              <div class="matrix-cell">
+                <span class="kicker kicker-gold">Revision en sitio</span>
+                <div class="matrix-metric">01 Distancia · 02 Circuitos · 03 Conexion · 04 Solar</div>
+                <ul class="matrix-list">
+                  <li>Acometida 127 V y/o 220 V (frente a 120/240 V ref. US), fases, fabricante y familia de breakers, conductores, neutro, puesta a tierra continua y selector o bypass manual I–0–II (aislamiento o mantenimiento, no ATS automatico por si solo) con subtablero de cargas criticas, sin fuentes en paralelo ni puentes entre fuentes.</li>
+                  <li>La visita verifica 01 Distancia, 02 Circuitos (que entra, que arranca junto y que queda fuera), 03 Conexion y 04 Solar (paneles, estructura, orientacion, cableado y sombras) antes de cotizar por separado.</li>
                 </ul>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="ind-band ind-band-elevated">
+        <section class="band band-elevated">
           <div class="container">
-            <div class="ind-head">
-              <span class="ind-kicker ind-kicker-gold">Arquitectura trifásica C&amp;I</span>
-              <h2 class="ind-title">Growatt WIT Serie HU y bancos Dyness</h2>
-              <p class="ind-lead">
-                Plataforma escalable desde gabinetes All-in-One hasta contenedores multi-MW con química LFP, monitoreo remoto sujeto a conectividad y gestión inteligente de energía.
+            <div class="head is-split">
+              <div>
+                <span class="kicker kicker-gold">Perfil horario de 24 horas</span>
+                <h2 class="title">Ventanas de carga y descarga en planta</h2>
+                <p class="lead">
+                  Alterna entre verano e invierno para observar como se distribuyen las horas base, intermedias y de punta en el perfil operativo.
+                </p>
+              </div>
+              <div class="season-toggle" role="group" aria-label="Temporada operativa">
+                <button type="button" class="season-btn active" data-season="summer">Verano</button>
+                <button type="button" class="season-btn" data-season="winter">Invierno</button>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <p class="chart-note">
+                Referencia visual de perfil horario de 24 horas. La estrategia final se ajusta a la medicion de 15 minutos, demanda maxima y condiciones de red de cada planta.
+              </p>
+              <div class="chart-legend">
+                <span><i class="is-base"></i>Base / carga</span>
+                <span><i class="is-mid"></i>Intermedio</span>
+                <span><i class="is-punta"></i>Punta / descarga</span>
+              </div>
+              <div class="chart-wrapper">
+                <div class="reloj-track" id="indSeasonTrack"></div>
+              </div>
+              <div class="chart-actions">
+                <div><strong>C</strong> Carga en ventana economica</div>
+                <div><strong>D</strong> Descarga / peak shaving</div>
+                <div><strong>-</strong> Operacion y vigilancia</div>
+              </div>
+            </div>
+
+            <div class="calc-dashboard" style="margin-top: 2rem;">
+              <div class="calc-hero">
+                <span class="calc-label">Ahorro mensual estimado · Referencia</span>
+                <div class="calc-number-row">
+                  <span class="calc-currency">$</span>
+                  <span class="calc-number" id="indCalcSavings">72,500</span>
+                  <span class="calc-per">MXN / mes</span>
+                </div>
+                <div class="calc-annual" id="indCalcAnnual">Proyeccion anual referencial: $870,000 MXN</div>
+                <div class="calc-kwh" id="indCalcKwh">Perfil estimado: 180,000 kWh/mes en planta</div>
+              </div>
+
+              <div class="calc-control">
+                <div class="calc-control-head">
+                  <span>Escala de potencia industrial</span>
+                  <span class="calc-tag" id="indCalcTag">300 kW</span>
+                </div>
+                <div class="tier-buttons" role="group" aria-label="Escala de potencia">
+                  <button type="button" class="tier-btn" data-tier="0">150 kW</button>
+                  <button type="button" class="tier-btn active" data-tier="1">300 kW</button>
+                  <button type="button" class="tier-btn" data-tier="2">600 kW</button>
+                  <button type="button" class="tier-btn" data-tier="3">1,000+ kW</button>
+                </div>
+                <div class="tier-meter">
+                  <div class="tier-meter-fill" id="indTierMeterFill" style="width: 50%;"></div>
+                </div>
+                <p class="calc-readout" id="indCalcNote">
+                  <i class="fa-solid fa-circle-info"></i>Referencia base nave 10,000 m2 con arbitraje y peak shaving.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-teal">
+          <div class="container">
+            <div class="head">
+              <span class="kicker">Arquitectura trifasica C&amp;I</span>
+              <h2 class="title">Growatt WIT Serie HU y bancos Dyness</h2>
+              <p class="lead">
+                Plataforma escalable desde gabinetes All-in-One hasta contenedores multi-MW con quimica LFP, monitoreo remoto sujeto a conectividad y gestion inteligente de energia.
               </p>
             </div>
 
-            <div class="ind-hw-grid">
-              <div class="ind-hw-item">
-                <div class="ind-hw-media">
+            <div class="hw-grid">
+              <div class="hw-item">
+                <div class="hw-media">
                   <img
                     src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
-                    alt="Electrónica de potencia y conversión trifásica"
+                    alt="Electronica de potencia y conversion trifasica"
                   >
                 </div>
-                <div class="ind-hw-body">
-                  <span class="bess-tag-teal">PCS Trifásico</span>
+                <div class="hw-body">
+                  <span class="bess-tag-teal">PCS Trifasico</span>
                   <h3>Growatt WIT Serie HU</h3>
                   <p class="bess-note">
-                    50, 63, 75 y 100 kW, paralelo hasta 300 kW, carga desbalanceada trifásica 100%, UPS, arranque en negro, hasta 98.2% eficiencia e IP66.
+                    50, 63, 75 y 100 kW, paralelo hasta 300 kW, carga desbalanceada trifasica 100%, UPS, arranque en negro, hasta 98.2% eficiencia e IP66.
                   </p>
                 </div>
               </div>
 
-              <div class="ind-hw-item">
-                <div class="ind-hw-media">
+              <div class="hw-item">
+                <div class="hw-media">
                   <img
                     src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80"
-                    alt="Gabinetes modulares de almacenamiento energético LFP"
+                    alt="Gabinetes modulares de almacenamiento energetico LFP"
                   >
                 </div>
-                <div class="ind-hw-body">
-                  <span class="bess-tag-gold">Gabinetes All-in-One</span>
+                <div class="hw-body">
+                  <span class="bess-tag-teal">Gabinetes All-in-One</span>
                   <h3>Dyness DH200F / DH200Y</h3>
                   <p class="bess-note">
-                    DH200F: 100 kW / 215 kWh (aire). DH200Y: 100 kW / 232 kWh (líquido, hasta 10 gabinetes / 2.3 MWh). Trifásica 400 V AC, LFP.
+                    DH200F: 100 kW / 215 kWh (aire). DH200Y: 100 kW / 232 kWh (liquido, hasta 10 gabinetes / 2.3 MWh). Trifasica 400 V AC, LFP.
                   </p>
                 </div>
               </div>
 
-              <div class="ind-hw-item">
-                <div class="ind-hw-media">
+              <div class="hw-item">
+                <div class="hw-media">
                   <img
                     src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
                     alt="Sistemas contenerizados de alta capacidad para parques y plantas"
                   >
                 </div>
-                <div class="ind-hw-body">
-                  <span class="bess-tag-gold">Contenedor</span>
+                <div class="hw-body">
+                  <span class="bess-tag-teal">Contenedor</span>
                   <h3>Dyness DH800Y</h3>
                   <p class="bess-note">
                     420 kW / 836 kWh por unidad, escalable a 4.2 MW / 16.7 MWh en contenedor de 10, 20 o 40 pies para plantas y parques de alta demanda.
@@ -1595,204 +1210,170 @@
           </div>
         </section>
 
-        <section class="ind-band ind-band-light">
+        <section class="band band-light">
           <div class="container">
-            <div class="ind-head">
-              <span class="ind-kicker">Kits con precio aprobado · Growatt + HOPE</span>
-              <h2 class="ind-title">Opciones de respaldo modular y catálogo de referencia</h2>
-              <div class="ind-catalog-strip">
-                <div class="ind-catalog-pill">
-                  <strong>Kits 01 y 02 (6 kW ref.)</strong>
-                  <span>Solo equipo en MXN; sin instalación, paneles ni materiales de conexión.</span>
-                </div>
-                <div class="ind-catalog-pill">
-                  <strong>Etapas 01–03 y HOPE</strong>
-                  <span>01 6 kWh, 02 10 kWh y 03 16 kWh por cotizar; HOPE5.0L-B1 y HOPE14.3L-A1 por validar.</span>
-                </div>
-                <div class="ind-catalog-pill">
-                  <strong>Fichas Dyness LFP</strong>
-                  <span>DL5.0F (5.12 kWh / 4.864 kWh DC, 51.2 V, CAN/RS485, IP20) y PowerBrick SC (16.08 / 16.076 kWh, 15.272 kWh DC, 51.2 V, LCD).</span>
-                </div>
-              </div>
+            <div class="head">
+              <span class="kicker">Kits industriales · Growatt + HOPE / Dyness</span>
+              <h2 class="title">Siete configuraciones. Un dimensionamiento a tu medida.</h2>
+              <p class="lead">
+                Apariencia blanca real confirmada de los equipos base (Growatt SPE 6000 US + HOPE / Dyness) en entornos industriales, escalables hasta el 100% de autonomia y disenados a la medida de cada planta. Fuentes reales: rocksolar.io, growattportable.com, self2solar.com, igrowattinverter.com y passolar.co; homologando y superando referencias de Eco-Worthy, Growatt, Dyness y Victron.
+              </p>
             </div>
 
-            <div class="ind-grid-2">
-              <div class="ind-card-teal">
-                <div class="bess-panel-header">
-                  <h3 class="card-title-md">KIT 01 · Opción de pared</h3>
-                  <span class="bess-tag-teal">≈ 10 kWh ref.</span>
-                </div>
-                <div class="ind-kit-price">$72,430.40 MXN</div>
-                <p class="bess-note">
-                  Growatt SPE 6000 US (6 kW · conjunto por validar; PV recomendado 9 kWp no incluido; MPPT doble) + 2 × HOPE5.0L-B1 + 2 kits de montaje (≈ 10 kWh nominales / 9.98–10.24 kWh según revisión; 10.0 kWh útiles DC en ficha 5.12 kWh/unidad).
-                </p>
-                <button type="button" class="btn-primary add-kit-sku" data-kit-index="0">
-                  <i class="fa-solid fa-cart-plus"></i>
-                  <span>Agregar Kit 01</span>
-                </button>
-              </div>
-
-              <div class="ind-card-gold">
-                <div class="bess-panel-header">
-                  <h3 class="card-title-md">KIT 02 · Opción de piso</h3>
-                  <span class="bess-tag-gold">14.3 kWh ref.</span>
-                </div>
-                <div class="ind-kit-price">$93,525.09 MXN</div>
-                <p class="bess-note">
-                  Growatt SPE 6000 US (6 kW · conjunto por validar) + HOPE14.3L-A1 + kit de ruedas del anuncio (14.3 kWh nominales / 13.3 kWh útiles DC antes de pérdidas AC; edición exacta y accesorios por aprobar).
-                </p>
-                <button type="button" class="btn-primary add-kit-sku" data-kit-index="1">
-                  <i class="fa-solid fa-cart-plus"></i>
-                  <span>Agregar Kit 02</span>
-                </button>
-              </div>
+            <div class="hw-grid">
+              ${renderIndustrialKitsGrid()}
             </div>
 
-            <div class="ind-card-neutral" style="margin-top: 1.5rem;">
+
+            <div class="compare-card" style="margin-top: 1.5rem;">
               <div class="bess-panel-header">
-                <h3 class="card-title-md">Visor de fichas, kits y volantes QR</h3>
-                <span class="bess-tag-gold">Catálogo y campo</span>
-              </div>
-              <div class="ind-media-strip" role="group" aria-label="Ficha o kit en visor">
-                <button type="button" class="ind-media-chip active" data-media="wall-10">Kit 01 Pared</button>
-                <button type="button" class="ind-media-chip" data-media="floor-14">Kit 02 Piso</button>
-                <button type="button" class="ind-media-chip" data-media="dl5-5kwh">Dyness DL5.0F</button>
-                <button type="button" class="ind-media-chip" data-media="brick-16kwh">PowerBrick SC</button>
-                <button type="button" class="ind-media-chip" data-media="flyer-qr">Volantes QR</button>
-              </div>
-              <div class="ind-viewer-box">
-                <div class="ind-viewer-frame">
-                  <img id="indViewerImg" src="" alt="">
+                <h3 class="card-title-md">Visor de fichas, kits y ubicaciones</h3>
+                <div class="mode-toggle" role="group" aria-label="Seleccionar ficha o kit">
+                  <button type="button" class="mode-btn viewer-btn active" data-viewer="wall-10">Kit 01 Pared</button>
+                  <button type="button" class="mode-btn viewer-btn" data-viewer="floor-14">Kit 02 Piso</button>
+                  <button type="button" class="mode-btn viewer-btn" data-viewer="dl5-5kwh">Dyness DL5.0F</button>
+                  <button type="button" class="mode-btn viewer-btn" data-viewer="brick-16kwh">PowerBrick SC</button>
+                  <button type="button" class="mode-btn viewer-btn" data-viewer="plant-bay">Area Tecnica</button>
                 </div>
-                <div class="ind-role-panel">
-                  <span class="bess-tag-teal" id="indViewerEyebrow"></span>
-                  <h3 class="card-title-md" id="indViewerTitle"></h3>
-                  <p class="bess-note" id="indViewerNote"></p>
+              </div>
+              <div class="viewer-box">
+                <div class="viewer-frame">
+                  <img
+                    id="indViewerImg"
+                    src="${initialMedia.img}"
+                    alt="${initialMedia.title}"
+                  >
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; justify-content: center; min-width: 0;">
+                  <span class="kicker" id="indViewerEyebrow" style="margin-bottom: 0;">${initialMedia.eyebrow}</span>
+                  <h3 class="card-title-md" id="indViewerTitle" style="margin: 0;">${initialMedia.title}</h3>
+                  <p class="lead" id="indViewerDetail" style="margin: 0;">${initialMediaSplit.main}</p>
+                  <p class="bess-note" id="indViewerNote" style="border-top: 1px solid var(--border); padding-top: 0.7rem; margin: 0; ${initialMediaSplit.note ? '' : 'display: none;'}">${initialMediaSplit.note}</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="ind-band ind-band-elevated">
+        <section class="band band-elevated">
           <div class="container">
-            <div class="ind-head">
-              <span class="ind-kicker ind-kicker-gold">Estimador educativo · No es autonomía confirmada</span>
-              <h2 class="ind-title">Simula horas orientativas y supuestos de modelado</h2>
-              <p class="ind-lead">
-                Cálculo local educativo sobre 10 kWh útiles DC de referencia (no medido en sitio): ajusta carga, horas, campo solar, picos de arranque y supuestos editables antes de medir en planta.
+            <div class="head">
+              <span class="kicker kicker-gold">Estimador educativo · No es autonomia confirmada</span>
+              <h2 class="title">Simula horas orientativas y supuestos de modelado</h2>
+              <p class="lead">
+                Calculo local educativo sobre 10 kWh utiles DC de referencia (no medido en sitio): ajusta carga, horas, campo solar, picos de arranque y supuestos editables antes de medir en planta.
               </p>
             </div>
 
-            <div class="ind-est-grid">
-              <div class="ind-card-neutral">
+            <div class="est-grid">
+              <div class="card-neutral">
                 <div class="bess-panel-header">
                   <h3 class="card-title-md">Perfiles y variables de carga</h3>
                   <span class="bess-tag-teal">Supuestos editables</span>
                 </div>
                 <div class="com-op-group" role="group" aria-label="Perfil de carga">
-                  <button type="button" class="com-op-btn ind-preset-btn active" data-preset="cedis">Cargas críticas</button>
-                  <button type="button" class="com-op-btn ind-preset-btn" data-preset="cold">Refrigeración / PV</button>
-                  <button type="button" class="com-op-btn ind-preset-btn" data-preset="comms">Control / Red</button>
+                  <button type="button" class="com-op-btn preset-btn active" data-preset="cedis">Cargas criticas</button>
+                  <button type="button" class="com-op-btn preset-btn" data-preset="cold">Refrigeracion / PV</button>
+                  <button type="button" class="com-op-btn preset-btn" data-preset="comms">Control / Red</button>
                 </div>
 
-                <div class="ind-slider-row">
-                  <div class="ind-slider-top">
+                <div class="slider-row">
+                  <div class="slider-top">
                     <label for="indLoadRange">Carga promedio (W)</label>
                     <span>50 W – 12,000 W</span>
                   </div>
-                  <div class="ind-slider-inputs">
-                    <input id="indLoadRange" type="range" min="50" max="12000" step="50" class="ind-est-range" data-est="load">
-                    <input type="number" min="50" max="12000" step="50" class="ind-num-input ind-est-num" data-est="load">
+                  <div class="slider-inputs">
+                    <input id="indLoadRange" type="range" min="50" max="12000" step="50" class="est-range" data-est="load">
+                    <input type="number" min="50" max="12000" step="50" class="num-input est-num" data-est="load">
                   </div>
                 </div>
 
-                <div class="ind-slider-row">
-                  <div class="ind-slider-top">
-                    <label for="indHoursRange">Horas de uso por día (h/día)</label>
+                <div class="slider-row">
+                  <div class="slider-top">
+                    <label for="indHoursRange">Horas de uso por dia (h/dia)</label>
                     <span>1 h – 24 h</span>
                   </div>
-                  <div class="ind-slider-inputs">
-                    <input id="indHoursRange" type="range" min="1" max="24" step="1" class="ind-est-range" data-est="hours">
-                    <input type="number" min="1" max="24" step="1" class="ind-num-input ind-est-num" data-est="hours">
+                  <div class="slider-inputs">
+                    <input id="indHoursRange" type="range" min="1" max="24" step="1" class="est-range" data-est="hours">
+                    <input type="number" min="1" max="24" step="1" class="num-input est-num" data-est="hours">
                   </div>
                 </div>
 
-                <div class="ind-slider-row">
-                  <div class="ind-slider-top">
+                <div class="slider-row">
+                  <div class="slider-top">
                     <label for="indPvRange">Paneles conectados (Wp)</label>
                     <span>0 W – 18,000 Wp</span>
                   </div>
-                  <div class="ind-slider-inputs">
-                    <input id="indPvRange" type="range" min="0" max="18000" step="250" class="ind-est-range" data-est="pv">
-                    <input type="number" min="0" max="18000" step="250" class="ind-num-input ind-est-num" data-est="pv">
+                  <div class="slider-inputs">
+                    <input id="indPvRange" type="range" min="0" max="18000" step="250" class="est-range" data-est="pv">
+                    <input type="number" min="0" max="18000" step="250" class="num-input est-num" data-est="pv">
                   </div>
                 </div>
 
-                <div class="ind-slider-row">
-                  <div class="ind-slider-top">
-                    <label for="indPshRange">Horas solares pico al día (h)</label>
+                <div class="slider-row">
+                  <div class="slider-top">
+                    <label for="indPshRange">Horas solares pico al dia (h)</label>
                     <span>1 h – 8 h</span>
                   </div>
-                  <div class="ind-slider-inputs">
-                    <input id="indPshRange" type="range" min="1" max="8" step="0.5" class="ind-est-range" data-est="psh">
-                    <input type="number" min="1" max="8" step="0.5" class="ind-num-input ind-est-num" data-est="psh">
+                  <div class="slider-inputs">
+                    <input id="indPshRange" type="range" min="1" max="8" step="0.5" class="est-range" data-est="psh">
+                    <input type="number" min="1" max="8" step="0.5" class="num-input est-num" data-est="psh">
                   </div>
                 </div>
 
-                <div class="ind-slider-row">
-                  <div class="ind-slider-top">
+                <div class="slider-row">
+                  <div class="slider-top">
                     <label for="indSurgeRange">Pico de arranque estimado (W)</label>
                     <span>0 W – 20,000 W</span>
                   </div>
-                  <div class="ind-slider-inputs">
-                    <input id="indSurgeRange" type="range" min="0" max="20000" step="100" class="ind-est-range" data-est="surge">
-                    <input type="number" min="0" max="20000" step="100" class="ind-num-input ind-est-num" data-est="surge">
+                  <div class="slider-inputs">
+                    <input id="indSurgeRange" type="range" min="0" max="20000" step="100" class="est-range" data-est="surge">
+                    <input type="number" min="0" max="20000" step="100" class="num-input est-num" data-est="surge">
                   </div>
                 </div>
 
-                <div class="ind-grid-2">
-                  <div class="ind-slider-row">
+                <div class="grid-2">
+                  <div class="slider-row">
                     <label for="indResNum">Reserva adicional (%)</label>
-                    <input id="indResNum" type="number" min="0" max="60" step="1" class="ind-num-input ind-est-num" data-est="reserve">
+                    <input id="indResNum" type="number" min="0" max="60" step="1" class="num-input est-num" data-est="reserve">
                   </div>
-                  <div class="ind-slider-row">
+                  <div class="slider-row">
                     <label for="indEffNum">Eficiencia AC (%)</label>
-                    <input id="indEffNum" type="number" min="70" max="98" step="1" class="ind-num-input ind-est-num" data-est="eff">
+                    <input id="indEffNum" type="number" min="70" max="98" step="1" class="num-input est-num" data-est="eff">
                   </div>
                 </div>
 
-                <div class="ind-slider-row">
+                <div class="slider-row">
                   <label for="indIdleNum">Autoconsumo supuesto (W DC · ref. ~75 W SPE US)</label>
-                  <input id="indIdleNum" type="number" min="0" max="500" step="5" class="ind-num-input ind-est-num" data-est="idle">
+                  <input id="indIdleNum" type="number" min="0" max="500" step="5" class="num-input est-num" data-est="idle">
                 </div>
               </div>
 
-              <div class="ind-card-teal">
+              <div class="card-teal">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Batería sola · Escenario matemático</h3>
+                  <h3 class="card-title-md">Bateria sola · Escenario matematico</h3>
                   <span class="bess-tag-teal">Supuestos 100%</span>
                 </div>
-                <div class="ind-est-metrics">
-                  <div class="ind-est-kpi">
-                    <span class="bess-note">Autonomía orientativa</span>
+                <div class="est-metrics">
+                  <div class="est-kpi">
+                    <span class="bess-note">Autonomia orientativa</span>
                     <strong id="indEstHoursOut">0 h</strong>
                   </div>
-                  <div class="ind-est-kpi">
+                  <div class="est-kpi">
                     <span class="bess-note">DC tras reserva</span>
                     <strong id="indEstDcAvail">9.5 kWh</strong>
                   </div>
-                  <div class="ind-est-kpi">
+                  <div class="est-kpi">
                     <span class="bess-note">Demanda DC supuesta</span>
                     <strong id="indEstDcDemand">5075 W</strong>
                   </div>
-                  <div class="ind-est-kpi">
+                  <div class="est-kpi">
                     <span class="bess-note">Solar / uso diario</span>
                     <strong id="indEstPvOut">0 kWh/d</strong>
                   </div>
                 </div>
                 <p class="bess-note">
-                  Batería inicial y capacidad conservada supuestas al 100%; no se garantiza entrega de toda la potencia nominal ni se modelan clima horario, sombras o recarga simultánea.
+                  Bateria inicial y capacidad conservada supuestas al 100%; no se garantiza entrega de toda la potencia nominal ni se modelan clima horario, sombras o recarga simultanea.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-secondary" id="indCopySummaryBtn">
@@ -1809,31 +1390,31 @@
           </div>
         </section>
 
-        <section class="ind-band ind-band-light">
+        <section class="band band-light">
           <div class="container">
-            <div class="ind-grid-2">
-              <div class="ind-card-teal">
+            <div class="grid-2">
+              <div class="card-teal">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Aprobación ejecutiva por rol</h3>
-                  <span class="bess-tag-teal">Dirección · Planta · Finanzas</span>
+                  <h3 class="card-title-md">Aprobacion ejecutiva por rol</h3>
+                  <span class="bess-tag-teal">Direccion · Planta · Finanzas</span>
                 </div>
                 <div class="com-op-group" role="group" aria-label="Rol ejecutivo">
                   <button type="button" class="com-op-btn active" data-role="ceo">CEO</button>
                   <button type="button" class="com-op-btn" data-role="ops">Operaciones</button>
                   <button type="button" class="com-op-btn" data-role="cfo">CFO</button>
                 </div>
-                <div class="ind-role-panel" id="indRoleCard"></div>
+                <div class="role-panel" id="indRoleCard"></div>
               </div>
 
-              <div class="ind-card-neutral">
+              <div class="card-neutral">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Ruta de implementación</h3>
-                  <span class="bess-tag-teal">Grupo 6 × SolarK</span>
+                  <h3 class="card-title-md">Ruta de implementacion</h3>
+                  <span class="bess-tag-teal">Grupo 6 x SolarK</span>
                 </div>
                 <ol class="bess-step-list">
                   <li>
                     <span class="bess-step-num">01</span>
-                    <span><strong>Análisis de facturación:</strong> 12 meses de historial CFE y curva de carga de 15 minutos.</span>
+                    <span><strong>Analisis de facturacion:</strong> 12 meses de historial CFE y curva de carga de 15 minutos.</span>
                   </li>
                   <li>
                     <span class="bess-step-num">02</span>
@@ -1841,78 +1422,111 @@
                   </li>
                   <li>
                     <span class="bess-step-num">03</span>
-                    <span><strong>Propuesta económica:</strong> ROI y recuperación sobre ahorro real con condiciones de garantía en cotización y póliza. Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com.</span>
+                    <span><strong>Propuesta economica:</strong> ROI y recuperacion sobre ahorro real con condiciones de garantia en cotizacion y poliza. Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com.</span>
                   </li>
                 </ol>
               </div>
             </div>
+
+            <div class="dual-grid" style="margin-top: 1.5rem;">
+              <div class="dual-card is-primary">
+                <span class="dual-label">Hardware + Ingenieria</span>
+                <h3><i class="fa-solid fa-industry"></i>Equipo a la medida de la planta</h3>
+                <p>Configuramos bancos LFP y conversion trifasica segun las cargas reales de operacion, arranques y espacio disponible en nave o area tecnica.</p>
+              </div>
+              <div class="dual-card">
+                <span class="dual-label">Acompanamiento tecnico</span>
+                <h3><i class="fa-solid fa-shield-halved"></i>Levantamiento, puesta en marcha y soporte</h3>
+                <p>Validacion en sitio, protecciones, puesta en servicio y seguimiento respaldado por la alianza Grupo 6 x SolarK en Tijuana y Baja California.</p>
+              </div>
+            </div>
+
+            <div class="dual-benefits">
+              <div><strong><i class="fa-solid fa-sliders"></i>Dimensionamiento real</strong>Sin paquetes genericos impuestos; cada etapa responde a cargas medidas y criticidad.</div>
+              <div><strong><i class="fa-solid fa-arrows-rotate"></i>Escalamiento continuo</strong>Capacidad ampliable conforme evolucionan los turnos, maquinas o metas de autonomia.</div>
+              <div><strong><i class="fa-solid fa-file-contract"></i>Esquemas flexibles</strong>Evaluacion financiera alineada a CAPEX, PPA o financiamiento con fianza.</div>
+            </div>
+
+            <div class="sector-chips">
+              <div class="sector-chip"><strong>Manufactura</strong>Lineas continuas, prensas, inyeccion y control de calidad.</div>
+              <div class="sector-chip"><strong>Logistica y CEDIS</strong>Operacion de patios, maniobras, iluminacion y cargas criticas.</div>
+              <div class="sector-chip"><strong>Cadena de frio</strong>Soporte de compresores y respaldo de continuidad operativa.</div>
+              <div class="sector-chip"><strong>Parques industriales</strong>Estabilidad de demanda consolidada y respaldo de infraestructura.</div>
+              <div class="sector-chip"><strong>Naves en renta</strong>Valor agregado operativo y reduccion de riesgo por paros.</div>
+            </div>
           </div>
         </section>
 
-        <section class="ind-band ind-band-elevated">
+        <section class="band band-elevated">
           <div class="container">
-            <div class="ind-head">
-              <span class="ind-kicker">Siguiente paso</span>
-              <h2 class="ind-title">Inicia tu proyecto industrial</h2>
-              <p class="ind-lead">
-                Agrega una referencia BESS 300 kW o solicita un levantamiento técnico sobre tu facturación CFE, zona de Tijuana y perfil de carga; la visita y su fecha se confirman contigo.
+            <div class="head">
+              <span class="kicker">Siguiente paso</span>
+              <h2 class="title">Inicia tu proyecto industrial</h2>
+              <p class="lead">
+                Agrega una referencia BESS 300 kW o solicita un levantamiento tecnico sobre tu facturacion CFE, zona de Tijuana y perfil de carga; la visita y su fecha se confirman contigo.
               </p>
             </div>
 
-            <div class="ind-img-cta-grid">
-              <button type="button" class="ind-photo-btn add-ind-sku">
+            <div class="img-cta-grid">
+              <button type="button" class="photo-btn add-sku">
                 <img
                   src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
-                  alt="Energía solar y almacenamiento industrial"
-                  class="ind-photo-btn-img"
+                  alt="Energia solar y almacenamiento industrial"
+                  class="photo-btn-img"
                 >
-                <div class="ind-photo-btn-scrim"></div>
-                <div class="ind-photo-btn-content">
-                  <span class="ind-photo-btn-eyebrow">Referencia · ≈ $3,885,000 MXN</span>
-                  <span class="ind-photo-btn-title">Agregar BESS 300 kW</span>
-                  <span class="ind-photo-btn-desc">Configuración base de 300 kW para arbitraje horario y peak shaving.</span>
-                  <span class="ind-photo-btn-cta">
+                <div class="photo-btn-scrim"></div>
+                <div class="photo-btn-content">
+                  <span class="photo-btn-eyebrow">Referencia · ≈ $3,885,000 MXN</span>
+                  <span class="photo-btn-title">Agregar BESS 300 kW</span>
+                  <span class="photo-btn-desc">Configuracion base de 300 kW para arbitraje horario y peak shaving.</span>
+                  <span class="photo-btn-cta">
                     <i class="fa-solid fa-cart-plus"></i>
                     <span>Agregar a la lista</span>
                   </span>
                 </div>
               </button>
 
-              <a href="#cotizar" data-route="cotizar" class="ind-photo-btn">
+              <a href="#cotizar" data-route="cotizar" class="photo-btn">
                 <img
                   src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80"
-                  alt="Análisis de consumo y facturación eléctrica industrial"
-                  class="ind-photo-btn-img"
+                  alt="Analisis de consumo y facturacion electrica industrial"
+                  class="photo-btn-img"
                 >
-                <div class="ind-photo-btn-scrim"></div>
-                <div class="ind-photo-btn-content">
-                  <span class="ind-photo-btn-eyebrow">Diagnóstico CFE · 12 meses</span>
-                  <span class="ind-photo-btn-title">Enviar recibos CFE</span>
-                  <span class="ind-photo-btn-desc">Evalúa curva de 15 minutos, demanda facturable y retorno real.</span>
-                  <span class="ind-photo-btn-cta">
+                <div class="photo-btn-scrim"></div>
+                <div class="photo-btn-content">
+                  <span class="photo-btn-eyebrow">Diagnostico CFE · 12 meses</span>
+                  <span class="photo-btn-title">Enviar recibos CFE</span>
+                  <span class="photo-btn-desc">Evalua curva de 15 minutos, demanda facturable y retorno real.</span>
+                  <span class="photo-btn-cta">
                     <i class="fa-solid fa-arrow-right"></i>
-                    <span>Solicitar diagnóstico</span>
+                    <span>Solicitar diagnostico</span>
                   </span>
                 </div>
               </a>
 
-              <a href="tel:+526643623051" class="ind-photo-btn">
+              <a href="tel:+526643623051" class="photo-btn">
                 <img
                   src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
-                  alt="Alianza técnica Grupo 6 y SolarK en Tijuana"
-                  class="ind-photo-btn-img"
+                  alt="Alianza tecnica Grupo 6 y SolarK en Tijuana"
+                  class="photo-btn-img"
                 >
-                <div class="ind-photo-btn-scrim"></div>
-                <div class="ind-photo-btn-content">
-                  <span class="ind-photo-btn-eyebrow">SolarK × Grupo 6 · Tijuana</span>
-                  <span class="ind-photo-btn-title">Hablar con ingeniería</span>
-                  <span class="ind-photo-btn-desc">Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com</span>
-                  <span class="ind-photo-btn-cta">
+                <div class="photo-btn-scrim"></div>
+                <div class="photo-btn-content">
+                  <span class="photo-btn-eyebrow">SolarK x Grupo 6 · Tijuana</span>
+                  <span class="photo-btn-title">Hablar con ingenieria</span>
+                  <span class="photo-btn-desc">Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com</span>
+                  <span class="photo-btn-cta">
                     <i class="fa-solid fa-phone"></i>
                     <span>Llamar ahora</span>
                   </span>
                 </div>
               </a>
+            </div>
+
+            <div class="cta-contacts">
+              <span><strong>SolarK x Grupo 6</strong> · Tijuana y Baja California</span>
+              <a href="mailto:rlara@constructorag6.com">rlara@constructorag6.com</a>
+              <a href="tel:+526643623051">+52 664 362 3051</a>
             </div>
           </div>
         </section>
@@ -1925,12 +1539,18 @@
       document.querySelectorAll('.com-op-btn[data-role]').forEach((btn) => {
         btn.addEventListener('click', () => updateExecRole(btn.dataset.role));
       });
-      document.querySelectorAll('.ind-media-chip').forEach((btn) => {
-        btn.addEventListener('click', () => updateMediaViewer(btn.dataset.media));
+      document.querySelectorAll('.season-btn[data-season]').forEach((btn) => {
+        btn.addEventListener('click', () => renderSeasonClock(btn.dataset.season));
       });
-      document.querySelectorAll('.ind-preset-btn').forEach((btn) => {
+      document.querySelectorAll('.tier-btn[data-tier]').forEach((btn) => {
+        btn.addEventListener('click', () => updateSavingsTier(btn.dataset.tier));
+      });
+      document.querySelectorAll('.viewer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => updateMediaViewer(btn.dataset.viewer));
+      });
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.ind-preset-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           applyEstimatorPreset(btn.dataset.preset);
         });
@@ -1951,7 +1571,7 @@
         syncEstimatorInputs();
       };
 
-      document.querySelectorAll('.ind-est-range, .ind-est-num').forEach((el) => {
+      document.querySelectorAll('.est-range, .est-num').forEach((el) => {
         el.addEventListener('input', () => handleEstChange(el));
       });
 
@@ -1971,7 +1591,7 @@
         });
       }
 
-      document.querySelectorAll('.add-ind-sku').forEach((btn) => {
+      document.querySelectorAll('.add-sku').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (typeof addToCart === 'function') {
             addToCart(IND_ITEM.sku, IND_ITEM.name, IND_ITEM.price, 1);
@@ -1982,14 +1602,16 @@
       document.querySelectorAll('.add-kit-sku').forEach((btn) => {
         btn.addEventListener('click', () => {
           const kit = IND_KITS[Number(btn.dataset.kitIndex)];
-          if (kit && typeof addToCart === 'function') {
-            addToCart(kit.sku, kit.name, kit.price, 1);
+          if (kit && kit.rawPrice !== null && kit.sku && kit.name && typeof addToCart === 'function') {
+            addToCart(kit.sku, kit.name, kit.rawPrice, 1);
           }
         });
       });
 
       updateOpMode(indOpMode);
       updateExecRole(indExecRole);
+      renderSeasonClock(indSeason);
+      updateSavingsTier(indTierIdx);
       updateMediaViewer(indMediaKey);
       syncEstimatorInputs();
       if (indAnimId) cancelAnimationFrame(indAnimId);
