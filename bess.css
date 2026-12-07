@@ -996,7 +996,7 @@ transform: translateX(6px) scale(1.12);
     border: 1px solid var(--border-teal);
     border-top: 3px solid var(--grid-teal);
     padding: 1.3rem 1.4rem;
-    box-shadow: var(--shadow-elevation);
+
 }
 .flow-card:nth-child(2) {
     border-color: var(--border-gold);

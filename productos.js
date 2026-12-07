@@ -183,7 +183,7 @@
       .prd-media-scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.68) 100%);
+
         pointer-events: none;
       }
       .prd-ind-body {

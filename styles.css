@@ -1605,7 +1605,7 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.74rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
-  background: var(--gold-dim);
+  background: color-mix(in srgb, var(--bg-void) 50%, transparent);
   color: var(--gold-bright);
   border: 1px solid var(--border-gold);
 }
@@ -1644,9 +1644,11 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.74rem;
   font-weight: 500;
   color: var(--grid-teal);
+  background: color-mix(in srgb, var(--bg-void) 50%, transparent);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
 }
 
 .status-dot-static {
@@ -3063,4 +3065,64 @@ input[type="range"]::-moz-range-thumb {
 
 .cart-drawer {
   box-shadow: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg-void);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+  border-left: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background-image: linear-gradient(180deg, var(--gold) 0%, var(--grid-teal) 100%);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(180deg, var(--gold-bright) 0%, var(--grid-teal) 100%);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-image: linear-gradient(180deg, var(--gold-bright) 0%, var(--grid-teal) 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-track:horizontal {
+  border-left: none;
+  border-top: 1px solid var(--border);
+}
+
+.cart-drawer-body::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border-gold);
+}
+
+.cart-drawer-body::-webkit-scrollbar-thumb {
+  background-image: linear-gradient(180deg, var(--gold-bright) 0%, var(--grid-teal) 100%);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--bg-elevated);
+}
+
+.modal-card::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+}
+
+.modal-card::-webkit-scrollbar-thumb {
+  background-image: linear-gradient(180deg, var(--gold) 0%, var(--grid-teal) 100%);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--bg-surface);
 }
