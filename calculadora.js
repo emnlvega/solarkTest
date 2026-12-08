@@ -193,7 +193,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/17018103/pexels-photo-17018103.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            src="https://images.pexels.com/photos/17018103/pexels-photo-17018103.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Simulación fotovoltaica y análisis de retorno en México"
             class="bess-sub-hero-img"
           >

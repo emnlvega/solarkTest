@@ -890,7 +890,7 @@ function updateSolarTelemetry(percent) {
       return `
         <section class="monumental-hero" id="monumentalHeroBanner">
           <img
-            src="https://images.pexels.com/photos/18306343/pexels-photo-18306343.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            src="https://images.pexels.com/photos/18306343/pexels-photo-18306343.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Arreglo de paneles solares monocristalinos de alta eficiencia"
             class="ini-hero-photo"
           >

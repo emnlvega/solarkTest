@@ -474,7 +474,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/32561585/pexels-photo-32561585.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            src="https://images.pexels.com/photos/32561585/pexels-photo-32561585.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Edificio comercial y centro de negocios en Tijuana"
             class="bess-sub-hero-img"
           >

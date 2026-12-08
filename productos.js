@@ -486,7 +486,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/8853509/pexels-photo-8853509.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            src="https://images.pexels.com/photos/8853509/pexels-photo-8853509.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Catálogo de equipos fotovoltaicos y almacenamiento energético"
             class="bess-sub-hero-img"
           >

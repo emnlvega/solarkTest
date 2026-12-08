@@ -708,7 +708,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/8246483/pexels-photo-8246483.jpeg"
+            src="https://images.pexels.com/photos/8246483/pexels-photo-8246483.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Planta y nave industrial en operacion continua con respaldo energetico"
             class="bess-sub-hero-img"
           >

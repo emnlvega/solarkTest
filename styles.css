@@ -3211,7 +3211,6 @@ z-index: 0;
 transform-origin: center bottom;
 animation: iniHeroSlowZoom 24s ease-in-out infinite alternate;
 will-change: transform;
-filter: blur(1.5px);
 }
 
 @keyframes iniHeroSlowZoom {
