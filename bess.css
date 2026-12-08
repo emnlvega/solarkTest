@@ -2290,3 +2290,69 @@ transform: translateX(6px) scale(1.12);
   font-size: 0.72rem;
   color: var(--grid-teal);
 }
+
+.qtz-band-light .qtz-panel-left {
+        background: linear-gradient(155deg, #fbf5e4 0%, #f4f8fa 55%, #ffffff 100%);
+        border: 1px solid #b47d00;
+      }
+      .qtz-band-light .qtz-panel-right {
+        background: linear-gradient(155deg, #e8f2f6 0%, #f7fbfd 55%, #ffffff 100%);
+        border: 1px solid rgba(37, 82, 99, 0.22);
+      }
+      .qtz-band-light .qtz-panel-top {
+        border-bottom-color: rgba(15, 23, 42, 0.14);
+      }
+      .qtz-band-light .qtz-panel-title {
+        color: #0f172a;
+      }
+      .qtz-band-light .qtz-empty-box {
+        background: #ffffff;
+        border-color: rgba(37, 82, 99, 0.35);
+        color: #334155;
+      }
+      .qtz-band-light .qtz-empty-box i {
+        color: #255263;
+      }
+      .qtz-band-light .qtz-item-card {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .qtz-band-light .qtz-sku {
+        color: #255263;
+      }
+      .qtz-band-light .qtz-item-name {
+        color: #0f172a;
+      }
+      .qtz-band-light .qtz-item-total {
+        color: #9a6b00;
+      }
+      .qtz-band-light .qtz-unit-price {
+        color: #334155;
+      }
+      .qtz-band-light .qtz-totals-box,
+      .qtz-band-light .qtz-contact-strip {
+        border-color: rgba(15, 23, 42, 0.14);
+        color: #334155;
+      }
+      .qtz-band-light .qtz-contact-strip a {
+        color: #255263;
+      }
+      .qtz-band-light .form-field label {
+        color: #0f172a;
+      }
+      .qtz-band-light .form-input {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: rgba(15, 23, 42, 0.22);
+      }
+      .qtz-band-light .totals-line {
+        color: #334155;
+      }
+      .qtz-band-light .totals-line.grand {
+        color: #0f172a;
+      }
+      .qtz-band-light .proposal-dossier {
+        background: #ffffff;
+        border-color: rgba(37, 82, 99, 0.25);
+        color: #0f172a;
+      }

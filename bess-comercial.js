@@ -859,7 +859,7 @@
           </div>
         </section>
 
-        <section class="band band-elevated">
+        <section class="band band-light">
           <div class="container">
             <div class="head">
               <h2 class="title">Configuraciones a tu medida.</h2>
@@ -873,7 +873,7 @@
           </div>
         </section>
 
-        <section class="band band-light">
+        <section class="band band-elevated">
           <div class="container">
             <div class="head">
               <h2 class="title">Energía bien guardada. Respaldo bien pensado.</h2>
@@ -1204,7 +1204,7 @@
                   ${(kit.specs || []).map((s) => `<li>${s.k}: ${s.v}</li>`).join('')}
                 </ul>
                 ${typeof kit.price === 'number'
-                  ? `<button type="button" class="btn-primary add-com-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+                  ? `<button type="button" class="btn-primary add-kit-sku add-com-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
                   : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`}
               </div>
             </div>

@@ -680,7 +680,7 @@
               <div>
                 <h1 class="hero-title">Tu casa sin cortes ante fallas de CFE</h1>
                 <p class="hero-subtitle">
-                  Un sistema BESS almacena energía para mantener encendidas tus cargas críticas —refrigerador, iluminación, Wi-Fi y seguridad, en Tijuana y Playas de Tijuana, escalable hasta el 100% de lo que necesites respaldar.
+                  Un sistema BESS almacena energía para mantener encendidas tus cargas críticas, refrigerador, iluminación, Wi-Fi y seguridad, en Tijuana y Playas de Tijuana, escalable hasta el 100% de lo que necesites respaldar.
                 </p>
                 <div class="hero-cta-row">
                   <a href="#resKitsGrid" class="btn-primary">
@@ -1002,12 +1002,12 @@
           </div>
         </section>
 
-        <section class="band band-elevated">
+        <section class="band band-light">
           <div class="container">
             <div class="head">
               <h2 class="title">Configuraciones a la medida de tu hogar</h2>
               <p class="lead">
-                Cada kit parte de equipos reales —Growatt SPE 6000 US + HOPE (línea de baterías de litio de Growatt) o Dyness— y se ajusta a tus cargas críticas, espacio y meta de autonomía. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
+                Cada kit se ajusta a tus cargas críticas, espacio y meta de autonomía. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
               </p>
             </div>
 
@@ -1208,7 +1208,7 @@
           kitsGrid.innerHTML = kits.map((kit, idx) => {
             const priceText = kit.priceLabel || (typeof kit.price === 'number' ? `$${Number(kit.price).toLocaleString('es-MX', { minimumFractionDigits: kit.price % 1 === 0 ? 0 : 2 })} MXN` : 'POR COTIZAR');
             const actionHtml = typeof kit.price === 'number'
-              ? `<button type="button" class="btn-primary add-res-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+              ? `<button type="button" class="btn-primary add-kit-sku add-res-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
               : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`;
             return `
               <div class="hw-item">
