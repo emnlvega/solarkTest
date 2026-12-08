@@ -224,7 +224,6 @@
         <section class="calc-band calc-band-light">
           <div class="container">
             <div class="head is-centered">
-            <span class="kicker">Proyección CFE</span>
             <h2 class="title">Calculadora de capacidad y retorno</h2>
             <p class="lead">Ajusta el gasto bimestral, la tarifa aplicable y las horas solares pico de tu región para estimar paneles, ahorro anual y punto de equilibrio.</p>
           </div>

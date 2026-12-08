@@ -517,7 +517,6 @@
         <section class="prd-band prd-band-light">
           <div class="container">
             <div class="head is-centered">
-              <span class="kicker">Catálogo técnico</span>
               <h2 class="title">Módulos, inversores, baterías y kits</h2>
               <p class="lead">Filtra por categoría, revisa especificaciones completas o suma equipos al expediente con cálculo transparente de subtotal e IVA.</p>
             </div>

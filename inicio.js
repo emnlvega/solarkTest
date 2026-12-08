@@ -57,7 +57,7 @@ function injectInicioStyles() {
           linear-gradient(180deg, rgba(9, 10, 12, 0.42) 0%, rgba(9, 10, 12, 0.28) 50%, rgba(9, 10, 12, 0.62) 100%),
           radial-gradient(ellipse at top left, rgba(212, 175, 55, 0.12), transparent 60%);
         z-index: 1;
-        opacity: 0;
+        opacity: 0.10;
       }
       .ini-preview-head {
         margin-top: 2.5rem;
@@ -945,7 +945,6 @@ function updateSolarTelemetry(percent) {
 
               <div class="ini-anim-explain">
                 <div>
-                  <span class="ini-cycle-tag">Incidencia y barrido solar</span>
                   <h3>Cómo responde el arreglo a la trayectoria</h3>
                   <p>
                     A medida que el sol avanza hacia el cenit, aumenta la irradiación en W/m² y el ángulo de incidencia sobre las celdas N-Type, elevando la generación instantánea del sistema.

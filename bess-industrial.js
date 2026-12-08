@@ -739,7 +739,6 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">En simple · Beneficio directo</span>
               <h2 class="title">¿Qué es un BESS y qué gano en casa y en planta?</h2>
               <p class="lead">
                 Piensa en un BESS como un banco de baterías de alta seguridad que almacena energía cuando conviene y la entrega cuando la necesitas. Tanto en casa como en una nave o planta, evita paros costosos y da mayor control sobre el gasto eléctrico.
@@ -780,7 +779,6 @@
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker">Operacion diaria · Planta y red</span>
                 <h2 class="title">Como opera tu BESS en planta</h2>
                 <p class="lead">
                   Cada sistema se dimensiona segun las cargas reales y criticas de tu nave, cuarto electrico o patio tecnico. El banco alterna entre carga, descarga y espera de forma automatica.
@@ -859,7 +857,6 @@
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker">Contexto regional y retorno</span>
                 <h2 class="title">Baja California y caso ilustrativo: nave de 10,000 m2</h2>
                 <p class="lead">
                   Baja California ha operado como sistema electrico aislado con interconexion hacia Estados Unidos, con su primera linea de enlace al resto del sistema nacional iniciando operacion en 2026. Un BESS propio ayuda a estabilizar la operacion y recortar cargos en GDMTH.
@@ -956,7 +953,6 @@
 
             <div class="matrix-3" style="margin-top: 1.5rem;">
               <div class="matrix-cell">
-                <span class="kicker">Potencia · Etapas · Solar</span>
                 <div class="matrix-metric">kW vs kWh y escalamiento</div>
                 <ul class="matrix-list">
                   <li>Los kW definen potencia continua y picos de arranque de motores, bombas o compresores; la entrega real depende del BMS (sistema de gestion de bateria), fase, temperatura, perdidas y autoconsumo.</li>
@@ -965,7 +961,6 @@
               </div>
 
               <div class="matrix-cell">
-                <span class="kicker">Solar + operacion en isla</span>
                 <div class="matrix-metric">Aislamiento y circuitos criticos</div>
                 <ul class="matrix-list">
                   <li>El EMS (sistema de gestion de energia) coordina cada 15 minutos el uso de energia, carga de baterias o gestion de excedentes segun el contrato vigente, sin depender de promesas de electricidad gratuita.</li>
@@ -974,7 +969,6 @@
               </div>
 
               <div class="matrix-cell">
-                <span class="kicker kicker-gold">Revision en sitio</span>
                 <div class="matrix-metric">01 Distancia · 02 Circuitos · 03 Conexion · 04 Solar</div>
                 <ul class="matrix-list">
                   <li>Se revisan acometidas 127 V y/o 220 V (frente a 120/240 V ref. US), fases, familia de breakers, conductores, neutro, puesta a tierra y selector o bypass manual I–0–II (red, apagado y banco). El selector sirve para aislamiento o mantenimiento y no sustituye a un ATS (transferencia automatica) por si solo; no se permiten fuentes en paralelo ni puentes indebidos.</li>
@@ -989,7 +983,6 @@
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker kicker-gold">Perfil horario de 24 horas</span>
                 <h2 class="title">Ventanas de carga y descarga en planta</h2>
                 <p class="lead">
                   Alterna entre verano e invierno para ver como se distribuyen las horas base, intermedias y de punta a lo largo del dia.
@@ -1057,7 +1050,6 @@
         <section class="band band-teal">
           <div class="container">
             <div class="head">
-              <span class="kicker">Arquitectura trifasica C&amp;I</span>
               <h2 class="title">Growatt WIT Serie HU y bancos Dyness</h2>
               <p class="lead">
                 Soluciones modulares desde gabinetes integrados hasta sistemas contenerizados con quimica LFP (litio-ferrofosfato), respaldados por gestion inteligente y monitoreo sujeto a conectividad.
@@ -1119,7 +1111,6 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">Kits y configuraciones · Growatt + HOPE / Dyness</span>
               <h2 class="title">Opciones adaptables a las cargas de tu planta</h2>
               <p class="lead">
                 Cada configuracion parte de equipos compatibles y se ajusta a tus cargas criticas, espacio disponible y meta de respaldo. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalacion, obra y materiales se cotizan por separado.
@@ -1135,7 +1126,6 @@
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
-              <span class="kicker kicker-gold">Estimador educativo · Referencia orientativa</span>
               <h2 class="title">Simula horas orientativas y supuestos de carga</h2>
               <p class="lead">
                 Calculo orientativo sobre un modulo base de 10 kWh utiles como referencia educativa (no sustituye el estudio de carga de tu planta, que puede requerir cientos de kWh a MWh). Ajusta variables para explorar escenarios antes de la visita tecnica.
@@ -1439,7 +1429,6 @@
 
           <div class="container-2 ini-preview-unboxed">
             <div class="head">
-              <span class="kicker">Siguiente paso</span>
               <h2 class="title">Inicia tu proyecto industrial</h2>
               <p class="lead">
                 Agrega una referencia BESS 300 kW o solicita un levantamiento tecnico sobre tus recibos CFE, ubicacion en Tijuana o Baja California y perfil de carga; la visita se coordina contigo.

@@ -505,7 +505,6 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">En simple</span>
               <h2 class="title">¿Qué es un BESS y qué gano?</h2>
               <p class="lead">
                 Un BESS es una pila gigante para tu negocio: guarda energía cuando es barata y la usa cuando es cara o cuando CFE falla. No tienes que cambiar tu instalación ni tu forma de trabajar; el sistema decide solo, cada 15 minutos, cuándo cargar y cuándo descargar. Estos son los tres beneficios que verás en tu recibo y en tu operación.
@@ -545,7 +544,6 @@
         <section class="band band-teal">
           <div class="container">
             <div class="head">
-              <span class="kicker">Operativa diaria</span>
               <h2 class="title">Cómo opera un BESS en tarifa GDMTH</h2>
               <p class="lead">
                 La tarifa GDMTH (Gran Demanda en Media Tensión Horaria, la que pagan los comercios con demanda alta) tiene horas caras y horas baratas. Un BESS carga en las baratas y descarga en las caras. En Tijuana, un corte también puede detener a la vez la refrigeración, el cobro, la comunicación y la seguridad: no todo el comercio entra al respaldo, por eso primero definimos qué equipos son críticos y después diseñamos la solución.
@@ -643,7 +641,6 @@
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker">Tarifa horaria</span>
                 <h2 class="title">Reloj tarifario GDMTH en Tijuana (24h)</h2>
                 <p class="lead">
                   La altura de cada barra representa el costo por kWh del bloque. Las horas Punta se disparan y ahí es donde el BESS descarga para evitar el recibo caro.
@@ -676,7 +673,6 @@
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
-              <span class="kicker kicker-gold">Calculadora interactiva</span>
               <h2 class="title">Proyecta tu ahorro mensual</h2>
               <p class="lead">
                 Ajusta cuánta energía de tu consumo en Punta quieres desplazar con el BESS. El número grande es lo que dejas de pagar al mes gracias al diferencial tarifario GDMTH (el arbitraje: comprar barato en Base y usar en Punta). La proyección asume un comercio con 20,000 kWh/mes en Punta. Para referencia, un DH200F de 215 kWh desplaza ≈ 6,000 kWh/mes en Punta; el número exacto de equipos se confirma en el dimensionamiento.
@@ -816,7 +812,6 @@
         <section class="band band-teal">
           <div class="container">
             <div class="head">
-              <span class="kicker">Hardware</span>
               <h2 class="title">Growatt WIT · Dyness DH200F</h2>
               <p class="lead">
                 Plataforma comercial e industrial (C&amp;I) trifásica, con batería LFP (litio-ferrofosfato) y escalable: del gabinete DH200F de 100 kW / 215 kWh hasta configuraciones multi-MW con DH800Y. Más batería suma energía, pero no incrementa la potencia en kW del inversor. La instalación se cotiza por separado.
@@ -867,7 +862,6 @@
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
-              <span class="kicker kicker-gold">Kits comerciales · Growatt + HOPE / Dyness</span>
               <h2 class="title">Configuraciones a tu medida.</h2>
               <p class="lead">
                 Del punto de venta a la plaza: cada kit parte de equipos reales de Growatt SPE 6000 US + HOPE (línea de baterías de litio de Growatt) o Dyness, y se ajusta a tus cargas críticas, espacio y meta de autonomía, hasta cubrir el 100% de tus cargas críticas. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
@@ -882,7 +876,6 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">Proyectos pequeños · Baterías modulares</span>
               <h2 class="title">Energía bien guardada. Respaldo bien pensado.</h2>
               <p class="lead">
                 Si tu operación es más pequeña o buscas empezar por cargas puntuales, estas baterías Dyness se integran a un diseño modular. Una batería almacena energía; el inversor entrega potencia. Elegimos ambas piezas según tus cargas, horas de respaldo y espacio disponible.
@@ -960,7 +953,6 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">Arquitectura · Red + Solar</span>
               <h2 class="title">Solar + BESS: dos estrategias que se suman</h2>
               <p class="lead">
                 No compiten entre sí. El EMS (sistema de gestión de energía) decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente. Un diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos.
@@ -1105,7 +1097,7 @@
 
           <div class="container-2 ini-preview-unboxed">
             <div class="head">
-              <span class="kicker">Siguiente paso</span>
+
               <h2 class="title">Diagnóstico y dimensionamiento sin costo</h2>
               <p class="lead">
                 Revisamos tu instalación eléctrica completa y definimos qué respaldar, cómo y con qué equipo. Sin costo y sin compromiso.

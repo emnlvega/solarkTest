@@ -700,7 +700,6 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">En simple</span>
               <h2 class="title">¿Qué es un BESS y qué gano en casa?</h2>
               <p class="lead">
                 Un BESS es una pila grande para tu casa: guarda energía de la red o de tus paneles solares y la usa cuando falta CFE o cuando el consumo se dispara. No tienes que cambiar tu instalación ni tu forma de vivir; el sistema decide solo cuándo cargar y cuándo respaldar. Estos son los tres beneficios que notarás.
@@ -741,7 +740,6 @@
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker kicker-gold">Operación diaria en casa</span>
                 <h2 class="title">Cómo opera tu banco en casa</h2>
                 <p class="lead">
                   Cada hogar tiene consumos y prioridades distintas. Integramos el equipo en garage, cuarto de servicio o patio técnico junto al centro de carga, y lo escalamos por etapas. El sistema alterna entre tres estados: carga, respaldo y aislamiento.
@@ -816,7 +814,6 @@
         <section class="band section-light-teal">
           <div class="container">
             <div class="head">
-              <span class="kicker">Autonomía doméstica · Estimador local</span>
               <h2 class="title">Simulador de respaldo en casa</h2>
               <p class="lead">
                 Partimos del preset "Hogar esencial" (350 W de carga promedio, 8 h/día, sin paneles, 5 h solares pico, reserva 5% y eficiencia 90%) para que veas cómo cambia la autonomía al mover cada valor. Es una estimación educativa: el diseño real se define con un diagnóstico en tu casa.
@@ -901,7 +898,6 @@
         <section class="band band-void">
           <div class="container">
             <div class="head">
-              <span class="kicker">Cómo encaja en tu casa</span>
               <h2 class="title">Arquitectura simple, respaldo claro</h2>
               <p class="lead">
                 No toda la casa entra al respaldo: se eligen los circuitos críticos y se calcula la potencia (kW) y la energía (kWh) que necesitan. El sistema se integra en garage, cuarto de servicio o patio técnico, junto al centro de carga, y se puede escalar por etapas.
@@ -947,11 +943,20 @@
                   Refrigerador, iluminación, internet y seguridad como referencia. Solo entra lo que cabe en la potencia y la energía del sistema; cada circuito se valida según potencia, tensión y transferencia.
                 </p>
               </div>
-              <div class="matrix-cell">
+              <div class="matrix-cell matrix-cell-flow">
                 <span class="matrix-metric">02</span>
                 <h3 class="card-title-md">Conexión</h3>
+                <div class="conn-pipeline" aria-label="Flujo de conexión">
+                  <span class="conn-node">CFE protegida</span>
+                  <i class="fa-solid fa-arrow-right conn-arrow" aria-hidden="true"></i>
+                  <span class="conn-node">Inversor + banco/BMS</span>
+                  <i class="fa-solid fa-arrow-right conn-arrow" aria-hidden="true"></i>
+                  <span class="conn-node">Selector I–0–II</span>
+                  <i class="fa-solid fa-arrow-right conn-arrow" aria-hidden="true"></i>
+                  <span class="conn-node">Subtablero crítico</span>
+                </div>
                 <p>
-                  Entrada CFE protegida → inversor + banco/BMS → selector I–0–II → subtablero de cargas críticas. Se revisan 127/220 V, fases, breakers, neutro y puesta a tierra.
+                  Se revisan 127/220 V, fases, breakers, neutro y puesta a tierra.
                 </p>
               </div>
               <div class="matrix-cell">
@@ -1000,7 +1005,6 @@
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
-              <span class="kicker kicker-gold">Kits residenciales · Growatt + HOPE / Dyness</span>
               <h2 class="title">Configuraciones a la medida de tu hogar</h2>
               <p class="lead">
                 Cada kit parte de equipos reales —Growatt SPE 6000 US + HOPE (línea de baterías de litio de Growatt) o Dyness— y se ajusta a tus cargas críticas, espacio y meta de autonomía. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
@@ -1115,7 +1119,6 @@
 
           <div class="container-2 ini-preview-unboxed">
             <div class="head">
-              <span class="kicker">De la evaluación a la instalación · Tijuana y Playas de Tijuana</span>
               <h2 class="title">Cómo trabajamos y qué puedes elegir</h2>
               <p class="lead">
                 Cada sistema se diseña de acuerdo a las necesidades reales y críticas de tu vivienda, con acompañamiento técnico en Tijuana y Playas de Tijuana.
