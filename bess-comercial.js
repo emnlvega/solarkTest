@@ -576,7 +576,7 @@
             <div class="photo-banner" style="margin-top:1.75rem;">
               <div class="photo-box">
                 <img
-                  src="https://solarkpowerbank.manus.space/manus-storage/SOLARK_Farmacias_QR_Escalable_2026-10-21_37075965.png"
+                  src="/imgs/pharm.jpg"
                   alt="Punto de venta y operación comercial activa"
                 >
                 <div class="photo-label">
@@ -586,7 +586,7 @@
               </div>
               <div class="photo-box">
                 <img
-                  src="https://solarkpowerbank.manus.space/manus-storage/SOLARK_Veterinarias_QR_Escalable_2026-10-21_6b9a6491.png"
+                  src="/imgs/vet.jpg"
                   alt="Oficinas corporativas y climatización comercial"
                 >
                 <div class="photo-label">
@@ -1001,8 +1001,7 @@
           </div>
         </section>
 
-        <section class="band band-elevated">
-          <div class="container">
+          <div class="container-2 ini-preview-unboxed">
             <div class="head is-split">
               <div>
                 <span class="kicker kicker-gold">Preguntas frecuentes · Notas técnicas</span>
@@ -1103,12 +1102,10 @@
               </article>
             </div>
           </div>
-        </section>
 
-        <section class="band band-elevated">
-          <div class="container">
+          <div class="container-2 ini-preview-unboxed">
             <div class="head">
-              <span class="kicker kicker-gold">Siguiente paso</span>
+              <span class="kicker">Siguiente paso</span>
               <h2 class="title">Diagnóstico y dimensionamiento sin costo</h2>
               <p class="lead">
                 Revisamos tu instalación eléctrica completa y definimos qué respaldar, cómo y con qué equipo. Sin costo y sin compromiso.
@@ -1190,7 +1187,7 @@
               <a href="tel:+526643623051">+52 664 362 3051 · rlara@constructorag6.com</a>
             </div>
           </div>
-        </section>
+
       `;
     },
     init() {

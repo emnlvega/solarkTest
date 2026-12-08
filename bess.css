@@ -348,8 +348,8 @@ margin-bottom: 1.75rem;
 }
 .photo-box {
 position: relative;
-aspect-ratio: 4 / 3;
-min-height: 290px;
+aspect-ratio: 16 / 9;
+min-height: 200px;
 overflow: hidden;
 background: var(--bg-void);
 }
@@ -361,7 +361,7 @@ display: block;
 transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .photo-box:hover img {
-transform: scale(1.06);
+transform: scale(1.02);
 }
 
 .photo-banner.is-single .photo-box {

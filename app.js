@@ -357,6 +357,24 @@ function initPinnedHeaderScroll() {
   updateScrollState();
 }
 
+
+function initScrollTopPin() {
+  const btn = document.getElementById('scrollTopPinBtn');
+  if (!btn || btn.dataset.scrollPinBound === '1') return;
+  btn.dataset.scrollPinBound = '1';
+
+  const syncPinVisibility = () => {
+    btn.classList.toggle('is-visible', window.scrollY > 320);
+  };
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+
+  window.addEventListener('scroll', syncPinVisibility, { passive: true });
+  syncPinVisibility();
+}
+
 function injectUniversalHeaderBgStyles() {
   if (document.getElementById('universalHeaderBgStyles')) return;
   const style = document.createElement('style');
@@ -420,5 +438,6 @@ window.addEventListener('DOMContentLoaded', () => {
   initBessDropdown();
   initCartDrawer();
   initModals();
+  initScrollTopPin();
   initRouter();
 });

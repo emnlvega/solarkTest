@@ -1334,8 +1334,8 @@
           </div>
         </section>
 
-        <section class="band band-void">
-          <div class="container">
+
+          <div class="container-2 ini-preview-unboxed">
             <div class="head is-split">
               <div>
                 <span class="kicker kicker-gold">Preguntas frecuentes · Guia previa</span>
@@ -1436,10 +1436,8 @@
               </article>
             </div>
           </div>
-        </section>
 
-        <section class="band band-elevated">
-          <div class="container">
+          <div class="container-2 ini-preview-unboxed">
             <div class="head">
               <span class="kicker">Siguiente paso</span>
               <h2 class="title">Inicia tu proyecto industrial</h2>
@@ -1510,7 +1508,6 @@
               <a href="tel:+526643623051">+52 664 362 3051</a>
             </div>
           </div>
-        </section>
       `;
     },
     init() {

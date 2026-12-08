@@ -1011,8 +1011,7 @@
           </div>
         </section>
 
-        <section class="band band-void">
-          <div class="container">
+          <div class="container-2 ini-preview-unboxed">
             <div class="head is-split">
               <div>
                 <span class="kicker kicker-gold">Preguntas frecuentes · Notas técnicas</span>
@@ -1113,13 +1112,11 @@
               </article>
             </div>
           </div>
-        </section>
 
-        <section class="band section-light-void">
-          <div class="container">
+          <div class="container-2 ini-preview-unboxed">
             <div class="head">
               <span class="kicker">De la evaluación a la instalación · Tijuana y Playas de Tijuana</span>
-              <h2 class="title-dark">Cómo trabajamos y qué puedes elegir</h2>
+              <h2 class="title">Cómo trabajamos y qué puedes elegir</h2>
               <p class="lead">
                 Cada sistema se diseña de acuerdo a las necesidades reales y críticas de tu vivienda, con acompañamiento técnico en Tijuana y Playas de Tijuana.
               </p>
@@ -1197,7 +1194,6 @@
             </div>
 
           </div>
-        </section>
       `;
     },
     init() {
@@ -1237,12 +1233,12 @@
           const current = window.SOLARK_CATALOG.getKits();
           if (current.length) renderKits(current);
           if (typeof window.SOLARK_CATALOG.load === 'function') {
-            window.SOLARK_CATALOG.load().then((all) => renderKits(all));
+            window.SOLARK_CATALOG.load().then((all) => renderKits((all || []).filter((item) => item.category === 'kits')));
           }
         } else {
           fetch('./productos.json', { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : []))
-            .then((all) => renderKits(all))
+            .then((all) => renderKits((all || []).filter((item) => item.category === 'kits')))
             .catch(() => {});
         }
       }
