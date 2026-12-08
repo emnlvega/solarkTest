@@ -577,24 +577,6 @@
                   ${(product.highlights || []).map((item) => `<li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>${item}</span></li>`).join('')}
                 </ul>
               </div>
-            </div>
-
-            <div>
-              <table class="datasheet-table">
-                <tbody>
-                  ${(product.datasheet || []).map((row) => `
-                    <tr>
-                      <td>${row[0]}</td>
-                      <td>${row[1]}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-
-              <div style="margin-bottom: 1.25rem; border-top: 1px solid var(--border); padding-top: 0.9rem;">
-                <div class="summary-section-head"><span>Compatibilidad de sistema</span></div>
-                <p style="font-size: 0.86rem; color: var(--text-muted);">${product.compatibility || ''}</p>
-              </div>
 
               <div style="background: var(--bg-void); border: 1px solid var(--border-strong); padding: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
                 <div>
@@ -618,6 +600,24 @@
                         <span>Solicitar dimensionamiento</span>
                       </a>`
                 }
+              </div>
+            </div>
+
+            <div>
+              <table class="datasheet-table">
+                <tbody>
+                  ${(product.datasheet || []).map((row) => `
+                    <tr>
+                      <td>${row[0]}</td>
+                      <td>${row[1]}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+
+              <div style="margin-bottom: 1.25rem; border-top: 1px solid var(--border); padding-top: 0.9rem;">
+                <div class="summary-section-head"><span>Compatibilidad de sistema</span></div>
+                <p style="font-size: 0.86rem; color: var(--text-muted);">${product.compatibility || ''}</p>
               </div>
             </div>
           </div>
