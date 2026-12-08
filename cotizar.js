@@ -280,7 +280,7 @@ function renderQuotePageItems() {
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/3862384/pexels-photo-3862384.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            src="/imgs/cot.jpg"
             alt="Levantamiento y cotización de sistemas solares y almacenamiento"
             class="bess-sub-hero-img"
           >

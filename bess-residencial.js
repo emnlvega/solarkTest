@@ -669,7 +669,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/12284244/pexels-photo-12284244.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            src="/imgs/res.jpg"
             alt="Residencia moderna con energía solar y respaldo en área técnica"
             class="bess-sub-hero-img"
           >
@@ -678,9 +678,9 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">Tu casa encendida sin cortes ni sobresaltos</h1>
+                <h1 class="hero-title">Tu casa sin cortes ante fallas de CFE</h1>
                 <p class="hero-subtitle">
-                  Un BESS (sistema de almacenamiento con baterías) guarda energía para que tu hogar siga funcionando cuando falla CFE. En SOLARK diseñamos el sistema a la medida de tus cargas críticas —refrigerador, iluminación, Wi-Fi y seguridad— en Tijuana y Playas de Tijuana, y lo escalamos hasta cubrir el 100% de tus cargas críticas.
+                  Un sistema BESS almacena energía para mantener encendidas tus cargas críticas —refrigerador, iluminación, Wi-Fi y seguridad, en Tijuana y Playas de Tijuana, escalable hasta el 100% de lo que necesites respaldar.
                 </p>
                 <div class="hero-cta-row">
                   <a href="#resKitsGrid" class="btn-primary">

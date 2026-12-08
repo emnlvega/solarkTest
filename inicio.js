@@ -57,6 +57,7 @@ function injectInicioStyles() {
           linear-gradient(180deg, rgba(9, 10, 12, 0.42) 0%, rgba(9, 10, 12, 0.28) 50%, rgba(9, 10, 12, 0.62) 100%),
           radial-gradient(ellipse at top left, rgba(212, 175, 55, 0.12), transparent 60%);
         z-index: 1;
+        opacity: 0;
       }
       .ini-preview-head {
         margin-top: 2.5rem;
@@ -890,7 +891,7 @@ function updateSolarTelemetry(percent) {
       return `
         <section class="monumental-hero" id="monumentalHeroBanner">
           <img
-            src="https://images.pexels.com/photos/18306343/pexels-photo-18306343.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            src="imgs/inic.jpg"
             alt="Arreglo de paneles solares monocristalinos de alta eficiencia"
             class="ini-hero-photo"
           >

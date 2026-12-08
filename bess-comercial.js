@@ -474,7 +474,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.pexels.com/photos/32561585/pexels-photo-32561585.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            src="/imgs/com.jpg"
             alt="Edificio comercial y centro de negocios en Tijuana"
             class="bess-sub-hero-img"
           >
@@ -483,9 +483,9 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">Que un corte de CFE no te apague la caja, el POS ni la refrigeración</h1>
+                <h1 class="hero-title">Tu operación encendida sin cortes</h1>
                 <p class="hero-subtitle">
-                  SOLARK diseña sistemas BESS (baterías grandes que guardan energía) para comercios, oficinas, restaurantes, farmacias y plazas. Guardan energía cuando es barata y la usan cuando es cara o cuando CFE falla. Dimensionamos cada proyecto según tus cargas críticas, tu tarifa y tu meta de autonomía, hasta cubrir el 100% de tus cargas críticas, con baterías Dyness e inversores Growatt.
+                  SOLARK diseña sistemas BESS (baterías Dyness e inversores Growatt) para comercios, oficinas, restaurantes, farmacias y plazas. Guardan energía cuando conviene y respaldan hasta el 100% de tus cargas críticas según tu tarifa y consumo.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-sku">

@@ -876,6 +876,17 @@ main {
   max-width: 14ch;
 }
 
+@media (min-width: 1080px) {
+  .hero-main-row {
+    grid-template-columns: 1.55fr 0.45fr;
+    gap: 2.5rem;
+  }
+
+  .hero-title {
+    max-width: 22ch;
+  }
+}
+
 .hero-subtitle {
   color: var(--text-main);
   opacity: 0.9;
@@ -2799,7 +2810,7 @@ input[type="range"]::-moz-range-thumb {
   z-index: 1;
   pointer-events: none;
   background: var(--color-hero-overlay);
-  opacity: 0.50;
+  opacity: .10;
 }
 
 .bess-sub-hero-shade {
