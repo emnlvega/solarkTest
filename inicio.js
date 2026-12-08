@@ -50,15 +50,6 @@ function injectInicioStyles() {
       #monumentalHeroBanner .hero-spec-bar {
         margin-top: 1rem;
       }
-      .ini-hero-photo {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 35%;
-        z-index: 0;
-      }
       .ini-hero-photo-scrim {
         position: absolute;
         inset: 0;
@@ -75,6 +66,7 @@ function injectInicioStyles() {
         font-family: var(--font-display);
         font-size: clamp(1.75rem, 3.2vw, 2.35rem);
         font-weight: 700;
+        text-align: center;
         line-height: 1.1;
         color: var(--text-main);
         margin-bottom: 0.65rem;
@@ -83,7 +75,10 @@ function injectInicioStyles() {
         color: var(--text-muted);
         font-size: 0.95rem;
         line-height: 1.6;
+        text-align: center;
         max-width: 62ch;
+        margin-left: auto;
+        margin-right: auto;
       }
       .ini-preview-unboxed {
         background: transparent;
@@ -895,7 +890,7 @@ function updateSolarTelemetry(percent) {
       return `
         <section class="monumental-hero" id="monumentalHeroBanner">
           <img
-            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/18306343/pexels-photo-18306343.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Arreglo de paneles solares monocristalinos de alta eficiencia"
             class="ini-hero-photo"
           >

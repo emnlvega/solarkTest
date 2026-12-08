@@ -26,12 +26,12 @@
     discharging: {
       label: 'DESCARGA',
       modeText: 'Descarga en Punta y respaldo comercial',
-      desc: 'Suministra energía regulada a punto de venta, cobro, CCTV, comunicación, iluminación esencial y refrigeración o cadena fría seleccionada para frenar el costo de punta.'
+      desc: 'Suministra energía al punto de venta, cobro, CCTV, comunicación, iluminación esencial y refrigeración o cadena fría seleccionada. Así se frena el costo de punta.'
     },
     standby: {
       label: 'ESPERA',
       modeText: 'Modo espera y vigilancia de red',
-      desc: 'Mantiene el banco listo en espera vigilando calidad de energía y picos de demanda; los circuitos críticos y transferencia se validan según acometida, tablero y arranques.'
+      desc: 'Mantiene el banco listo, vigilando calidad de energía y picos de demanda. Los circuitos críticos y la transferencia se validan según la instalación.'
     }
   };
 
@@ -431,7 +431,8 @@
   function renderComProjection(pct) {
     comTier = Number(pct) || 100;
     const active = TIER_ROWS.find((r) => r.uso === comTier) || TIER_ROWS[3];
-    const annual = active.ahorro * 12;
+    const summerAnnual = active.ahorro * 6;
+    const unitsApprox = Math.max(1, Math.ceil(active.kwh / 6000));
 
     const bigMonthly = document.getElementById('comBigMonthly');
     if (bigMonthly) {
@@ -445,16 +446,16 @@
     }
     const bigAnnual = document.getElementById('comBigAnnual');
     if (bigAnnual) {
-      bigAnnual.textContent = `$${annual.toLocaleString('es-MX')} MXN anuales`;
+      bigAnnual.textContent = `≈ $${summerAnnual.toLocaleString('es-MX')} MXN en temporada de verano (6 meses con Punta)`;
     }
     const bigKwh = document.getElementById('comBigKwh');
     if (bigKwh) {
-      bigKwh.textContent = `${active.kwh.toLocaleString('es-MX')} kWh desplazados al mes`;
+      bigKwh.textContent = `${active.kwh.toLocaleString('es-MX')} kWh desplazados al mes · ≈ ${unitsApprox} ${unitsApprox === 1 ? 'equipo DH200F' : 'equipos DH200F'}`;
     }
 
     const noteEl = document.getElementById('comSelectedReadout');
     if (noteEl) {
-      noteEl.innerHTML = `<i class="fa-solid fa-bolt"></i>${active.efecto} · ${active.kwh.toLocaleString('es-MX')} kWh desplazados`;
+      noteEl.innerHTML = `<i class="fa-solid fa-bolt"></i>${active.efecto} · ${active.kwh.toLocaleString('es-MX')} kWh desplazados al mes`;
     }
 
     const fillEl = document.getElementById('bessComTierMeter');
@@ -473,7 +474,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/32561585/pexels-photo-32561585.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Edificio comercial y centro de negocios en Tijuana"
             class="bess-sub-hero-img"
           >
@@ -482,9 +483,9 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">BESS Comercial: energía propia, respaldo real y autonomía escalable</h1>
+                <h1 class="hero-title">Que un corte de CFE no te apague la caja, el POS ni la refrigeración</h1>
                 <p class="hero-subtitle">
-                  En Tijuana y Playas de Tijuana, SOLARK diseña sistemas de respaldo y almacenamiento para comercios, oficinas, restaurantes, farmacias y plazas. Cada proyecto se dimensiona según tus cargas críticas, tu tarifa y tu meta de autonomía — escalable hasta el 100% — con baterías Dyness e inversores Growatt.
+                  SOLARK diseña sistemas BESS (baterías grandes que guardan energía) para comercios, oficinas, restaurantes, farmacias y plazas. Guardan energía cuando es barata y la usan cuando es cara o cuando CFE falla. Dimensionamos cada proyecto según tus cargas críticas, tu tarifa y tu meta de autonomía, hasta cubrir el 100% de tus cargas críticas, con baterías Dyness e inversores Growatt.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-sku">
@@ -501,13 +502,53 @@
           </div>
         </section>
 
+        <section class="band band-light">
+          <div class="container">
+            <div class="head">
+              <span class="kicker">En simple</span>
+              <h2 class="title">¿Qué es un BESS y qué gano?</h2>
+              <p class="lead">
+                Un BESS es una pila gigante para tu negocio: guarda energía cuando es barata y la usa cuando es cara o cuando CFE falla. No tienes que cambiar tu instalación ni tu forma de trabajar; el sistema decide solo, cada 15 minutos, cuándo cargar y cuándo descargar. Estos son los tres beneficios que verás en tu recibo y en tu operación.
+              </p>
+            </div>
+
+            <div class="dual-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+              <article class="dual-card">
+                <span class="dual-label">Beneficio 01 · Ahorro</span>
+                <h3><i class="fa-solid fa-piggy-bank"></i>Pagas menos por la misma luz</h3>
+                <p>
+                  Cargas en horario Base (barato) y descargas en Punta (caro). El diferencial de la tarifa GDMTH se queda en tu bolsillo. A esto le llamamos arbitraje energético.
+                </p>
+              </article>
+              <article class="dual-card is-primary">
+                <span class="dual-label">Beneficio 02 · Respaldo</span>
+                <h3><i class="fa-solid fa-shield-halved"></i>Tu operación no se detiene</h3>
+                <p>
+                  Cobro, POS, CCTV, internet, iluminación esencial y la refrigeración o cadena fría que definas como crítica siguen funcionando aunque CFE falle.
+                </p>
+              </article>
+              <article class="dual-card">
+                <span class="dual-label">Beneficio 03 · Demanda</span>
+                <h3><i class="fa-solid fa-chart-line"></i>Recortas picos de demanda</h3>
+                <p>
+                  El BESS también baja los picos que disparan el cargo por demanda facturable, no solo el consumo de kWh. El ahorro total combina ambos efectos.
+                </p>
+              </article>
+            </div>
+
+            <p class="bess-note" style="margin-top:1.25rem;">
+              <strong>kW vs kWh, en simple:</strong> los kW definen qué puede encenderse a la vez (arranques de refrigeradores, bombas, compresores y corriente de batería). Los kWh definen cuánto tiempo dura el respaldo. Más batería suma horas, no sube los kW del inversor.
+            </p>
+          </div>
+        </section>
+
         <section class="band band-teal">
           <div class="container">
             <div class="head">
-              <span class="kicker">Operativa diaria · Etapas 01–03</span>
+              <span class="kicker">Operativa diaria</span>
               <h2 class="title">Cómo opera un BESS en tarifa GDMTH</h2>
               <p class="lead">
-                En Tijuana, un corte de energía puede detener simultáneamente refrigeración, cobro, comunicación y seguridad; no toda la cocina, maquinaria o climatización entra automáticamente al respaldo y cada proyecto avanza de evaluación a diseño e instalación cotizada por separado.
+                La tarifa GDMTH (Gran Demanda en Media Tensión Horaria, la que pagan los comercios con demanda alta) tiene horas caras y horas baratas. Un BESS carga en las baratas y descarga en las caras. En Tijuana, un corte también puede detener a la vez la refrigeración, el cobro, la comunicación y la seguridad: no todo el comercio entra al respaldo, por eso primero definimos qué equipos son críticos y después diseñamos la solución.
               </p>
             </div>
 
@@ -550,7 +591,7 @@
                 >
                 <div class="photo-label">
                   <strong>Restaurantes, veterinarias y plazas</strong>
-                  <span>Arbitraje + Peak Shaving en cargas seleccionadas</span>
+                  <span>Arbitraje + recorte de picos de demanda en cargas seleccionadas</span>
                 </div>
               </div>
             </div>
@@ -576,7 +617,7 @@
                 </div>
                 <span class="cycle-phase">Filtrado continuo</span>
                 <h3>Energía limpia y respaldo</h3>
-                <p>El inversor entrega onda senoidal pura constante para punto de venta, internet, CCTV, iluminación esencial y refrigeración o cadena fría seleccionada; en refrigeración sanitaria o veterinaria no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.</p>
+                <p>El inversor entrega onda senoidal pura constante para punto de venta, internet, CCTV, iluminación esencial y refrigeración o cadena fría seleccionada. Tu operación sigue encendida y sin cortes.</p>
                 <div class="cycle-stat">
                   <span>98.2%</span><small>eficiencia</small>
                 </div>
@@ -588,49 +629,11 @@
                   <i class="fa-solid fa-battery-three-quarters"></i>
                 </div>
                 <span class="cycle-phase">Horario punta</span>
-                <h3>Descarga y Peak Shaving</h3>
+                <h3>Descarga y recorte de picos</h3>
                 <p>De 14:00 a 18:00 en verano evita comprar energía a $1.2850/kWh y recorta picos de demanda facturable, reduciendo consumo caro y cargos por demanda y distribución.</p>
                 <div class="cycle-stat">
                   <span>$1.28</span><small>MXN / kWh evitado</small>
                 </div>
-              </div>
-            </div>
-
-            <div class="sector-chips">
-              <div class="sector-chip">
-                <strong>01 Comercio</strong>
-                Cobro, comunicación, seguridad y refrigeración elegida.
-              </div>
-              <div class="sector-chip">
-                <strong>02 Restaurantes</strong>
-                Refrigeración elegida, iluminación, cobro e internet.
-              </div>
-              <div class="sector-chip">
-                <strong>03 Veterinarias</strong>
-                Conservación seleccionada, recepción y seguridad.
-              </div>
-              <div class="sector-chip">
-                <strong>04 Cafeterías</strong>
-                Refrigeración de leche, cobro e iluminación esencial.
-              </div>
-              <div class="sector-chip">
-                <strong>05 Farmacias</strong>
-                Cadena fría seleccionada, punto de venta y comunicación.
-              </div>
-            </div>
-
-            <div class="flow-013">
-              <div class="flow-card">
-                <strong>01 Evaluación de cargas críticas</strong>
-                <p>Revisión de qué consumos y equipos del negocio son indispensables durante una falla eléctrica, junto con contexto de alerta de red y plan de preparación para 7 días en Tijuana.</p>
-              </div>
-              <div class="flow-card">
-                <strong>02 Diseño para tu inmueble</strong>
-                <p>Definición de la configuración acorde a cargas, horas de respaldo, espacio disponible, distancias de cableado y condiciones eléctricas del establecimiento.</p>
-              </div>
-              <div class="flow-card">
-                <strong>03 Instalación cotizada por separado</strong>
-                <p>Instalación, paneles solares y materiales de conexión no vienen incluidos en el precio del equipo y se cotizan aparte; autonomía, conexión, compatibilidad, disponibilidad y vigencia se confirman al cotizar.</p>
               </div>
             </div>
           </div>
@@ -676,7 +679,7 @@
               <span class="kicker kicker-gold">Calculadora interactiva</span>
               <h2 class="title">Proyecta tu ahorro mensual</h2>
               <p class="lead">
-                Ajusta el nivel de uso del BESS sobre tu consumo en Punta. El número grande es lo que dejas de pagar cada mes con el diferencial tarifario GDMTH.
+                Ajusta cuánta energía de tu consumo en Punta quieres desplazar con el BESS. El número grande es lo que dejas de pagar al mes gracias al diferencial tarifario GDMTH (el arbitraje: comprar barato en Base y usar en Punta). La proyección asume un comercio con 20,000 kWh/mes en Punta. Para referencia, un DH200F de 215 kWh desplaza ≈ 6,000 kWh/mes en Punta; el número exacto de equipos se confirma en el dimensionamiento.
               </p>
             </div>
 
@@ -688,8 +691,8 @@
                   <span class="calc-number" id="comBigMonthly">12,080</span>
                   <span class="calc-per">MXN/mes</span>
                 </div>
-                <p class="calc-annual" id="comBigAnnual">$144,960 MXN anuales</p>
-                <p class="calc-kwh" id="comBigKwh">20,000 kWh desplazados al mes</p>
+                <p class="calc-annual" id="comBigAnnual">≈ $72,480 MXN en temporada de verano (6 meses con Punta)</p>
+                <p class="calc-kwh" id="comBigKwh">20,000 kWh desplazados al mes · ≈ 4 equipos DH200F</p>
               </div>
 
               <div class="calc-control">
@@ -707,12 +710,16 @@
                   <div class="tier-meter-fill" id="bessComTierMeter" style="width:100%"></div>
                 </div>
                 <p class="calc-readout" id="comSelectedReadout">
-                  <i class="fa-solid fa-bolt"></i>Arbitraje total del periodo punta · 20,000 kWh desplazados
+                  <i class="fa-solid fa-bolt"></i>Arbitraje total del periodo punta · 20,000 kWh desplazados al mes
                 </p>
               </div>
             </div>
 
-            <div class="grid-2">
+            <p class="bess-note" style="margin-top:1.25rem;">
+              <strong>Sobre el retorno:</strong> el retorno depende del dimensionamiento final, la ruta de pago (compra directa, PPA o financiamiento) y los ahorros adicionales por demanda y respaldo. Un DH200F (215 kWh) desplaza ≈ 6,000 kWh/mes en Punta. El número exacto de equipos y el ROI se confirman en el dimensionamiento con tus datos reales.
+            </p>
+
+            <div class="grid-2" style="margin-top:1.5rem;">
               <div class="info-panel">
                 <div class="bess-panel-header">
                   <h2 class="card-title-md">Economía del arbitraje GDMTH</h2>
@@ -739,7 +746,7 @@
                       <td class="num">$0.6721 / kWh</td>
                     </tr>
                     <tr>
-                      <td>Eficiencia de ciclo round-trip</td>
+                      <td>Eficiencia de ida y vuelta (round-trip)</td>
                       <td class="num">90%</td>
                     </tr>
                     <tr>
@@ -753,14 +760,14 @@
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  En Tijuana, bajo tarifa GDMTH, Punta (14:00–18:00) aplica en verano (mayo a octubre) y en invierno (noviembre a abril) el beneficio se concentra en Base (00:00–17:00 y 22:00–24:00); en tarifas domésticas CFE (1/1A–1F y DAC) no hay descuento nocturno general ni ahorro garantizado por cargar de noche.
+                  En Tijuana, bajo tarifa GDMTH, la Punta (14:00–18:00) aplica en verano (mayo a octubre). En invierno (noviembre a abril) no hay Punta formal y el beneficio se concentra en Base (00:00–17:00 y 22:00–24:00). En tarifas domésticas CFE (1/1A–1F y DAC) no hay descuento nocturno general ni ahorro garantizado por cargar de noche.
                 </p>
               </div>
 
               <div class="info-panel">
                 <div class="bess-panel-header">
-                  <h2 class="card-title-md">kW vs. kWh · Etapas 6 / 10 / 16 kWh</h2>
-                  <span class="bess-tag-teal">Base $0.604 MXN/kWh</span>
+                  <h2 class="card-title-md">Nivel de uso y equipos de referencia</h2>
+                  <span class="bess-tag-teal">Ahorro neto $0.604 MXN/kWh</span>
                 </div>
                 <table class="bess-table" id="comTierTable">
                   <thead>
@@ -799,9 +806,153 @@
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  Los <strong>kW</strong> definen qué puede encenderse a la vez (arranques de refrigeradores, bombas y compresores, corriente de batería, BMS y fase) y los <strong>kWh</strong> definen el tiempo de respaldo; sumar batería agrega energía pero no sube los kW del inversor, y las etapas de 6 / 10 / 16 kWh se cotizan aparte tras validar diseño y compatibilidad.
+                  Los <strong>kW</strong> definen qué puede encenderse a la vez (arranques de refrigeradores, bombas, compresores y corriente de batería). Los <strong>kWh</strong> definen cuánto tiempo dura el respaldo. Sumar batería agrega horas, pero no sube los kW del inversor. Las etapas de 6 / 10 / 16 kWh se cotizan aparte tras validar diseño y compatibilidad.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-teal">
+          <div class="container">
+            <div class="head">
+              <span class="kicker">Hardware</span>
+              <h2 class="title">Growatt WIT · Dyness DH200F</h2>
+              <p class="lead">
+                Plataforma comercial e industrial (C&amp;I) trifásica, con batería LFP (litio-ferrofosfato) y escalable: del gabinete DH200F de 100 kW / 215 kWh hasta configuraciones multi-MW con DH800Y. Más batería suma energía, pero no incrementa la potencia en kW del inversor. La instalación se cotiza por separado.
+              </p>
+            </div>
+
+            <div class="matrix-3">
+              <div class="matrix-cell">
+                <span class="kicker">Inversor · Growatt</span>
+                <h3>WIT Serie HU</h3>
+                <div class="matrix-metric">50–100 kW</div>
+                <ul class="matrix-list">
+                  <li>Híbrido trifásico 50–100 kW</li>
+                  <li>Escalable hasta 300 kW</li>
+                  <li>Carga desbalanceada al 100%</li>
+                  <li>UPS y arranque en negro (sin red CFE)</li>
+                  <li>98.2% eficiencia · IP66</li>
+                </ul>
+              </div>
+
+              <div class="matrix-cell">
+                <span class="kicker">Batería · Dyness</span>
+                <h3>DH200F / DH200Y / DH800Y</h3>
+                <div class="matrix-metric">215 kWh</div>
+                <ul class="matrix-list">
+                  <li>Gabinetes trifásicos LFP · 400 V AC</li>
+                  <li>DH200F: 100 kW / 215 kWh</li>
+                  <li>Escalable a 2.3 MWh con DH200Y</li>
+                  <li>Hasta 4.2 MW / 16.7 MWh con DH800Y</li>
+                </ul>
+              </div>
+
+              <div class="matrix-cell">
+                <span class="kicker">Adquisición</span>
+                <h3>Rutas de pago</h3>
+                <div class="matrix-metric">Flexible</div>
+                <ul class="matrix-list">
+                  <li>Compra directa</li>
+                  <li>PPA (un tercero financia e instala, sin inversión inicial)</li>
+                  <li>Financiamiento directo con fianza</li>
+                  <li>70% de anticipo + mensualidades</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-elevated">
+          <div class="container">
+            <div class="head">
+              <span class="kicker kicker-gold">Kits comerciales · Growatt + HOPE / Dyness</span>
+              <h2 class="title">Configuraciones a tu medida.</h2>
+              <p class="lead">
+                Del punto de venta a la plaza: cada kit parte de equipos reales de Growatt SPE 6000 US + HOPE (línea de baterías de litio de Growatt) o Dyness, y se ajusta a tus cargas críticas, espacio y meta de autonomía, hasta cubrir el 100% de tus cargas críticas. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
+              </p>
+            </div>
+
+            <div class="hw-grid" id="comKitsGrid"></div>
+
+          </div>
+        </section>
+
+        <section class="band band-light">
+          <div class="container">
+            <div class="head">
+              <span class="kicker">Proyectos pequeños · Baterías modulares</span>
+              <h2 class="title">Energía bien guardada. Respaldo bien pensado.</h2>
+              <p class="lead">
+                Si tu operación es más pequeña o buscas empezar por cargas puntuales, estas baterías Dyness se integran a un diseño modular. Una batería almacena energía; el inversor entrega potencia. Elegimos ambas piezas según tus cargas, horas de respaldo y espacio disponible.
+              </p>
+            </div>
+
+            <div class="cat-grid">
+              <article class="cat-card">
+                <div class="cat-media">
+                  <img
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-dl50f-catalogo-oficial-20261029.webp"
+                    alt="Batería Dyness DL5.0F montaje en pared o rack para pequeño comercio"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="cat-body">
+                  <span class="cat-meta">DYNESS DL5.0F · POR COTIZAR</span>
+                  <h3>Una base compacta. Espacio para crecer.</h3>
+                  <p>
+                    Batería de litio-ferrofosfato para cargas seleccionadas en pequeño y mediano comercio. Su ficha contempla pared, rack o suelo, con accesorios y límites de montaje que deben confirmarse.
+                  </p>
+                  <div class="cat-metrics">
+                    <div>
+                      <strong>5.12 kWh</strong>
+                      <span>ENERGÍA NOMINAL POR MÓDULO</span>
+                    </div>
+                    <div>
+                      <strong>51.2 V DC</strong>
+                      <span>TENSIÓN NOMINAL DE BATERÍA</span>
+                    </div>
+                  </div>
+                  <div class="cat-tags">
+                    <span>LFP · LiFePO₄</span>
+                    <span>CAN / RS485</span>
+                    <span>IP20 · uso interior</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="cat-card">
+                <div class="cat-media">
+                  <img
+                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp"
+                    alt="Batería Dyness PowerBrick SC en formato de piso para comercio"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="cat-body">
+                  <span class="cat-meta">DYNESS POWERBRICK SC · POR COTIZAR</span>
+                  <h3>Más reserva. Un formato de piso.</h3>
+                  <p>
+                    Para un proyecto que busca mayor almacenamiento en un solo equipo. La selección de refrigeración, bombas y operación comercial se confirma con mediciones, arranques y cargas simultáneas.
+                  </p>
+                  <div class="cat-metrics">
+                    <div>
+                      <strong>16.08 kWh</strong>
+                      <span>NOMINAL · 16.076 kWh EN FICHA</span>
+                    </div>
+                    <div>
+                      <strong>51.2 V DC</strong>
+                      <span>TENSIÓN NOMINAL DE BATERÍA</span>
+                    </div>
+                  </div>
+                  <div class="cat-tags">
+                    <span>LFP · LiFePO₄</span>
+                    <span>Pantalla LCD</span>
+                    <span>CAN / RS485</span>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -812,7 +963,7 @@
               <span class="kicker">Arquitectura · Red + Solar</span>
               <h2 class="title">Solar + BESS: dos estrategias que se suman</h2>
               <p class="lead">
-                No compiten entre sí: el EMS decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente, y el diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos; no se autoriza inyectar a CFE por cuenta propia ni hacer puentes entre fuentes.
+                No compiten entre sí. El EMS (sistema de gestión de energía) decide cada 15 minutos si conviene autoconsumir, cargar la batería o exportar el excedente bajo el contrato vigente. Un diseño con transferencia adecuada aísla de CFE para alimentar solo los circuitos críticos definidos.
               </p>
             </div>
 
@@ -850,164 +1001,106 @@
           </div>
         </section>
 
-        <section class="band band-teal">
-          <div class="container">
-            <div class="head">
-              <span class="kicker">Hardware</span>
-              <h2 class="title">Growatt WIT · Dyness DH200F</h2>
-              <p class="lead">
-                Plataforma C&amp;I trifásica, LFP y escalable: del gabinete DH200F de 100 kW / 215 kWh hasta configuraciones multi-MW con DH800Y; más batería suma energía pero no incrementa la potencia en kW del inversor, y la instalación se cotiza por separado.
-              </p>
-            </div>
-
-            <div class="matrix-3">
-              <div class="matrix-cell">
-                <span class="kicker">Inversor · Growatt</span>
-                <h3>WIT Serie HU</h3>
-                <div class="matrix-metric">50–100 kW</div>
-                <ul class="matrix-list">
-                  <li>Híbrido trifásico 50–100 kW</li>
-                  <li>Escalable hasta 300 kW</li>
-                  <li>Carga desbalanceada al 100%</li>
-                  <li>UPS, arranque en negro</li>
-                  <li>98.2% eficiencia · IP66</li>
-                </ul>
-              </div>
-
-              <div class="matrix-cell">
-                <span class="kicker">Batería · Dyness</span>
-                <h3>DH200F / DH200Y / DH800Y</h3>
-                <div class="matrix-metric">215 kWh</div>
-                <ul class="matrix-list">
-                  <li>Gabinetes trifásicos LFP · 400 V AC</li>
-                  <li>DH200F: 100 kW / 215 kWh</li>
-                  <li>Escalable a 2.3 MWh con DH200Y</li>
-                  <li>Hasta 4.2 MW / 16.7 MWh con DH800Y</li>
-                </ul>
-              </div>
-
-              <div class="matrix-cell">
-                <span class="kicker">Adquisición</span>
-                <h3>Rutas de pago</h3>
-                <div class="matrix-metric">Flexible</div>
-                <ul class="matrix-list">
-                  <li>Compra directa</li>
-                  <li>PPA (financiado e instalado, sin inversión inicial)</li>
-                  <li>Financiamiento directo con fianza</li>
-                  <li>70% de anticipo + mensualidades</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section class="band band-elevated">
           <div class="container">
-            <div class="head">
-              <span class="kicker kicker-gold">Kits comerciales · Growatt + HOPE / Dyness</span>
-              <h2 class="title">Siete configuraciones. Un dimensionamiento a tu medida.</h2>
-              <p class="lead">
-                Del punto de venta a la plaza: cada kit parte de una apariencia blanca real de Growatt SPE 6000 US + HOPE o Dyness, y se ajusta a tus cargas críticas, espacio y meta de autonomía — escalable hasta el 100%. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
-              </p>
+            <div class="head is-split">
+              <div>
+                <span class="kicker kicker-gold">Preguntas frecuentes · Notas técnicas</span>
+                <h2 class="title">Lo que conviene saber antes de cotizar</h2>
+                <p class="lead">
+                  Aquí están los detalles que un comprador cuidadoso suele preguntar. Si tienes una duda distinta, la resolvemos en el dimensionamiento sin costo.
+                </p>
+              </div>
             </div>
 
-            <div class="hw-grid" id="comKitsGrid"></div>
-
-          </div>
-        </section>
-
-        <section class="band band-light">
-          <div class="container">
-            <div class="head">
-              <span class="kicker">Ingeniería que se adapta a tu espacio</span>
-              <h2 class="title">Energía bien guardada. Respaldo bien pensado.</h2>
-              <p class="lead">
-                Una batería almacena energía. El inversor entrega potencia. Elegimos ambas piezas según tus cargas, horas de respaldo y espacio disponible en tu comercio.
-              </p>
-            </div>
-
-            <div class="cat-grid">
-              <article class="cat-card">
-                <div class="cat-media">
-                  <img
-                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-dl50f-catalogo-oficial-20261029.webp"
-                    alt="Batería Dyness DL5.0F montaje en pared o rack para pequeño comercio"
-                    loading="lazy"
-                  >
+            <div class="grid-2 faq-mobile-grid">
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">01 · Autonomía</span>
+                  <i class="fa-solid fa-calendar-days"></i>
                 </div>
-                <div class="cat-body">
-                  <span class="cat-meta">DYNESS DL5.0F · POR COTIZAR</span>
-                  <h3>Una base compacta. Espacio para crecer.</h3>
-                  <p>
-                    Batería de litio-ferrofosfato para cargas seleccionadas en pequeño y mediano comercio. Su ficha contempla pared, rack o suelo, con accesorios y límites de montaje que deben confirmarse.
-                  </p>
-                  <div class="cat-metrics">
-                    <div>
-                      <strong>5.12 kWh</strong>
-                      <span>ENERGÍA NOMINAL POR MÓDULO</span>
-                    </div>
-                    <div>
-                      <strong>51.2 V DC</strong>
-                      <span>TENSIÓN NOMINAL DE BATERÍA</span>
-                    </div>
-                  </div>
-                  <div class="cat-tags">
-                    <span>LFP · LiFePO₄</span>
-                    <span>CAN / RS485</span>
-                    <span>IP20 · uso interior</span>
-                  </div>
-                  <p class="cat-note">
-                    Imagen referencial. No es una instalación de SOLARK; accesorios y montaje sujetos a cotización. Ficha: 4.864 kWh útiles DC por módulo, antes de pérdidas AC. La expansión añade energía, no potencia al inversor. Conjunto Growatt/Dyness sujeto a validación de modelos, firmware y BMS.
-                  </p>
-                  <a class="cat-link" href="https://www.dyness.com/energy-storage-products" rel="noopener noreferrer" target="_blank">
-                    <span>Ver línea Dyness</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
+                <h3 class="card-title-md">¿El BESS me da 7 días de autonomía?</h3>
+                <p class="bess-note">
+                  No. El "plan de 7 días" es de preparación ante escenarios de contingencia. La autonomía real del banco depende de las cargas críticas, la capacidad instalada y el dimensionamiento; se confirma caso por caso.
+                </p>
               </article>
 
-              <article class="cat-card">
-                <div class="cat-media">
-                  <img
-                    src="https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp"
-                    alt="Batería Dyness PowerBrick SC en formato de piso para comercio"
-                    loading="lazy"
-                  >
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">02 · Red CFE</span>
+                  <i class="fa-solid fa-plug-circle-bolt"></i>
                 </div>
-                <div class="cat-body">
-                  <span class="cat-meta">DYNESS POWERBRICK SC · POR COTIZAR</span>
-                  <h3>Más reserva. Un formato de piso.</h3>
-                  <p>
-                    Para un proyecto que busca mayor almacenamiento en un solo equipo. La selección de refrigeración, bombas y operación comercial se confirma con mediciones, arranques y cargas simultáneas.
-                  </p>
-                  <div class="cat-metrics">
-                    <div>
-                      <strong>16.08 kWh</strong>
-                      <span>NOMINAL · 16.076 kWh EN FICHA</span>
-                    </div>
-                    <div>
-                      <strong>51.2 V DC</strong>
-                      <span>TENSIÓN NOMINAL DE BATERÍA</span>
-                    </div>
-                  </div>
-                  <div class="cat-tags">
-                    <span>LFP · LiFePO₄</span>
-                    <span>Pantalla LCD</span>
-                    <span>CAN / RS485</span>
-                  </div>
-                  <p class="cat-note">
-                    Imagen referencial. No es una instalación de SOLARK; accesorios y montaje sujetos a cotización. Ficha: 15.272 kWh útiles DC. Ruedas y accesorios según edición y cotización; no se anuncian incluidos. Capacidad, potencia, montaje y disponibilidad se verifican antes de contratar.
-                  </p>
-                  <a class="cat-link" href="https://www.dyness.com/energy-storage-products" rel="noopener noreferrer" target="_blank">
-                    <span>Ver línea Dyness</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
+                <h3 class="card-title-md">¿Puedo inyectar excedentes a CFE?</h3>
+                <p class="bess-note">
+                  Solo bajo el contrato vigente y las reglas aplicables. No se autoriza inyección por cuenta propia ni puentes entre fuentes. Cualquier interconexión se valida con CFE y con el diseño eléctrico.
+                </p>
               </article>
-            </div>
 
-            <div class="cat-banner">
-              Esta línea Dyness se cotiza por separado. Los precios de los kits Growatt/HOPE más arriba corresponden sólo a esos kits; no se trasladan a una batería Dyness. La ficha menciona compatibilidad por marcas, pero no aprueba por sí sola una pareja concreta de inversor, batería y firmware.
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">03 · Operación sanitaria</span>
+                  <i class="fa-solid fa-temperature-low"></i>
+                </div>
+                <h3 class="card-title-md">¿El BESS sustituye el monitoreo de temperatura?</h3>
+                <p class="bess-note">
+                  No. En refrigeración sanitaria o veterinaria, los protocolos sanitarios y el monitoreo de temperatura siguen siendo responsabilidad del comercio. El BESS no altera ni prueba producto sensible.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">04 · Transferencia</span>
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué es un ATS y por qué no lo incluye?</h3>
+                <p class="bess-note">
+                  Un ATS (transferencia automática) cambia de fuente solo. El selector manual I-0-II que instalamos es para aislamiento o mantenimiento y no sustituye un ATS automático. Si tu operación lo requiere, se cotiza aparte.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">05 · Alcance del equipo</span>
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué incluye el precio del DH200F?</h3>
+                <p class="bess-note">
+                  Solo el equipo. Instalación, paneles solares, materiales de conexión y obra eléctrica se cotizan por separado. La disponibilidad y la vigencia se confirman al cotizar.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">06 · Esquema financiero</span>
+                  <i class="fa-solid fa-file-contract"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué es PPA?</h3>
+                <p class="bess-note">
+                  Un acuerdo de compra de energía: un tercero financia e instala el sistema y tú pagas una tarifa mensual por la energía, sin inversión inicial.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">07 · Compatibilidad</span>
+                  <i class="fa-solid fa-battery-full"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué es HOPE?</h3>
+                <p class="bess-note">
+                  Línea de baterías de litio de Growatt compatible con el inversor SPE 6000 US. La compatibilidad exacta entre inversor, batería y BMS se confirma al cotizar.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">08 · Retorno</span>
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3 class="card-title-md">¿Cuánto tarda el retorno?</h3>
+                <p class="bess-note">
+                  Depende del dimensionamiento, la ruta de pago (compra directa, PPA o financiamiento) y los ahorros adicionales por demanda, respaldo y posibles incentivos. Se calcula en el dimensionamiento con tus datos reales.
+                </p>
+              </article>
             </div>
           </div>
         </section>
@@ -1018,8 +1111,23 @@
               <span class="kicker kicker-gold">Siguiente paso</span>
               <h2 class="title">Diagnóstico y dimensionamiento sin costo</h2>
               <p class="lead">
-                Revisamos acometida 127 V y/o 220 V (frente a 120/240 V ref. US), fases, familia de breakers, conductor, neutro, puesta a tierra continua, entrada CFE protegida, banco/BMS, selector/bypass manual I–0–II (aislamiento o mantenimiento, no ATS automático por sí solo) y subtablero de cargas críticas, junto con un plan de contingencia para 7 días en Tijuana.
+                Revisamos tu instalación eléctrica completa y definimos qué respaldar, cómo y con qué equipo. Sin costo y sin compromiso.
               </p>
+            </div>
+
+            <div class="flow-013">
+              <div class="flow-card">
+                <strong>01 Evaluación de cargas críticas</strong>
+                <p>Revisión de qué consumos y equipos del negocio son indispensables durante una falla eléctrica, con contexto de alerta de red y un plan de preparación ante escenarios de contingencia.</p>
+              </div>
+              <div class="flow-card">
+                <strong>02 Diseño para tu inmueble</strong>
+                <p>Definición de la configuración acorde a cargas, horas de respaldo, espacio disponible, distancias de cableado y condiciones eléctricas del establecimiento.</p>
+              </div>
+              <div class="flow-card">
+                <strong>03 Instalación cotizada por separado</strong>
+                <p>Instalación, paneles solares y materiales de conexión no vienen incluidos en el precio del equipo y se cotizan aparte. Autonomía, conexión, compatibilidad, disponibilidad y vigencia se confirman al cotizar.</p>
+              </div>
             </div>
 
             <div class="img-cta-grid">

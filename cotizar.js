@@ -76,6 +76,22 @@ function renderQuotePageItems() {
         max-width: 740px;
         margin-bottom: 2.25rem;
       }
+      .qtz-head.is-centered {
+        max-width: 860px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      .qtz-head.is-centered .qtz-kicker,
+      .qtz-head.is-centered .qtz-title,
+      .qtz-head.is-centered .qtz-lead {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .qtz-head.is-centered .qtz-title {
+        margin-bottom: 0.8rem;
+      }
       .qtz-kicker {
         display: inline-block;
         font-family: var(--font-mono);
@@ -264,7 +280,7 @@ function renderQuotePageItems() {
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/3862384/pexels-photo-3862384.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Levantamiento y cotización de sistemas solares y almacenamiento"
             class="bess-sub-hero-img"
           >
@@ -294,7 +310,7 @@ function renderQuotePageItems() {
 
         <section class="qtz-band qtz-band-light">
           <div class="container">
-            <div class="qtz-head">
+            <div class="qtz-head is-centered">
               <span class="qtz-kicker">Cotización directa</span>
               <h2 class="qtz-title">Expediente de partidas y datos del proyecto</h2>
               <p class="qtz-lead">
@@ -306,14 +322,6 @@ function renderQuotePageItems() {
               <div class="qtz-panel-left">
                 <div class="qtz-panel-top">
                   <h3 class="qtz-panel-title">Partidas del expediente</h3>
-                  <div class="qtz-quick-links">
-                    <a href="#productos" data-route="productos" class="btn-secondary btn-compact">
-                      <span>Equipos</span>
-                    </a>
-                    <a href="#servicios" data-route="servicios" class="btn-secondary btn-compact">
-                      <span>Servicios</span>
-                    </a>
-                  </div>
                 </div>
 
                 <div id="quotePageItemsContainer" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;"></div>

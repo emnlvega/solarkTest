@@ -150,49 +150,6 @@
     });
   }
 
-
-  function renderResidentialKitsGrid() {
-    const icons = ['fa-bolt', 'fa-battery-full', 'fa-house-bolt', 'fa-plug', 'fa-layer-group', 'fa-microchip', 'fa-shield-halved'];
-    const catalog = window.SOLARK_CATALOG && typeof window.SOLARK_CATALOG.getKits === 'function'
-      ? window.SOLARK_CATALOG.getKits()
-      : [];
-
-    if (!catalog.length && typeof window.SOLARK_CATALOG?.load === 'function') {
-      window.SOLARK_CATALOG.load().then(() => {
-        const grid = document.querySelector('.band-elevated .hw-grid');
-        if (grid) grid.innerHTML = renderResidentialKitsGrid();
-      });
-    }
-
-    return catalog.map((kit, idx) => {
-      const priceText = kit.priceLabel || (typeof kit.price === 'number' ? `$${Number(kit.price).toLocaleString('es-MX', { minimumFractionDigits: kit.price % 1 === 0 ? 0 : 2 })} MXN` : 'POR COTIZAR');
-      const actionHtml = typeof kit.price === 'number'
-        ? `<button type="button" class="btn-primary add-res-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
-        : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`;
-      return `
-        <div class="hw-item">
-          <div class="hw-media">
-            <img src="${kit.image}" alt="${kit.imageAlt || kit.title}" loading="lazy">
-          </div>
-          <div class="hw-body">
-            <div class="hw-card-head">
-              <i class="fa-solid ${icons[idx] || 'fa-bolt'}"></i>
-              <span>${kit.badge}</span>
-            </div>
-            <h3>${kit.title}</h3>
-            <div class="kit-price">${priceText}</div>
-            <ul class="hw-specs">
-              ${(kit.specs || []).map((s) => `<li>${s.k}: ${s.v}</li>`).join('')}
-            </ul>
-            <div class="cat-note">
-              ${actionHtml}
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
   function drawHomeStructure(ctx, hx, hy, hw, hh, isActiveLoad, accentColor, timeMs) {
     const roofPeakY = hy - hh * 0.45;
     const roofOverhang = Math.max(8, hw * 0.14);
@@ -679,7 +636,7 @@
     ctx.fillStyle = textMain;
     ctx.fillText('INVERSOR + BESS', midCenterX, midLine1);
     ctx.fillStyle = textMain;
-    ctx.fillText('Onda pura < 3% THD', midCenterX, midLine2);
+    ctx.fillText('Onda pura estable', midCenterX, midLine2);
     ctx.fillStyle = textMuted;
     ctx.fillText('6 kW · 5.12–16.08 kWh', midCenterX, midLine3);
 
@@ -712,7 +669,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/12284244/pexels-photo-12284244.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Residencia moderna con energía solar y respaldo en área técnica"
             class="bess-sub-hero-img"
           >
@@ -721,15 +678,15 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">BESS Residencial: tu casa encendida sin cortes ni sobresaltos</h1>
+                <h1 class="hero-title">Tu casa encendida sin cortes ni sobresaltos</h1>
                 <p class="hero-subtitle">
-                  Los bancos de energía y sistemas de respaldo ya son el presente y el futuro de tu hogar en Tijuana y Playas de Tijuana: escalables hasta el 100% de autonomía y diseñados a la medida de tus cargas críticas con SOLARK.
+                  Un BESS (sistema de almacenamiento con baterías) guarda energía para que tu hogar siga funcionando cuando falla CFE. En SOLARK diseñamos el sistema a la medida de tus cargas críticas —refrigerador, iluminación, Wi-Fi y seguridad— en Tijuana y Playas de Tijuana, y lo escalamos hasta cubrir el 100% de tus cargas críticas.
                 </p>
                 <div class="hero-cta-row">
-                  <button type="button" class="btn-primary add-sku" data-sku="BESS-SPE6K">
-                    <i class="fa-solid fa-cart-plus"></i>
-                    <span>Agregar kit residencial</span>
-                  </button>
+                  <a href="#resKitsGrid" class="btn-primary">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Ver kits residenciales</span>
+                  </a>
                   <a href="https://wa.me/526643299742" target="_blank" rel="noopener noreferrer" class="btn-secondary">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span>Evaluación WhatsApp · +52 664 329 9742</span>
@@ -740,14 +697,54 @@
           </div>
         </section>
 
+        <section class="band band-light">
+          <div class="container">
+            <div class="head">
+              <span class="kicker">En simple</span>
+              <h2 class="title">¿Qué es un BESS y qué gano en casa?</h2>
+              <p class="lead">
+                Un BESS es una pila grande para tu casa: guarda energía de la red o de tus paneles solares y la usa cuando falta CFE o cuando el consumo se dispara. No tienes que cambiar tu instalación ni tu forma de vivir; el sistema decide solo cuándo cargar y cuándo respaldar. Estos son los tres beneficios que notarás.
+              </p>
+            </div>
+
+            <div class="dual-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+              <article class="dual-card">
+                <span class="dual-label">Beneficio 01 · Respaldo</span>
+                <h3><i class="fa-solid fa-shield-halved"></i>La casa no se apaga</h3>
+                <p>
+                  Refrigerador, luces, Wi-Fi, CCTV y portón siguen funcionando cuando CFE falla. Solo respaldamos los circuitos que tú elijas como críticos.
+                </p>
+              </article>
+              <article class="dual-card is-primary">
+                <span class="dual-label">Beneficio 02 · Solar</span>
+                <h3><i class="fa-solid fa-solar-panel"></i>Aprovechas el sol, con o sin paneles</h3>
+                <p>
+                  Empieza solo con red y crece a solar cuando quieras. Con paneles, el sistema carga con sol durante el día y respalda de noche o durante un corte.
+                </p>
+              </article>
+              <article class="dual-card">
+                <span class="dual-label">Beneficio 03 · Tranquilidad</span>
+                <h3><i class="fa-solid fa-house-chimney"></i>Sin sobresaltos ni pérdidas</h3>
+                <p>
+                  Evitas perder comida en el refri, interrumpir el home office, dejar sin red la alarma o quedarte sin clima en verano.
+                </p>
+              </article>
+            </div>
+
+            <p class="bess-note" style="margin-top:1.25rem;">
+              <strong>kW vs kWh, en simple:</strong> los kW definen qué puede encenderse a la vez (refrigerador, clima, bomba, microondas y arranques o corriente de batería). Los kWh definen cuántas horas dura el respaldo. Más batería suma horas, no sube los kW del inversor.
+            </p>
+          </div>
+        </section>
+
         <section class="band band-elevated">
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker kicker-gold">Presente y futuro en tu vivienda</span>
-                <h2 class="title">Espacios reales, diseño a la medida y ciclo del banco</h2>
+                <span class="kicker kicker-gold">Operación diaria en casa</span>
+                <h2 class="title">Cómo opera tu banco en casa</h2>
                 <p class="lead">
-                  Cada hogar tiene consumos y prioridades distintas: integramos el equipo blanco en garage, cuarto de servicio o patio técnico junto al centro de carga, escalando por etapas según tus necesidades reales.
+                  Cada hogar tiene consumos y prioridades distintas. Integramos el equipo en garage, cuarto de servicio o patio técnico junto al centro de carga, y lo escalamos por etapas. El sistema alterna entre tres estados: carga, respaldo y aislamiento.
                 </p>
               </div>
             </div>
@@ -777,42 +774,39 @@
               <div class="cycle-step">
                 <div class="cycle-marker">
                   <span class="cycle-num">01</span>
-                  <i class="fa-solid fa-magnifying-glass-chart"></i>
-                  <span class="cycle-phase">Diagnóstico de hogar</span>
+                  <i class="fa-solid fa-plug-circle-bolt"></i>
                 </div>
-                <h3>Evaluación de cargas críticas</h3>
-                <p>Revisamos refrigerador, iluminación, Wi-Fi, seguridad y arranques en casa antes de definir potencia y capacidad.</p>
+                <span class="cycle-phase">Carga</span>
+                <h3>Carga solar o de red</h3>
+                <p>El banco se carga durante el día con los paneles (si los tienes) o en ventanas programadas desde CFE. La corriente se limita al banco, al inversor y al circuito.</p>
                 <div class="cycle-stat">
-                  <span>01</span>
-                  <small>cargas reales y prioridades</small>
+                  <span>90%</span><small>eficiencia de ida y vuelta</small>
                 </div>
               </div>
 
               <div class="cycle-step">
                 <div class="cycle-marker">
                   <span class="cycle-num">02</span>
-                  <i class="fa-solid fa-compass-drafting"></i>
-                  <span class="cycle-phase">Arquitectura limpia</span>
+                  <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h3>Diseño a la medida del inmueble</h3>
-                <p>Ubicamos el banco en garage, cuarto de servicio o patio técnico con acometida, protecciones y aislamiento adecuados.</p>
+                <span class="cycle-phase">Respaldo</span>
+                <h3>Respaldo activo en casa</h3>
+                <p>Ante un corte o un pico de consumo, el banco alimenta refrigeración, iluminación, Wi-Fi y circuitos críticos. No toda la casa entra al respaldo: se define qué circuitos respaldar.</p>
                 <div class="cycle-stat">
-                  <span>100%</span>
-                  <small>escalable por etapas</small>
+                  <span>UPS</span><small>respaldo instantáneo</small>
                 </div>
               </div>
 
               <div class="cycle-step">
                 <div class="cycle-marker">
                   <span class="cycle-num">03</span>
-                  <i class="fa-solid fa-wrench"></i>
-                  <span class="cycle-phase">Cotización clara</span>
+                  <i class="fa-solid fa-battery-three-quarters"></i>
                 </div>
-                <h3>Instalación y respaldo continuo</h3>
-                <p>Instalación, paneles y materiales de conexión cotizados aparte según distancias, tablero, mejoras y vigencia.</p>
+                <span class="cycle-phase">Aislamiento</span>
+                <h3>Aislamiento seguro de CFE</h3>
+                <p>Un selector manual I–0–II (red, apagado y banco) permite aislar el sistema para mantenimiento. No sustituye a un ATS automático, pero evita puentes entre fuentes.</p>
                 <div class="cycle-stat">
-                  <span>ms</span>
-                  <small>transición ordenada en respaldo</small>
+                  <span>I–0–II</span><small>selector manual</small>
                 </div>
               </div>
             </div>
@@ -825,7 +819,7 @@
               <span class="kicker">Autonomía doméstica · Estimador local</span>
               <h2 class="title">Simulador de respaldo en casa</h2>
               <p class="lead">
-                Preset Hogar esencial (350 W carga promedio, 8 h/día, 0 Wp paneles, 5 h solares pico, 700 W arranque, reserva 5%, eficiencia AC 90% y autoconsumo 75 W DC de referencia publicada; 20.5 h orientativas en batería sola sobre 2.8 kWh/día AC, 9.5 kWh DC tras reserva y 463.9 W DC). Estimación educativa, no autonomía confirmada.
+                Partimos del preset "Hogar esencial" (350 W de carga promedio, 8 h/día, sin paneles, 5 h solares pico, reserva 5% y eficiencia 90%) para que veas cómo cambia la autonomía al mover cada valor. Es una estimación educativa: el diseño real se define con un diagnóstico en tu casa.
               </p>
             </div>
 
@@ -858,11 +852,11 @@
                       <input type="number" id="resSurgeInput" min="0" max="25000" step="50" value="${resSurgeW}">
                     </label>
                     <label class="mini-field">
-                      <span>Paneles (Wp) · H solar pico</span>
+                      <span>Paneles (Wp) · 5 h sol pico</span>
                       <input type="number" id="resPvInput" min="0" max="25000" step="100" value="${resPvWp}">
                     </label>
                     <label class="mini-field">
-                      <span>Reserva % · Ef. % · Autocons. W DC</span>
+                      <span>Autoconsumo inversor (W DC)</span>
                       <input type="number" id="resSelfInput" min="0" max="500" step="5" value="${resSelfW}">
                     </label>
                   </div>
@@ -907,10 +901,10 @@
         <section class="band band-void">
           <div class="container">
             <div class="head">
-              <span class="kicker">Continuidad, cargas críticas y paneles</span>
-              <h2 class="title">Cargas del hogar, solares y red CFE</h2>
+              <span class="kicker">Cómo encaja en tu casa</span>
+              <h2 class="title">Arquitectura simple, respaldo claro</h2>
               <p class="lead">
-                En el perfil 01 Hogar, las cargas críticas de referencia son refrigerador, iluminación, internet y seguridad: no todo entra automáticamente al respaldo ni pueden respaldarse todos los circuitos sin coincidir potencia, tensión y transferencia aprobada, ni garantizar depender indefinidamente de CFE durante semanas solo con batería sin considerar generación solar, clima, sombras, orientación y temporada.
+                No toda la casa entra al respaldo: se eligen los circuitos críticos y se calcula la potencia (kW) y la energía (kWh) que necesitan. El sistema se integra en garage, cuarto de servicio o patio técnico, junto al centro de carga, y se puede escalar por etapas.
               </p>
             </div>
 
@@ -930,12 +924,9 @@
             <div class="grid-2">
               <article class="dual-card">
                 <span class="dual-label">Estrategia A · Paneles con CFE</span>
-                <h3><i class="fa-solid fa-solar-panel"></i>Compensación sin descuento nocturno</h3>
+                <h3><i class="fa-solid fa-solar-panel"></i>Aprovechas paneles que ya tienes</h3>
                 <p>
-                  Quienes ya tienen paneles pueden almacenar energía en banco con inversor híbrido compatible y, con función de respaldo y transferencia adecuada que aísle de CFE en un corte, alimentar solo circuitos críticos definidos (revisando inversor existente, compatibilidad, transferencia, tablero y cargas).
-                </p>
-                <p class="bess-note">
-                  En tarifas domésticas CFE (1/1A–1F y DAC) no hay descuento nocturno general ni ahorro garantizado por cargar de noche; no se autoriza inyección a CFE por cuenta propia.
+                  Si ya tienes paneles, puedes almacenar energía en un banco con inversor híbrido compatible y, con función de respaldo y transferencia adecuada, alimentar solo los circuitos críticos definidos durante un corte. Se revisa el inversor existente, la compatibilidad, la transferencia, el tablero y las cargas.
                 </p>
               </article>
 
@@ -943,7 +934,7 @@
                 <span class="dual-label">Estrategia B · Recomendada</span>
                 <h3><i class="fa-solid fa-battery-three-quarters"></i>Recarga CFE + doble MPPT en isla</h3>
                 <p>
-                  Admite recarga desde CFE y doble MPPT para opción solar (el PV recomendado de 9 kWp no implica paneles incluidos). En 01 con sol atiende cargas y carga batería; en 02 con falla de CFE aísla y respalda circuitos elegidos; en 03 si el corte se prolonga, con sol y equipo en isla apoya cargas y recarga el banco según clima, sombras, orientación y temporada.
+                  El sistema admite recarga desde CFE y doble MPPT (el seguidor de máxima potencia del inversor, listo para conectar paneles). Con sol, atiende cargas y carga batería; si CFE falla, aísla y respalda circuitos elegidos; si el corte se prolonga, con sol y equipo en isla apoya cargas y recarga el banco según clima, sombras, orientación y temporada.
                 </p>
               </article>
             </div>
@@ -951,23 +942,23 @@
             <div class="matrix-3" style="margin-top: 1.5rem;">
               <div class="matrix-cell">
                 <span class="matrix-metric">01</span>
-                <h3 class="card-title-md">Cargas críticas del perfil 01 Hogar</h3>
+                <h3 class="card-title-md">Circuitos críticos</h3>
                 <p>
-                  Refrigerador, iluminación, internet y seguridad como referencia: no todo entra de forma automática ni se respaldan todos los circuitos sin coincidencia técnica.
+                  Refrigerador, iluminación, internet y seguridad como referencia. Solo entra lo que cabe en la potencia y la energía del sistema; cada circuito se valida según potencia, tensión y transferencia.
                 </p>
               </div>
               <div class="matrix-cell">
                 <span class="matrix-metric">02</span>
-                <h3 class="card-title-md">Revisión previa en vivienda</h3>
+                <h3 class="card-title-md">Conexión</h3>
                 <p>
-                  Distancias, circuitos y arranques simultáneos; conexión 127/220 V (vs. 120/240 V ref. US), fases, breakers, conductor, neutro, tierra y selector/bypass I–0–II; solar: paneles, estructura, orientación, cableado y sombras.
+                  Entrada CFE protegida → inversor + banco/BMS → selector I–0–II → subtablero de cargas críticas. Se revisan 127/220 V, fases, breakers, neutro y puesta a tierra.
                 </p>
               </div>
               <div class="matrix-cell">
                 <span class="matrix-metric">03</span>
-                <h3 class="card-title-md">Aislamiento I–0–II y sin puentes</h3>
+                <h3 class="card-title-md">Con o sin paneles</h3>
                 <p>
-                  El selector/bypass manual sirve para aislamiento o mantenimiento (no es ATS automático por sí solo). Sin puentes entre fuentes ni inyección propia.
+                  Funciona solo con red y crece a solar cuando quieras. Paneles, estructura, cableado e instalación se cotizan aparte y se validan en el diseño.
                 </p>
               </div>
             </div>
@@ -979,26 +970,26 @@
                 <ul class="ledger-rows">
                   <li>
                     <span class="ledger-idx">01</span>
-                    <span><strong>kW</strong> es la potencia continua del inversor para cargas simultáneas y picos de arranque (refrigeradores, bombas, compresores o aire acondicionado), limitada también por corriente de batería, BMS y fase.</span>
+                    <span><strong>kW</strong> es la potencia del inversor para encender varias cosas a la vez (refrigerador + clima + bomba) y para el arranque de motores. Sumar batería no sube los kW.</span>
                   </li>
                   <li>
                     <span class="ledger-idx">02</span>
-                    <span><strong>kWh</strong> es el tanque que define las horas de respaldo: sumar batería compatible agrega energía, no sube los kW del inversor. Opciones de <strong>6 / 10 / 16 kWh</strong> por cotizar y validar en diseño y compatibilidad, escalables hasta lograr el 100% de autonomía en casa si cumplen potencia, compatibilidad y dimensionamiento.</span>
+                    <span><strong>kWh</strong> es el tamaño del tanque: define cuántas horas dura el respaldo. Con <strong>6, 10 o 16 kWh</strong> cambia la autonomía; las etapas se cotizan aparte tras validar compatibilidad y diseño.</span>
                   </li>
                 </ul>
               </div>
 
               <div class="ledger-col">
-                <span class="card-label">Arquitectura de conexión y claridad técnica</span>
-                <h3 class="card-title-md" style="margin-top: 0.35rem;">Revisión en inmueble y claridad técnica</h3>
+                <span class="card-label">Arquitectura y claridad técnica</span>
+                <h3 class="card-title-md" style="margin-top: 0.35rem;">Qué se valida en tu hogar</h3>
                 <ul class="ledger-rows">
                   <li>
                     <span class="ledger-idx">03</span>
-                    <span>Integración: entrada CFE protegida → inversor + batería/BMS → salida protegida con selector/bypass manual I–0–II → subtablero de cargas críticas, validando acometida 127 V / 220 V (frente a 120/240 V ref. US), fases, familia de breakers, conductor, neutro y puesta a tierra continua.</span>
+                    <span><strong>Integración:</strong> entrada CFE protegida → inversor + batería/BMS → salida con selector I–0–II → subtablero de cargas críticas. Revisamos 127/220 V, fases, familia de breakers, conductor, neutro y puesta a tierra.</span>
                   </li>
                   <li>
                     <span class="ledger-idx">04</span>
-                    <span>Aclara antes de decidir: 3 kW y 3 kWh no son lo mismo; la autonomía real depende de cargas, picos y pérdidas; no se garantiza autosuficiencia por semanas solo con batería ni carga nocturna más barata en tarifas domésticas; instalación, paneles y todos los circuitos requieren validación y cotización aparte.</span>
+                    <span><strong>Antes de decidir:</strong> el respaldo no es para toda la casa ni ilimitado. La autonomía real depende de las cargas, los picos, las pérdidas y la generación solar. Todo se define en el dimensionamiento.</span>
                   </li>
                 </ul>
               </div>
@@ -1009,15 +1000,117 @@
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
-              <span class="kicker kicker-gold">7 Kits residenciales · Blancos reales</span>
-              <h2 class="title">Configuraciones residenciales GROWATT + HOPE y Dyness</h2>
+              <span class="kicker kicker-gold">Kits residenciales · Growatt + HOPE / Dyness</span>
+              <h2 class="title">Configuraciones a la medida de tu hogar</h2>
               <p class="lead">
-                Apariencia blanca real de los equipos confirmados (Growatt SPE 6000 US + HOPE / Dyness) en entornos residenciales, escalables hasta el 100% de autonomía y diseñados a la medida de cada hogar. Fuentes reales: rocksolar.io, growattportable.com, self2solar.com, igrowattinverter.com y passolar.co; homologando y superando referencias de Eco-Worthy, Growatt, Dyness y Victron.
+                Cada kit parte de equipos reales —Growatt SPE 6000 US + HOPE (línea de baterías de litio de Growatt) o Dyness— y se ajusta a tus cargas críticas, espacio y meta de autonomía. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalación y materiales van por separado.
               </p>
             </div>
 
-            <div class="hw-grid">
-              ${renderResidentialKitsGrid()}
+            <div class="hw-grid" id="resKitsGrid"></div>
+          </div>
+        </section>
+
+        <section class="band band-void">
+          <div class="container">
+            <div class="head is-split">
+              <div>
+                <span class="kicker kicker-gold">Preguntas frecuentes · Notas técnicas</span>
+                <h2 class="title">Lo que conviene saber antes de cotizar</h2>
+                <p class="lead">
+                  Aquí están los detalles que un comprador cuidadoso suele preguntar. Si tienes una duda distinta, la resolvemos en el diagnóstico sin costo.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-2 faq-mobile-grid">
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">01 · Autonomía</span>
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3 class="card-title-md">¿Cuántas horas de respaldo tengo?</h3>
+                <p class="bess-note">
+                  Depende de la carga promedio, el pico de arranque, la capacidad del banco y la generación solar. En el simulador puedes ver una estimación; el número exacto se define con un diagnóstico en tu casa.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">02 · Energía solar</span>
+                  <i class="fa-solid fa-solar-panel"></i>
+                </div>
+                <h3 class="card-title-md">¿Necesito paneles solares?</h3>
+                <p class="bess-note">
+                  No. El sistema funciona solo con red CFE. Los paneles son un complemento que extiende la autonomía y reduce consumo, y se pueden agregar después si el inversor lo permite.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">03 · Cobertura</span>
+                  <i class="fa-solid fa-plug-circle-check"></i>
+                </div>
+                <h3 class="card-title-md">¿Toda la casa entra al respaldo?</h3>
+                <p class="bess-note">
+                  No. Se respaldan los circuitos críticos que definas (refrigerador, luces, Wi-Fi, CCTV, portón). El resto sigue conectado a CFE y no se afecta.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">04 · Tarifas CFE</span>
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3 class="card-title-md">¿Cargar de noche es más barato?</h3>
+                <p class="bess-note">
+                  En tarifas domésticas de CFE (1/1A–1F y DAC) no hay descuento nocturno general ni ahorro garantizado por cargar de noche. El beneficio del BESS residencial es respaldo, no arbitraje tarifario.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">05 · Protección</span>
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué es un ATS y por qué no está incluido?</h3>
+                <p class="bess-note">
+                  Un ATS (transferencia automática) cambia de fuente solo. El selector manual I–0–II que instalamos es para aislamiento o mantenimiento y no sustituye un ATS automático. Si tu operación lo requiere, se cotiza aparte.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">06 · Alcance</span>
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué incluye el precio del kit?</h3>
+                <p class="bess-note">
+                  Solo el equipo (inversor + baterías + BMS según configuración). Instalación, paneles, estructura, materiales de conexión y obra eléctrica se cotizan por separado. Disponibilidad y vigencia se confirman al cotizar.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">07 · Crecimiento</span>
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="card-title-md">¿Puedo empezar pequeño y crecer?</h3>
+                <p class="bess-note">
+                  Sí. El sistema se puede diseñar por etapas: comienzas con la autonomía que necesitas para tus cargas críticas y agregas batería o paneles después, siempre que la compatibilidad y el BMS lo permitan.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">08 · Diagnóstico</span>
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3 class="card-title-md">¿Qué revisan en el diagnóstico?</h3>
+                <p class="bess-note">
+                  Acometida 127/220 V (frente a 120/240 V ref. US), fases, familia de breakers, conductor, neutro, puesta a tierra, centro de carga, circuitos críticos y, si aplica, paneles, estructura, orientación y sombras.
+                </p>
+              </article>
             </div>
           </div>
         </section>
@@ -1025,11 +1118,26 @@
         <section class="band section-light-void">
           <div class="container">
             <div class="head">
-              <span class="kicker">Siguiente paso · Tijuana y Playas de Tijuana</span>
-              <h2 class="title-dark">Elige cómo equipar tu hogar</h2>
+              <span class="kicker">De la evaluación a la instalación · Tijuana y Playas de Tijuana</span>
+              <h2 class="title-dark">Cómo trabajamos y qué puedes elegir</h2>
               <p class="lead">
                 Cada sistema se diseña de acuerdo a las necesidades reales y críticas de tu vivienda, con acompañamiento técnico en Tijuana y Playas de Tijuana.
               </p>
+            </div>
+
+            <div class="flow-013">
+              <div class="flow-card">
+                <strong>01 Diagnóstico de tu hogar</strong>
+                <p>Revisamos refrigerador, iluminación, Wi-Fi, seguridad y arranques antes de definir potencia y capacidad.</p>
+              </div>
+              <div class="flow-card">
+                <strong>02 Diseño a la medida</strong>
+                <p>Ubicamos el banco en garage, cuarto de servicio o patio técnico con acometida, protecciones y aislamiento adecuados.</p>
+              </div>
+              <div class="flow-card">
+                <strong>03 Instalación cotizada por separado</strong>
+                <p>Instalación, paneles y materiales de conexión no vienen incluidos en el precio del equipo. Se cotizan aparte según distancias, tablero y vigencia.</p>
+              </div>
             </div>
 
             <div class="img-cta-grid">
@@ -1043,7 +1151,7 @@
                 <div class="photo-btn-content">
                   <span class="photo-btn-eyebrow">Kit base · $165,000 MXN</span>
                   <span class="photo-btn-title">Growatt SPE 6000 US + LFP</span>
-                  <span class="photo-btn-desc">Respaldo split-phase silencioso de 6 kW para cargas esenciales del hogar.</span>
+                  <span class="photo-btn-desc">Respaldo split-phase (dos fases) silencioso de 6 kW para cargas esenciales del hogar.</span>
                   <span class="photo-btn-cta">
                     <i class="fa-solid fa-cart-plus"></i>
                     <span>Agregar a la lista</span>
@@ -1093,6 +1201,52 @@
       `;
     },
     init() {
+      const kitsGrid = document.getElementById('resKitsGrid');
+      if (kitsGrid) {
+        const kitIcons = ['fa-bolt', 'fa-battery-full', 'fa-house-bolt', 'fa-plug', 'fa-layer-group', 'fa-microchip', 'fa-shield-halved'];
+        const renderKits = (items) => {
+          const kits = items || [];
+          kitsGrid.innerHTML = kits.map((kit, idx) => {
+            const priceText = kit.priceLabel || (typeof kit.price === 'number' ? `$${Number(kit.price).toLocaleString('es-MX', { minimumFractionDigits: kit.price % 1 === 0 ? 0 : 2 })} MXN` : 'POR COTIZAR');
+            const actionHtml = typeof kit.price === 'number'
+              ? `<button type="button" class="btn-primary add-res-kit-sku" data-sku="${kit.sku}"><i class="fa-solid fa-cart-plus"></i><span>Agregar kit</span></button>`
+              : `<a href="#cotizar" data-route="cotizar" class="cat-link">Solicitar dimensionamiento <i class="fa-solid fa-arrow-right"></i></a>`;
+            return `
+              <div class="hw-item">
+                <div class="hw-media">
+                  <img src="${kit.image}" alt="${kit.imageAlt || kit.title}" loading="lazy">
+                </div>
+                <div class="hw-body">
+                  <div class="hw-card-head">
+                    <i class="fa-solid ${kitIcons[idx] || 'fa-bolt'}"></i>
+                    <span>${kit.badge}</span>
+                  </div>
+                  <h3>${kit.title}</h3>
+                  <div class="kit-price">${priceText}</div>
+                  <ul class="hw-specs">
+                    ${(kit.specs || []).map((s) => `<li>${s.k}: ${s.v}</li>`).join('')}
+                  </ul>
+                  <div class="cat-note">${actionHtml}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        };
+
+        if (window.SOLARK_CATALOG) {
+          const current = window.SOLARK_CATALOG.getKits();
+          if (current.length) renderKits(current);
+          if (typeof window.SOLARK_CATALOG.load === 'function') {
+            window.SOLARK_CATALOG.load().then((all) => renderKits(all));
+          }
+        } else {
+          fetch('./productos.json', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : []))
+            .then((all) => renderKits(all))
+            .catch(() => {});
+        }
+      }
+
       const slider = document.getElementById('resLoadSlider');
       if (slider) {
         slider.addEventListener('input', (e) => updateResSim(e.target.value));
@@ -1171,22 +1325,18 @@
       });
 
       document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.add-res-kit-sku, [data-prod-sku]');
+        const btn = e.target.closest('.add-res-kit-sku');
         if (!btn || typeof addToCart !== 'function') return;
-        const sku = btn.dataset.sku || btn.dataset.prodSku;
-        const kit = window.SOLARK_CATALOG?.getBySku?.(sku);
-        if (kit && typeof kit.price === 'number') {
-          addToCart(kit.sku, kit.title, kit.price, 1);
+        const sku = btn.dataset.sku;
+        const kit = (window.SOLARK_CATALOG && typeof window.SOLARK_CATALOG.getBySku === 'function')
+          ? window.SOLARK_CATALOG.getBySku(sku)
+          : null;
+        const fallback = RES_PRODUCTS.find((p) => p.sku === sku);
+        const merged = kit || fallback;
+        if (merged && typeof merged.price === 'number') {
+          const title = merged.title || merged.name || 'Kit residencial';
+          addToCart(merged.sku, title, merged.price, 1);
         }
-      });
-
-      document.querySelectorAll('.add-res-kit-sku').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const kit = RES_KITS[Number(btn.dataset.kitIndex)];
-          if (kit && kit.rawPrice !== null && kit.sku && kit.name && typeof addToCart === 'function') {
-            addToCart(kit.sku, kit.name, kit.rawPrice, 1);
-          }
-        });
       });
 
       updateResSim(resLoadKw);

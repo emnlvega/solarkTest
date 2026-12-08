@@ -193,7 +193,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/17018103/pexels-photo-17018103.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Simulación fotovoltaica y análisis de retorno en México"
             class="bess-sub-hero-img"
           >
@@ -223,13 +223,11 @@
 
         <section class="calc-band calc-band-light">
           <div class="container">
-            <div class="calc-head">
-              <span class="calc-kicker">Proyección CFE</span>
-              <h2 class="calc-title">Calculadora de capacidad y retorno</h2>
-              <p class="calc-lead">
-                Ajusta el gasto bimestral, la tarifa aplicable y las horas solares pico de tu región para estimar paneles, ahorro anual y punto de equilibrio.
-              </p>
-            </div>
+            <div class="head is-centered">
+            <span class="kicker">Proyección CFE</span>
+            <h2 class="title">Calculadora de capacidad y retorno</h2>
+            <p class="lead">Ajusta el gasto bimestral, la tarifa aplicable y las horas solares pico de tu región para estimar paneles, ahorro anual y punto de equilibrio.</p>
+          </div>
 
             <div class="simulator-layout">
               <div class="calc-panel calc-surface">

@@ -486,7 +486,7 @@
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/8853509/pexels-photo-8853509.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Catálogo de equipos fotovoltaicos y almacenamiento energético"
             class="bess-sub-hero-img"
           >
@@ -516,12 +516,10 @@
 
         <section class="prd-band prd-band-light">
           <div class="container">
-            <div class="prd-head">
-              <span class="prd-kicker">Catálogo técnico</span>
-              <h2 class="prd-title">Módulos, inversores, baterías y kits</h2>
-              <p class="prd-lead">
-                Filtra por categoría, revisa especificaciones completas o suma equipos al expediente con cálculo transparente de subtotal e IVA.
-              </p>
+            <div class="head is-centered">
+              <span class="kicker">Catálogo técnico</span>
+              <h2 class="title">Módulos, inversores, baterías y kits</h2>
+              <p class="lead">Filtra por categoría, revisa especificaciones completas o suma equipos al expediente con cálculo transparente de subtotal e IVA.</p>
             </div>
 
             <div class="filter-tabs" id="productFilterTabs" role="tablist">

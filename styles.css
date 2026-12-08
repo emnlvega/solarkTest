@@ -871,7 +871,6 @@ main {
   font-weight: 800;
   font-size: clamp(3rem, 6vw, 5.25rem);
   line-height: 0.96;
-  letter-spacing: -0.015em;
   color: var(--text-main);
   margin-bottom: 1.2rem;
   max-width: 14ch;
@@ -881,9 +880,8 @@ main {
   color: var(--text-main);
   opacity: 0.9;
   font-size: clamp(0.98rem, 1.2vw, 1.1rem);
-  max-width: 54ch;
   margin-bottom: 1.85rem;
-  line-height: 1.65;
+  line-height: 1.5;
 }
 
 .hero-cta-row {
@@ -3125,4 +3123,60 @@ input[type="range"]::-moz-range-thumb {
   background-image: linear-gradient(180deg, var(--gold) 0%, var(--grid-teal) 100%);
   background-color: var(--bg-elevated);
   border: 1px solid var(--bg-surface);
+}
+
+.head.is-centered {
+  max-width: 860px;
+  margin-left: auto;
+  color: var(--text-main);
+  margin-right: auto;
+
+  text-align: center;
+}
+.head.is-centered .kicker,
+.head.is-centered .title,
+.head.is-centered .lead {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.head.is-centered .title { margin-bottom: 0.8rem; }
+
+.head.is-centered .kicker {
+  color: #255263; 
+}
+
+.head.is-centered .title,
+.head.is-centered h2,
+.head.is-centered h3 {
+  color: #0f172a; 
+}
+
+.head.is-centered .lead,
+.head.is-centered p {
+  color: #334155;
+}
+
+.ini-hero-photo {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center bottom;
+z-index: 0;
+transform-origin: center bottom;
+animation: iniHeroSlowZoom 24s ease-in-out infinite alternate;
+will-change: transform;
+filter: blur(1.5px);
+}
+
+@keyframes iniHeroSlowZoom {
+from { transform: scale(1); }
+to   { transform: scale(1.08); }
+}
+
+.bess-sub-hero-img {
+  animation: iniHeroSlowZoom 24s ease-in-out infinite alternate;
+  will-change: transform;
 }

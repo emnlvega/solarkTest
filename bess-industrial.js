@@ -8,37 +8,36 @@
   const IMG_GARAGE = 'https://solarkpowerbank.manus.space/assets/imagenes/dyness-powerbrick-sc-garaje-oficial-20261029.webp';
   const IMG_AMBIENTE = 'https://d36hbw14aib5lz.cloudfront.net/310519664008793078/aTzwf3a4vrqNVx5S7ji4pf/ambiente-solar_fcf14cc8.webp?Expires=1796678934&Signature=L1gBZG9yjTKRtygPJgb-tfmKm4kRpo7cchf3ytWcC1q5Wt1oFV4MESGfF1tJeTA05udyTxOHFozWRhpqVNtwk~q-Xma-E-WS-Opw6F4wDTSOJ~7WCK-eC-DVDWfDAifOIlbX57RElw-wbW5pQM~a2g-W27Po-iONwVZLjFw8Iq2ny3n1yMg8nGN5GMY6iDnEsxajmwCodPWNnqrNsDwvMx5SkXv5IEgCOxdUwNJb9dX6btYRJfNkIcW1MKAWuIs~ytPV8HY9h6yNE8FkC3uv-Ue6tJZjXRIAoDBJJs0LEQNig4z2~Uaj2SJ-DRagdO42AhQUp-ZMcVnFY1-AnTDeww__&Key-Pair-Id=K321XI5W1LNKUL';
 
-
   const MEDIA_GALLERY = {
     'wall-10': {
-      eyebrow: 'Equipo blanco · Opcion pared',
+      eyebrow: 'Opcion en muro',
       title: 'Kit 01 · SPE 6000 US + 2x HOPE 5.0L-B1',
       img: './imgs/kit_1.jpg',
-      note: 'Aprox. 10 kWh nominales (9.98/10.24 kWh segun revision; 10.0 kWh utiles DC en ficha 5.12 kWh/unidad) + 2 kits de montaje. Reemplazar con foto blanca real de rocksolar.io, growattportable.com, self2solar.com o igrowattinverter.com; no incluye instalacion, paneles ni accesorios.'
+      note: 'Aprox. 10 kWh utiles de referencia con dos modulos de montaje en muro. Configuracion base sujeta a validacion de cargas y protecciones en planta.'
     },
     'floor-14': {
-      eyebrow: 'Equipo blanco · Opcion piso',
+      eyebrow: 'Opcion en piso',
       title: 'Kit 02 · SPE 6000 US + HOPE 14.3L-A1',
       img: './imgs/kit_2.jpg',
-      note: '14.3 kWh nominales / 13.3 kWh utiles DC antes de perdidas AC + kit de ruedas. Validar con foto blanca real de passolar.co o igrowattinverter.com; sujeto a aprobacion tecnica en planta.'
+      note: 'Aprox. 13.3 kWh utiles antes de perdidas AC con base de ruedas. Sujeto a aprobacion tecnica en sitio.'
     },
     'dl5-5kwh': {
-      eyebrow: 'Catalogo LFP · Por cotizar',
+      eyebrow: 'Catalogo LFP',
       title: 'Dyness DL5.0F · 5.12 kWh LFP',
       img: './imgs/kit_3.jpg',
-      note: '51.2 V DC · 4.864 kWh utiles DC por modulo antes de perdidas AC · CAN / RS485 · IP20 uso interior. Validar ficha y acabado blanco en dyness.com y distribuidores.'
+      note: 'Modulo de 51.2 V DC y 4.864 kWh utiles por unidad para uso interior. Disponibilidad y configuracion confirmadas al cotizar.'
     },
     'brick-16kwh': {
-      eyebrow: 'Catalogo LFP · Por cotizar',
+      eyebrow: 'Catalogo LFP',
       title: 'Dyness PowerBrick SC · 16.08 kWh LFP',
       img: './imgs/kit_4.jpg',
-      note: '16.076 kWh en ficha / 15.272 kWh utiles DC · 51.2 V DC · Pantalla LCD · CAN / RS485. Escalamiento modular sujeto a validacion de carga y protecciones en sitio.'
+      note: 'Banco de 51.2 V DC y 15.272 kWh utiles con pantalla de estado. Escalamiento modular sujeto a validacion de corriente y protecciones en planta.'
     },
     'plant-bay': {
-      eyebrow: 'Cuarto tecnico · Nave industrial',
-      title: 'Integracion limpia en area electrica',
+      eyebrow: 'Area electrica',
+      title: 'Integracion limpia en cuarto tecnico o nave',
       img: IMG_GARAGE,
-      note: 'Instalacion ordenada junto al tablero y centro de carga en cuarto tecnico o patio protegido. Cada configuracion se dimensiona segun demanda real y continuidad critica.'
+      note: 'Instalacion ordenada junto al tablero y centro de carga en cuarto tecnico o patio protegido. Dimensionada segun demanda real y continuidad critica.'
     }
   };
 
@@ -58,22 +57,22 @@
   let indAnimId = null;
 
   const SAVINGS_TIERS = [
-    { label: '150 kW', savingsMxn: 37500, annualMxn: 450000, kwhMonth: 90000, note: 'Nave compacta o linea selectiva en GDMTH con respaldo puntual.' },
-    { label: '300 kW', savingsMxn: 72500, annualMxn: 870000, kwhMonth: 180000, note: 'Referencia base nave 10,000 m2 con arbitraje y peak shaving.' },
-    { label: '600 kW', savingsMxn: 145000, annualMxn: 1740000, kwhMonth: 360000, note: 'Planta de mayor demanda con escalamiento modular de potencia.' },
-    { label: '1,000+ kW', savingsMxn: 245000, annualMxn: 2940000, kwhMonth: 600000, note: 'Parque o complejo industrial con arquitectura multi-gabinete / contenedor.' }
+    { label: '150 kW', savingsMxn: 37500, annualMxn: 450000, kwhMonth: 90000, note: 'Nave compacta o linea selectiva con respaldo en cargas clave.' },
+    { label: '300 kW', savingsMxn: 72500, annualMxn: 870000, kwhMonth: 180000, note: 'Referencia base para nave de 10,000 m2 con recorte de picos y mejor costo por horario.' },
+    { label: '600 kW', savingsMxn: 145000, annualMxn: 1740000, kwhMonth: 360000, note: 'Planta de mayor demanda con crecimiento modular de potencia.' },
+    { label: '1,000+ kW', savingsMxn: 245000, annualMxn: 2940000, kwhMonth: 600000, note: 'Complejo o parque industrial con arquitectura multi-gabinete o contenedor.' }
   ];
 
   const SEASON_HOURS = {
     summer: Array.from({ length: 24 }, (_, h) => {
-      if (h >= 14 && h <= 18) return { h, period: 'punta', load: 95, action: 'D', title: 'Descarga peak shaving' };
-      if (h >= 0 && h <= 5) return { h, period: 'base', load: 78, action: 'C', title: 'Carga ventana economica' };
-      return { h, period: 'intermedio', load: 56, action: '-', title: 'Operacion / vigilancia' };
+      if (h >= 14 && h <= 18) return { h, period: 'punta', load: 95, action: 'D', title: 'Descarga en horario caro' };
+      if (h >= 0 && h <= 5) return { h, period: 'base', load: 78, action: 'C', title: 'Carga en horario economico' };
+      return { h, period: 'intermedio', load: 56, action: '-', title: 'Operacion y vigilancia' };
     }),
     winter: Array.from({ length: 24 }, (_, h) => {
-      if (h >= 18 && h <= 21) return { h, period: 'punta', load: 84, action: 'D', title: 'Descarga perfil vespertino' };
-      if (h >= 1 && h <= 5) return { h, period: 'base', load: 72, action: 'C', title: 'Carga base nocturna' };
-      return { h, period: 'intermedio', load: 52, action: '-', title: 'Operacion / vigilancia' };
+      if (h >= 18 && h <= 21) return { h, period: 'punta', load: 84, action: 'D', title: 'Descarga vespertina' };
+      if (h >= 1 && h <= 5) return { h, period: 'base', load: 72, action: 'C', title: 'Carga nocturna' };
+      return { h, period: 'intermedio', load: 52, action: '-', title: 'Operacion y vigilancia' };
     })
   };
 
@@ -81,35 +80,35 @@
     charging: {
       label: 'CARGA',
       modeText: 'Carga en horario economico',
-      desc: 'El banco BESS se carga en ventanas de 3 a 5 horas desde la red o energia solar disponible, elevando el estado de carga de las celdas.'
+      desc: 'El banco almacena energia en ventanas de 3 a 5 horas desde la red o energia solar disponible, respetando los limites del banco, el inversor y el circuito.'
     },
     discharging: {
       label: 'DESCARGA',
-      modeText: 'Descarga y respaldo activo',
-      desc: 'Las baterias entregan corriente regulada y onda pura hacia la planta y el centro de carga principal ante picos o cortes de red, cuidando cargas seleccionadas y picos de arranque.'
+      modeText: 'Respaldo y recorte de picos activo',
+      desc: 'Las baterias entregan corriente estable hacia la planta y los circuitos criticos cuando sube la demanda o falla la red, cuidando arranques de equipo.'
     },
     standby: {
       label: 'ESPERA',
-      modeText: 'Modo espera / vigilancia',
-      desc: 'El sistema permanece listo en espera vigilando la red local para actuar en milisegundos via transfer switch cuando se requiera.'
+      modeText: 'Vigilancia y respuesta rapida',
+      desc: 'El sistema supervisa la red de forma continua y entra en milisegundos mediante transferencia automatica cuando ocurre un corte o variacion.'
     }
   };
 
   const ROLE_COPY = {
     ceo: {
       badge: 'Direccion General · CEO',
-      title: 'Ventaja competitiva de costo regional',
-      text: 'Convierte un gasto electrico variable e impredecible en ventaja de costo frente a otras plantas de la region, respaldado por la alianza SolarK x Grupo 6 (G6 Ventures LLC).'
+      title: 'Menor costo operativo y mayor competitividad',
+      text: 'Transforma un gasto electrico variable en costos mas previsibles para la planta, con el respaldo tecnico de la alianza SolarK x Grupo 6 en Tijuana y Baja California.'
     },
     ops: {
       badge: 'Operaciones · Continuidad',
-      title: 'Cero paros por apagon en planta y linea',
-      text: 'Respalda carga industrial incluyendo lineas de produccion, carga en ventanas de 3 a 5 horas, entrega corriente regulada y entra en milisegundos via transfer switch.'
+      title: 'Menos paros de linea y mayor estabilidad',
+      text: 'Respalda procesos y cargas criticas con carga en ventanas de 3 a 5 horas, energia regulada y entrada en milisegundos mediante transferencia automatica.'
     },
     cfo: {
       badge: 'Finanzas · CFO / Controller',
-      title: 'ROI medible y esquemas flexibles',
-      text: 'Presupuesto de energia predecible y retorno medible contra historial real CFE, con compra directa (CAPEX), PPA sin inversion inicial o financiamiento directo con fianza (70% anticipo).'
+      title: 'Retorno claro y esquemas a la medida',
+      text: 'Proyecta ahorros sobre el historial real de recibos CFE. Puedes evaluar compra directa (CAPEX), esquema financiado/PPA o financiamiento con fianza (70% de anticipo).'
     }
   };
 
@@ -657,8 +656,8 @@
 
   function buildEstimatorSummary() {
     return [
-      `Estimacion de referencia Industrial (supuestos no medidos): carga ${indEstLoadW} W, ${indEstHours} h/dia, solar ${indEstPvWp} Wp (${indEstPsh} h sol), arranque ${indEstSurgeW} W.`,
-      `Parametros: reserva ${indEstReservePct}%, eficiencia ${indEstEffPct}%, autoconsumo ${indEstIdleW} W DC. Sujeto a validacion de BMS, corriente, transfer switch y visita en Tijuana.`
+      `Estimacion orientativa Industrial: carga ${indEstLoadW} W, ${indEstHours} h/dia, solar ${indEstPvWp} Wp (${indEstPsh} h sol pico), arranque ${indEstSurgeW} W.`,
+      `Parametros: reserva ${indEstReservePct}%, eficiencia ${indEstEffPct}%, autoconsumo ${indEstIdleW} W DC. Sujeto a levantamiento tecnico y revision de facturacion en Tijuana y Baja California.`
     ].join(' ');
   }
 
@@ -704,15 +703,12 @@
     }).join('');
   }
 
-
   registerPage('bess-industrial', {
     render() {
-      const initialMedia = MEDIA_GALLERY['wall-10'];
-      const initialMediaSplit = splitMediaNote(initialMedia.note);
       return `
         <section class="monumental-hero bess-sub-hero">
           <img
-            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80"
+            src="https://images.pexels.com/photos/8246483/pexels-photo-8246483.jpeg"
             alt="Planta y nave industrial en operacion continua con respaldo energetico"
             class="bess-sub-hero-img"
           >
@@ -721,9 +717,9 @@
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">BESS Industrial: escalar hacia el 100% de autonomia y controlar el costo</h1>
+                <h1 class="hero-title">Controla el costo y respalda tu planta</h1>
                 <p class="hero-subtitle">
-                  Los bancos de energia y sistemas de respaldo son el presente y el futuro de la operacion industrial en Tijuana y Baja California: escalables hasta el 100% de autonomia y disenados a la medida de cada planta con SOLARK x Grupo 6.
+                  Un BESS (sistema de almacenamiento de energia con baterias) guarda energia en momentos convenientes para reducir picos de demanda en tu recibo y mantener operando tus cargas criticas cuando falla la red. En SolarK x Grupo 6 dimensionamos tu planta en Tijuana y Baja California y escalamos por etapas hasta cubrir el 100% de tus cargas criticas.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-primary add-sku">
@@ -740,14 +736,54 @@
           </div>
         </section>
 
+        <section class="band band-light">
+          <div class="container">
+            <div class="head">
+              <span class="kicker">En simple · Beneficio directo</span>
+              <h2 class="title">¿Qué es un BESS y qué gano en casa y en planta?</h2>
+              <p class="lead">
+                Piensa en un BESS como un banco de baterías de alta seguridad que almacena energía cuando conviene y la entrega cuando la necesitas. Tanto en casa como en una nave o planta, evita paros costosos y da mayor control sobre el gasto eléctrico.
+              </p>
+            </div>
+
+            <div class="dual-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+              <article class="dual-card">
+                <span class="dual-label">Beneficio 01 · Continuidad</span>
+                <h3><i class="fa-solid fa-shield-halved"></i>La operación no se detiene</h3>
+                <p>
+                  En casa protege refrigerador, iluminación, Wi-Fi y seguridad; en planta respalda líneas críticas, controles y procesos clave ante cortes o caídas de tensión.
+                </p>
+              </article>
+              <article class="dual-card is-primary">
+                <span class="dual-label">Beneficio 02 · Ahorro y solar</span>
+                <h3><i class="fa-solid fa-solar-panel"></i>Menor factura y uso solar inteligente</h3>
+                <p>
+                  En tarifa industrial ayuda a recortar picos de demanda y aprovechar horarios más favorables, con o sin paneles solares. Si integras solar, almacenas excedentes para usarlos cuando convenga.
+                </p>
+              </article>
+              <article class="dual-card">
+                <span class="dual-label">Beneficio 03 · Crecimiento gradual</span>
+                <h3><i class="fa-solid fa-layer-group"></i>Empieza por lo crítico y escala</h3>
+                <p>
+                  No necesitas sobredimensionar desde el primer día: defines tus circuitos prioritarios, validas el espacio y amplías potencia o capacidad conforme crece tu operación.
+                </p>
+              </article>
+            </div>
+
+            <p class="bess-note" style="margin-top:1.25rem;">
+              <strong>kW vs kWh, en simple:</strong> los <strong>kW</strong> definen qué puede encenderse a la vez y cuánta potencia puede entregarse al mismo tiempo (arranques de motores, bombas, compresores, cargas simultáneas y corriente de batería). Los <strong>kWh</strong> definen cuánta energía acumulada hay y cuánto tiempo dura el respaldo. Agregar baterías suma horas y kWh, no sube por sí solo los kW del inversor.
+            </p>
+          </div>
+        </section>
+
         <section class="band band-void">
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker">Vision industrial · Presente y futuro</span>
-                <h2 class="title">Operacion escalable disenada a la medida de tu planta</h2>
+                <span class="kicker">Operacion diaria · Planta y red</span>
+                <h2 class="title">Como opera tu BESS en planta</h2>
                 <p class="lead">
-                  Cada sistema se dimensiona segun las cargas reales y criticas de tu nave, cuarto de servicio o patio tecnico, escalando por etapas hasta el 100% de autonomia sin depender de paquetes genericos.
+                  Cada sistema se dimensiona segun las cargas reales y criticas de tu nave, cuarto electrico o patio tecnico. El banco alterna entre carga, descarga y espera de forma automatica.
                 </p>
               </div>
             </div>
@@ -767,7 +803,7 @@
                 <div>
                   <div class="op-status" id="indOpModeTitle">Carga en horario economico</div>
                   <p class="bess-note" id="indOpModeDesc" style="margin-top: 0.5rem;">
-                    El banco BESS se carga en ventanas de 3 a 5 horas desde la red o energia solar disponible, elevando el estado de carga de las celdas.
+                    El banco almacena energia en ventanas de 3 a 5 horas desde la red o energia solar disponible, respetando los limites del banco, el inversor y el circuito.
                   </p>
                 </div>
               </div>
@@ -778,13 +814,13 @@
                 <div class="cycle-marker">
                   <span class="cycle-num">01</span>
                   <i class="fa-solid fa-bolt"></i>
-                  <span class="cycle-phase">Presente operativo</span>
+                  <span class="cycle-phase">Respuesta inmediata</span>
                 </div>
-                <h3>Respaldo inmediato y control de punta</h3>
-                <p>Absorbe picos de demanda, protege lineas y motores ante variaciones o cortes y reduce cargos en GDMTH desde el primer dia.</p>
+                <h3>Respaldo y recorte de picos</h3>
+                <p>Apoya picos de demanda, protege equipos sensibles y reduce cargos en GDMTH (Gran Demanda en Media Tension Horaria) desde el primer dia.</p>
                 <div class="cycle-stat">
                   <span>ms</span>
-                  <small>transfer switch y soporte continuo</small>
+                  <small>transferencia automatica y soporte continuo</small>
                 </div>
               </div>
 
@@ -792,10 +828,10 @@
                 <div class="cycle-marker">
                   <span class="cycle-num">02</span>
                   <i class="fa-solid fa-layer-group"></i>
-                  <span class="cycle-phase">Crecimiento modular</span>
+                  <span class="cycle-phase">A la medida</span>
                 </div>
-                <h3>Dimensionamiento a la medida real</h3>
-                <p>Se adapta a horarios de turno, arranques de compresores o bombas y disponibilidad de espacio en area tecnica o patio industrial.</p>
+                <h3>Ajustado a turnos y arranques</h3>
+                <p>Considera horarios de produccion, picos de arranque de motores, compresores o bombas y espacio disponible en cuarto tecnico o patio.</p>
                 <div class="cycle-stat">
                   <span>100%</span>
                   <small>enfoque en cargas criticas reales</small>
@@ -806,29 +842,14 @@
                 <div class="cycle-marker">
                   <span class="cycle-num">03</span>
                   <i class="fa-solid fa-arrows-up-to-line"></i>
-                  <span class="cycle-phase">Futuro escalable</span>
+                  <span class="cycle-phase">Escalable</span>
                 </div>
-                <h3>Ruta escalable hasta 100% autonomia</h3>
-                <p>Expande potencia y capacidad energetica conforme crece la planta o se integra generacion solar, manteniendo arquitectura limpia y confiable.</p>
+                <h3>Crecimiento modular por etapas</h3>
+                <p>Permite ampliar energia y potencia conforme evoluciona la planta o se integra energia solar, manteniendo protecciones claras.</p>
                 <div class="cycle-stat">
                   <span>3–5h</span>
                   <small>ventanas de carga de referencia</small>
                 </div>
-              </div>
-            </div>
-
-            <div class="flow-013">
-              <div class="flow-card">
-                <strong>1 · Medicion y diagnostico</strong>
-                <p>Revision de recibos CFE, perfil de carga y condiciones electricas reales antes de definir potencia y capacidad.</p>
-              </div>
-              <div class="flow-card">
-                <strong>2 · Arquitectura a la medida</strong>
-                <p>Seleccion de inversores, bancos LFP blancos y protecciones acorde a lo que tu planta necesita hoy, no a un paquete cerrado.</p>
-              </div>
-              <div class="flow-card">
-                <strong>3 · Escalamiento progresivo</strong>
-                <p>Crecimiento modular hacia mayor respaldo y autonomia integral acompasado con la operacion y el presupuesto de la empresa.</p>
               </div>
             </div>
           </div>
@@ -838,10 +859,10 @@
           <div class="container">
             <div class="head is-split">
               <div>
-                <span class="kicker">Contexto operativo y financiero</span>
-                <h2 class="title">Red aislada en Baja California y caso nave 10,000 m2</h2>
+                <span class="kicker">Contexto regional y retorno</span>
+                <h2 class="title">Baja California y caso ilustrativo: nave de 10,000 m2</h2>
                 <p class="lead">
-                  Baja California opero como sistema independiente con enlace a Estados Unidos y su primera linea hacia el resto del sistema nacional iniciando operacion en 2026; un BESS propio absorbe variaciones y recorta cargos en GDMTH.
+                  Baja California ha operado como sistema electrico aislado con interconexion hacia Estados Unidos, con su primera linea de enlace al resto del sistema nacional iniciando operacion en 2026. Un BESS propio ayuda a estabilizar la operacion y recortar cargos en GDMTH.
                 </p>
               </div>
             </div>
@@ -850,11 +871,11 @@
               <div class="photo-box">
                 <img
                   src="${IMG_GARAGE}"
-                  alt="Operacion continua de maquinaria y lineas industriales con respaldo"
+                  alt="Operacion continua de maquinaria y cargas con respaldo energetico"
                 >
                 <div class="photo-label">
-                  <strong>Arbitraje + Peak Shaving</strong>
-                  <span>≈ $70k–$75k MXN/mes ref.</span>
+                  <strong>Arbitraje horario + Peak Shaving</strong>
+                  <span>≈ $70,000–$75,000 MXN/mes ref.</span>
                 </div>
               </div>
             </div>
@@ -862,11 +883,11 @@
             <div class="grid-2">
               <div class="card-teal">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Costo oculto por perfil industrial</h3>
+                  <h3 class="card-title-md">Impacto por perfil industrial</h3>
                   <span class="bess-tag-teal">Red BC · GDMTH</span>
                 </div>
                 <p class="bess-note">
-                  Un banco BESS dimensionado para planta respalda carga industrial, incluidas lineas de produccion, carga en ventanas de 3 a 5 horas (con recarga desde red limitada por corrientes del banco, inversor y circuito, sin traslados automaticos de otra tecnologia) y entra en milisegundos via transfer switch; en refrigeracion sanitaria o de conservacion critica no se prueba producto sensible ni se alteran protocolos, y el respaldo no sustituye monitoreo de temperatura ni planes de contingencia.
+                  Un sistema BESS bien dimensionado respalda la carga industrial definida, incluidas lineas de produccion y circuitos criticos. Para refrigeracion sanitaria o de conservacion critica, el respaldo no sustituye el monitoreo de temperatura ni los protocolos operativos de calidad.
                 </p>
                 <table class="bess-table">
                   <thead>
@@ -878,15 +899,15 @@
                   <tbody>
                     <tr>
                       <td>Propietarios de parques</td>
-                      <td>Consumo en punta eleva factura consolidada mas rapido que la renta</td>
+                      <td>El consumo en horas punta eleva la factura consolidada y afecta la competitividad</td>
                     </tr>
                     <tr>
                       <td>Arrendadores de naves</td>
-                      <td>Caidas de tension y paros generan riesgo reputacional y contractual</td>
+                      <td>Caidas de tension y paros generan friccion operativa y riesgo contractual</td>
                     </tr>
                     <tr>
                       <td>Maquiladoras</td>
-                      <td>Cargos por demanda contratada, factor de potencia y energia de punta</td>
+                      <td>Cargos por demanda, factor de potencia y energia en horarios de mayor costo</td>
                     </tr>
                   </tbody>
                 </table>
@@ -918,37 +939,37 @@
                       <td class="num">$210,000 USD / ≈ $3,885,000 MXN</td>
                     </tr>
                     <tr>
-                      <td>Arbitraje + Peak Shaving + Distribucion</td>
+                      <td>Ahorro estimado (arbitraje + picos + distribucion)</td>
                       <td class="num">≈ $70,000–$75,000 MXN/mes</td>
                     </tr>
                     <tr class="highlight-row">
-                      <td>Payback simple estimado</td>
+                      <td>Recuperacion simple estimada</td>
                       <td class="num">≈ 54 meses (≈ 4.5 anos)</td>
                     </tr>
                   </tbody>
                 </table>
                 <p class="bess-note">
-                  Esquemas: compra directa (CAPEX), PPA (financiado e instalado, sin inversion inicial) o financiamiento directo con fianza (70% anticipo). En verano aplica Punta (14:00–18:00) y en invierno la operacion se ajusta al perfil estacional de la red local.
+                  Esquemas disponibles: compra directa (CAPEX), PPA (esquema financiado sin inversion inicial) o financiamiento directo con fianza (70% de anticipo). En verano aplica horario punta de 14:00 a 18:00 y en invierno se ajusta al perfil local.
                 </p>
               </div>
             </div>
 
             <div class="matrix-3" style="margin-top: 1.5rem;">
               <div class="matrix-cell">
-                <span class="kicker">Potencia · Etapas · MPPT</span>
-                <div class="matrix-metric">kW != kWh · Escalamiento</div>
+                <span class="kicker">Potencia · Etapas · Solar</span>
+                <div class="matrix-metric">kW vs kWh y escalamiento</div>
                 <ul class="matrix-list">
-                  <li>Los kW definen potencia continua y picos de arranque de motores, bombas o compresores; la entrega real depende de corriente de bateria, BMS, fase, temperatura, perdidas y autoconsumo (~75 W DC ref. SPE US).</li>
-                  <li>Al escalar por etapas (01 6 kWh, 02 10 kWh, 03 16 kWh por cotizar y validar), sumar bateria agrega energia (kWh), no kW del inversor; en esquema con doble MPPT (ref. SPE 6000 US), PV recomendado de 9 kWp no implica paneles incluidos, sin inyeccion a CFE por cuenta propia y seguimiento remoto sujeto a conectividad/internet.</li>
+                  <li>Los kW definen potencia continua y picos de arranque de motores, bombas o compresores; la entrega real depende del BMS (sistema de gestion de bateria), fase, temperatura, perdidas y autoconsumo.</li>
+                  <li>Al escalar con gabinetes o contenedores (como DH200F 215 kWh, DH200Y 232 kWh o DH800Y 836 kWh, sujetos a cotizacion y validacion), sumar baterias amplia la energia (kWh), no los kW del inversor. Los paneles recomendados no estan incluidos, no se inyecta a la red por cuenta propia y el monitoreo remoto requiere conectividad.</li>
                 </ul>
               </div>
 
               <div class="matrix-cell">
-                <span class="kicker">Operacion solar + isla</span>
+                <span class="kicker">Solar + operacion en isla</span>
                 <div class="matrix-metric">Aislamiento y circuitos criticos</div>
                 <ul class="matrix-list">
-                  <li>El EMS decide cada 15 minutos entre autoconsumo, carga de bateria o exportacion de excedentes segun el contrato vigente, sin depender de promesas de electricidad gratuita.</li>
-                  <li>Durante un corte de CFE, la transferencia debe aislar de la red para alimentar solo circuitos criticos definidos; con sol y equipo preparado para isla, los paneles apoyan cargas y recargan el banco.</li>
+                  <li>El EMS (sistema de gestion de energia) coordina cada 15 minutos el uso de energia, carga de baterias o gestion de excedentes segun el contrato vigente, sin depender de promesas de electricidad gratuita.</li>
+                  <li>Ante un corte de red, la transferencia aisla el sistema de la acometida para alimentar unicamente los circuitos criticos definidos; con solar y modo isla habilitado, los paneles apoyan cargas y recargan el banco segun condiciones reales.</li>
                 </ul>
               </div>
 
@@ -956,8 +977,8 @@
                 <span class="kicker kicker-gold">Revision en sitio</span>
                 <div class="matrix-metric">01 Distancia · 02 Circuitos · 03 Conexion · 04 Solar</div>
                 <ul class="matrix-list">
-                  <li>Acometida 127 V y/o 220 V (frente a 120/240 V ref. US), fases, fabricante y familia de breakers, conductores, neutro, puesta a tierra continua y selector o bypass manual I–0–II (aislamiento o mantenimiento, no ATS automatico por si solo) con subtablero de cargas criticas, sin fuentes en paralelo ni puentes entre fuentes.</li>
-                  <li>La visita verifica 01 Distancia, 02 Circuitos (que entra, que arranca junto y que queda fuera), 03 Conexion y 04 Solar (paneles, estructura, orientacion, cableado y sombras) antes de cotizar por separado.</li>
+                  <li>Se revisan acometidas 127 V y/o 220 V (frente a 120/240 V ref. US), fases, familia de breakers, conductores, neutro, puesta a tierra y selector o bypass manual I–0–II (red, apagado y banco). El selector sirve para aislamiento o mantenimiento y no sustituye a un ATS (transferencia automatica) por si solo; no se permiten fuentes en paralelo ni puentes indebidos.</li>
+                  <li>En la visita se evaluan 01 Distancia, 02 Circuitos (que entra, que arranca junto y que queda fuera), 03 Conexion y 04 Solar (paneles, estructura, orientacion, cableado y sombras) antes de cotizar por separado.</li>
                 </ul>
               </div>
             </div>
@@ -971,7 +992,7 @@
                 <span class="kicker kicker-gold">Perfil horario de 24 horas</span>
                 <h2 class="title">Ventanas de carga y descarga en planta</h2>
                 <p class="lead">
-                  Alterna entre verano e invierno para observar como se distribuyen las horas base, intermedias y de punta en el perfil operativo.
+                  Alterna entre verano e invierno para ver como se distribuyen las horas base, intermedias y de punta a lo largo del dia.
                 </p>
               </div>
               <div class="season-toggle" role="group" aria-label="Temporada operativa">
@@ -982,7 +1003,7 @@
 
             <div class="chart-card">
               <p class="chart-note">
-                Referencia visual de perfil horario de 24 horas. La estrategia final se ajusta a la medicion de 15 minutos, demanda maxima y condiciones de red de cada planta.
+                Referencia visual de 24 horas. El ajuste final se realiza con la curva de demanda de 15 minutos, carga maxima y condiciones electricas de cada planta.
               </p>
               <div class="chart-legend">
                 <span><i class="is-base"></i>Base / carga</span>
@@ -994,7 +1015,7 @@
               </div>
               <div class="chart-actions">
                 <div><strong>C</strong> Carga en ventana economica</div>
-                <div><strong>D</strong> Descarga / peak shaving</div>
+                <div><strong>D</strong> Descarga / recorte de picos</div>
                 <div><strong>-</strong> Operacion y vigilancia</div>
               </div>
             </div>
@@ -1026,7 +1047,7 @@
                   <div class="tier-meter-fill" id="indTierMeterFill" style="width: 50%;"></div>
                 </div>
                 <p class="calc-readout" id="indCalcNote">
-                  <i class="fa-solid fa-circle-info"></i>Referencia base nave 10,000 m2 con arbitraje y peak shaving.
+                  <i class="fa-solid fa-circle-info"></i>Referencia base para nave de 10,000 m2 con recorte de picos y mejor costo por horario.
                 </p>
               </div>
             </div>
@@ -1039,7 +1060,7 @@
               <span class="kicker">Arquitectura trifasica C&amp;I</span>
               <h2 class="title">Growatt WIT Serie HU y bancos Dyness</h2>
               <p class="lead">
-                Plataforma escalable desde gabinetes All-in-One hasta contenedores multi-MW con quimica LFP, monitoreo remoto sujeto a conectividad y gestion inteligente de energia.
+                Soluciones modulares desde gabinetes integrados hasta sistemas contenerizados con quimica LFP (litio-ferrofosfato), respaldados por gestion inteligente y monitoreo sujeto a conectividad.
               </p>
             </div>
 
@@ -1055,7 +1076,7 @@
                   <span class="bess-tag-teal">PCS Trifasico</span>
                   <h3>Growatt WIT Serie HU</h3>
                   <p class="bess-note">
-                    50, 63, 75 y 100 kW, paralelo hasta 300 kW, carga desbalanceada trifasica 100%, UPS, arranque en negro, hasta 98.2% eficiencia e IP66.
+                    PCS (inversor trifasico): opciones de 50, 63, 75 y 100 kW, conexion en paralelo hasta 300 kW, soporte de desbalance trifasico, respaldo continuo, arranque en negro, hasta 98.2% de eficiencia y proteccion IP66.
                   </p>
                 </div>
               </div>
@@ -1071,7 +1092,7 @@
                   <span class="bess-tag-teal">Gabinetes All-in-One</span>
                   <h3>Dyness DH200F / DH200Y</h3>
                   <p class="bess-note">
-                    DH200F: 100 kW / 215 kWh (aire). DH200Y: 100 kW / 232 kWh (liquido, hasta 10 gabinetes / 2.3 MWh). Trifasica 400 V AC, LFP.
+                    DH200F: 100 kW / 215 kWh (enfriamiento por aire). DH200Y: 100 kW / 232 kWh (enfriamiento liquido, escalable hasta 10 gabinetes / 2.3 MWh). Trifasico 400 V AC con baterias LFP.
                   </p>
                 </div>
               </div>
@@ -1087,7 +1108,7 @@
                   <span class="bess-tag-teal">Contenedor</span>
                   <h3>Dyness DH800Y</h3>
                   <p class="bess-note">
-                    420 kW / 836 kWh por unidad, escalable a 4.2 MW / 16.7 MWh en contenedor de 10, 20 o 40 pies para plantas y parques de alta demanda.
+                    420 kW / 836 kWh por unidad, escalable hasta 4.2 MW / 16.7 MWh en contenedor de 10, 20 o 40 pies para plantas y parques de alta demanda.
                   </p>
                 </div>
               </div>
@@ -1098,44 +1119,15 @@
         <section class="band band-light">
           <div class="container">
             <div class="head">
-              <span class="kicker">Kits industriales · Growatt + HOPE / Dyness</span>
-              <h2 class="title">Siete configuraciones. Un dimensionamiento a tu medida.</h2>
+              <span class="kicker">Kits y configuraciones · Growatt + HOPE / Dyness</span>
+              <h2 class="title">Opciones adaptables a las cargas de tu planta</h2>
               <p class="lead">
-                Apariencia blanca real confirmada de los equipos base (Growatt SPE 6000 US + HOPE / Dyness) en entornos industriales, escalables hasta el 100% de autonomia y disenados a la medida de cada planta. Fuentes reales: rocksolar.io, growattportable.com, self2solar.com, igrowattinverter.com y passolar.co; homologando y superando referencias de Eco-Worthy, Growatt, Dyness y Victron.
+                Cada configuracion parte de equipos compatibles y se ajusta a tus cargas criticas, espacio disponible y meta de respaldo. Precio, disponibilidad y compatibilidad se confirman al cotizar; paneles, instalacion, obra y materiales se cotizan por separado.
               </p>
             </div>
 
             <div class="hw-grid">
               ${renderIndustrialKitsGrid()}
-            </div>
-
-
-            <div class="compare-card" style="margin-top: 1.5rem;">
-              <div class="bess-panel-header">
-                <h3 class="card-title-md">Visor de fichas, kits y ubicaciones</h3>
-                <div class="mode-toggle" role="group" aria-label="Seleccionar ficha o kit">
-                  <button type="button" class="mode-btn viewer-btn active" data-viewer="wall-10">Kit 01 Pared</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="floor-14">Kit 02 Piso</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="dl5-5kwh">Dyness DL5.0F</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="brick-16kwh">PowerBrick SC</button>
-                  <button type="button" class="mode-btn viewer-btn" data-viewer="plant-bay">Area Tecnica</button>
-                </div>
-              </div>
-              <div class="viewer-box">
-                <div class="viewer-frame">
-                  <img
-                    id="indViewerImg"
-                    src="${initialMedia.img}"
-                    alt="${initialMedia.title}"
-                  >
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 0.75rem; justify-content: center; min-width: 0;">
-                  <span class="kicker" id="indViewerEyebrow" style="margin-bottom: 0;">${initialMedia.eyebrow}</span>
-                  <h3 class="card-title-md" id="indViewerTitle" style="margin: 0;">${initialMedia.title}</h3>
-                  <p class="lead" id="indViewerDetail" style="margin: 0;">${initialMediaSplit.main}</p>
-                  <p class="bess-note" id="indViewerNote" style="border-top: 1px solid var(--border); padding-top: 0.7rem; margin: 0; ${initialMediaSplit.note ? '' : 'display: none;'}">${initialMediaSplit.note}</p>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -1143,10 +1135,10 @@
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
-              <span class="kicker kicker-gold">Estimador educativo · No es autonomia confirmada</span>
-              <h2 class="title">Simula horas orientativas y supuestos de modelado</h2>
+              <span class="kicker kicker-gold">Estimador educativo · Referencia orientativa</span>
+              <h2 class="title">Simula horas orientativas y supuestos de carga</h2>
               <p class="lead">
-                Calculo local educativo sobre 10 kWh utiles DC de referencia (no medido en sitio): ajusta carga, horas, campo solar, picos de arranque y supuestos editables antes de medir en planta.
+                Calculo orientativo sobre un modulo base de 10 kWh utiles como referencia educativa (no sustituye el estudio de carga de tu planta, que puede requerir cientos de kWh a MWh). Ajusta variables para explorar escenarios antes de la visita tecnica.
               </p>
             </div>
 
@@ -1229,15 +1221,15 @@
                 </div>
 
                 <div class="slider-row">
-                  <label for="indIdleNum">Autoconsumo supuesto (W DC · ref. ~75 W SPE US)</label>
+                  <label for="indIdleNum">Autoconsumo supuesto (W DC · electronica de potencia)</label>
                   <input id="indIdleNum" type="number" min="0" max="500" step="5" class="num-input est-num" data-est="idle">
                 </div>
               </div>
 
               <div class="card-teal">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Bateria sola · Escenario matematico</h3>
-                  <span class="bess-tag-teal">Supuestos 100%</span>
+                  <h3 class="card-title-md">Escenario matematico orientativo</h3>
+                  <span class="bess-tag-teal">Supuestos editables</span>
                 </div>
                 <div class="est-metrics">
                   <div class="est-kpi">
@@ -1258,7 +1250,7 @@
                   </div>
                 </div>
                 <p class="bess-note">
-                  Bateria inicial y capacidad conservada supuestas al 100%; no se garantiza entrega de toda la potencia nominal ni se modelan clima horario, sombras o recarga simultanea.
+                  Calculo referencial sin medicion en sitio; no considera clima hora a hora, sombras ni recarga simultanea. El dimensionamiento final se valida con tus recibos y visita tecnica.
                 </p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn-secondary" id="indCopySummaryBtn">
@@ -1280,7 +1272,7 @@
             <div class="grid-2">
               <div class="card-teal">
                 <div class="bess-panel-header">
-                  <h3 class="card-title-md">Aprobacion ejecutiva por rol</h3>
+                  <h3 class="card-title-md">Enfoque por rol directivo</h3>
                   <span class="bess-tag-teal">Direccion · Planta · Finanzas</span>
                 </div>
                 <div class="com-op-group" role="group" aria-label="Rol ejecutivo">
@@ -1299,15 +1291,15 @@
                 <ol class="bess-step-list">
                   <li>
                     <span class="bess-step-num">01</span>
-                    <span><strong>Analisis de facturacion:</strong> 12 meses de historial CFE y curva de carga de 15 minutos.</span>
+                    <span><strong>Diagnostico y medicion:</strong> revisamos 12 meses de recibos CFE, perfil de carga y condiciones electricas reales antes de definir potencia y capacidad.</span>
                   </li>
                   <li>
                     <span class="bess-step-num">02</span>
-                    <span><strong>Dimensionamiento:</strong> Dyness DH200/DH800Y y PCS Growatt WIT para Peak Shaving real, validando compatibilidad, firmware, BMS, arranques y simultaneidad en sitio.</span>
+                    <span><strong>Arquitectura a la medida:</strong> seleccionamos inversores, bancos LFP y protecciones acordes a lo que tu planta necesita hoy, validando compatibilidad, arranques y espacio.</span>
                   </li>
                   <li>
                     <span class="bess-step-num">03</span>
-                    <span><strong>Propuesta economica:</strong> ROI y recuperacion sobre ahorro real con condiciones de garantia en cotizacion y poliza. Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com.</span>
+                    <span><strong>Propuesta y escalamiento:</strong> presentamos opciones de inversion y retorno con condiciones claras en cotizacion y poliza. Contacto: Ricardo Lara Ferreiro · +52 664 362 3051 · rlara@constructorag6.com.</span>
                   </li>
                 </ol>
               </div>
@@ -1327,8 +1319,8 @@
             </div>
 
             <div class="dual-benefits">
-              <div><strong><i class="fa-solid fa-sliders"></i>Dimensionamiento real</strong>Sin paquetes genericos impuestos; cada etapa responde a cargas medidas y criticidad.</div>
-              <div><strong><i class="fa-solid fa-arrows-rotate"></i>Escalamiento continuo</strong>Capacidad ampliable conforme evolucionan los turnos, maquinas o metas de autonomia.</div>
+              <div><strong><i class="fa-solid fa-sliders"></i>Dimensionamiento real</strong>Sin paquetes impuestos; cada etapa responde a cargas medidas y criticidad.</div>
+              <div><strong><i class="fa-solid fa-arrows-rotate"></i>Escalamiento continuo</strong>Capacidad ampliable conforme evolucionan los turnos, maquinas o metas de respaldo.</div>
               <div><strong><i class="fa-solid fa-file-contract"></i>Esquemas flexibles</strong>Evaluacion financiera alineada a CAPEX, PPA o financiamiento con fianza.</div>
             </div>
 
@@ -1342,13 +1334,117 @@
           </div>
         </section>
 
+        <section class="band band-void">
+          <div class="container">
+            <div class="head is-split">
+              <div>
+                <span class="kicker kicker-gold">Preguntas frecuentes · Guia previa</span>
+                <h2 class="title">Lo que conviene saber antes de cotizar</h2>
+                <p class="lead">
+                  Estos puntos aclaran las dudas mas habituales antes de dimensionar o solicitar una propuesta para tu planta o vivienda.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-2 faq-mobile-grid">
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">01 · Autonomia</span>
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3 class="card-title-md">Cuantas horas de respaldo o cobertura tendre?</h3>
+                <p class="bess-note">
+                  Depende de la carga promedio, los picos de arranque, la energia util del banco (kWh) y el apoyo solar. El simulador ofrece una referencia inicial; la cifra exacta se determina con el diagnostico y la medicion de carga.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">02 · Energia solar</span>
+                  <i class="fa-solid fa-solar-panel"></i>
+                </div>
+                <h3 class="card-title-md">Necesito paneles solares para empezar?</h3>
+                <p class="bess-note">
+                  No. El sistema puede operar con la red y sumar paneles despues si el equipo y el diseno lo permiten, o integrarse desde el inicio para apoyar cargas diurnas y recarga.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">03 · Cobertura</span>
+                  <i class="fa-solid fa-plug-circle-check"></i>
+                </div>
+                <h3 class="card-title-md">Entra toda la instalacion al respaldo?</h3>
+                <p class="bess-note">
+                  No necesariamente. Se definen los circuitos criticos prioritarios segun la potencia y capacidad del sistema; el resto permanece en su acometida o tablero correspondiente.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">04 · Tarifas CFE</span>
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3 class="card-title-md">Como funciona el ahorro por horarios?</h3>
+                <p class="bess-note">
+                  En tarifas industriales con estructura horaria (como GDMTH), cargar en ventanas mas favorables y descargar en horas punta o picos de demanda ayuda a reducir cargos. En tarifas domesticas no aplica un esquema de arbitraje horario como en media tension.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">05 · Proteccion</span>
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="card-title-md">Que es un ATS y como se maneja el aislamiento?</h3>
+                <p class="bess-note">
+                  Un ATS (transferencia automatica) conmuta entre fuentes de forma automatica. Un selector manual I–0–II sirve para aislamiento o mantenimiento y no sustituye por si solo a un ATS automatico; el esquema requerido se define y cotiza segun el proyecto.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">06 · Alcance</span>
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <h3 class="card-title-md">Que incluye el precio de referencia de un kit?</h3>
+                <p class="bess-note">
+                  El precio de referencia corresponde al equipo indicado; instalacion, paneles, estructura, obra electrica, protecciones adicionales y materiales se cotizan por separado. Disponibilidad y vigencia se confirman al cotizar.
+                </p>
+              </article>
+
+              <article class="card-gold faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-gold">07 · Crecimiento</span>
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="card-title-md">Puedo empezar por etapas y crecer despues?</h3>
+                <p class="bess-note">
+                  Si. Se puede iniciar con una etapa enfocada en cargas criticas o recorte inicial de picos y ampliar modulos o capacidad posteriormente, sujeto a compatibilidad tecnica, BMS y espacio.
+                </p>
+              </article>
+
+              <article class="card-teal faq-mobile-card">
+                <div class="bess-panel-header">
+                  <span class="bess-tag-teal">08 · Visita tecnica</span>
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3 class="card-title-md">Que se revisa en la visita o diagnostico?</h3>
+                <p class="bess-note">
+                  Acometida (127/220 V o media tension segun el caso), fases, familia de breakers, conductores, neutro, puesta a tierra, subtableros de cargas criticas, picos de arranque y, si aplica, paneles, estructura, orientacion y sombras.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section class="band band-elevated">
           <div class="container">
             <div class="head">
               <span class="kicker">Siguiente paso</span>
               <h2 class="title">Inicia tu proyecto industrial</h2>
               <p class="lead">
-                Agrega una referencia BESS 300 kW o solicita un levantamiento tecnico sobre tu facturacion CFE, zona de Tijuana y perfil de carga; la visita y su fecha se confirman contigo.
+                Agrega una referencia BESS 300 kW o solicita un levantamiento tecnico sobre tus recibos CFE, ubicacion en Tijuana o Baja California y perfil de carga; la visita se coordina contigo.
               </p>
             </div>
 
@@ -1363,7 +1459,7 @@
                 <div class="photo-btn-content">
                   <span class="photo-btn-eyebrow">Referencia · ≈ $3,885,000 MXN</span>
                   <span class="photo-btn-title">Agregar BESS 300 kW</span>
-                  <span class="photo-btn-desc">Configuracion base de 300 kW para arbitraje horario y peak shaving.</span>
+                  <span class="photo-btn-desc">Configuracion de referencia de 300 kW para manejo de picos y respaldo industrial.</span>
                   <span class="photo-btn-cta">
                     <i class="fa-solid fa-cart-plus"></i>
                     <span>Agregar a la lista</span>
@@ -1381,7 +1477,7 @@
                 <div class="photo-btn-content">
                   <span class="photo-btn-eyebrow">Diagnostico CFE · 12 meses</span>
                   <span class="photo-btn-title">Enviar recibos CFE</span>
-                  <span class="photo-btn-desc">Evalua curva de 15 minutos, demanda facturable y retorno real.</span>
+                  <span class="photo-btn-desc">Evalua curva de 15 minutos, demanda facturable y retorno estimado.</span>
                   <span class="photo-btn-cta">
                     <i class="fa-solid fa-arrow-right"></i>
                     <span>Solicitar diagnostico</span>
