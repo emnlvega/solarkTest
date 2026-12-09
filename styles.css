@@ -3302,3 +3302,56 @@ to   { transform: scale(1.08); }
     padding-top: 2.5rem;
   }
 }
+
+.nav-links .nav-link-trigger {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  position: relative;
+  padding: 0.45rem 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-links .nav-link-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.24s ease;
+}
+
+.nav-links .nav-link-trigger:hover {
+  color: var(--gold-bright);
+}
+
+.nav-links .nav-link-trigger:hover::after {
+  width: 100%;
+}
+
+.mobile-drawer-links .nav-link-trigger {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.94rem;
+  display: block;
+  padding: 0.55rem 0.25rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-drawer-links .nav-link-trigger:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--border-gold);
+}

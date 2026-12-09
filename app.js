@@ -223,9 +223,10 @@ function getCartTotals() {
 }
 
 function updateCartUI() {
-  const { count, subtotal, iva, total } = getCartTotals();
-  const badge = document.getElementById('cartCountBadge');
-  if (badge) badge.textContent = count;
+  const { count, subtotal,iva, total } = getCartTotals();
+  document.querySelectorAll('#cartCountBadge, .js-cart-count').forEach(badge => {
+    badge.textContent = count;
+  });
 
   const drawerBody = document.getElementById('cartDrawerBody');
   if (drawerBody) {
@@ -289,7 +290,7 @@ function updateCartUI() {
 function initCartDrawer() {
   const drawer = document.getElementById('cartDrawer');
   const backdrop = document.getElementById('cartBackdrop');
-  const openBtn = document.getElementById('openCartBtn');
+  const openBtns = document.querySelectorAll('#openCartBtn, .js-open-cart');
   const closeBtn = document.getElementById('closeCartBtn');
   const quoteBtn = document.getElementById('proceedToQuoteBtn');
   if (!drawer || !backdrop || drawer.dataset.drawerBound === '1') return;
@@ -306,7 +307,7 @@ function initCartDrawer() {
     backdrop.classList.remove('open');
   }
 
-  if (openBtn) openBtn.addEventListener('click', openCart);
+  openBtns.forEach(btn => btn.addEventListener('click', openCart));
   if (closeBtn) closeBtn.addEventListener('click', closeCart);
   backdrop.addEventListener('click', closeCart);
 
