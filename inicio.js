@@ -419,14 +419,13 @@ function injectInicioStyles() {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        opacity: 0.44;
-        filter: saturate(0.85) contrast(1.05);
-        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease;
+        opacity: 1;
+        filter: saturate(1) contrast(1.05);
+        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s ease;
         z-index: 0;
       }
       .ini-img-btn:hover .ini-img-btn-bg {
         transform: scale(1.08);
-        opacity: 0.62;
         filter: saturate(1.12) contrast(1.1);
       }
       .ini-img-btn-scrim {
@@ -434,6 +433,7 @@ function injectInicioStyles() {
         inset: 0;
         background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.9) 100%);
         transition: background 0.3s ease;
+        opacity: 50%;
         z-index: 1;
       }
       .ini-img-btn:hover .ini-img-btn-scrim {
