@@ -496,11 +496,10 @@ main {
 
 .nav-inner {
   display: flex;
-
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   height: 76px;
-  gap: 1rem;
+  gap: 2rem;
 }
 
 .brand {
@@ -517,13 +516,18 @@ main {
   display: block;
 }
 
+.brand-logotype:hover {
+  scale: 1.05;
+  transition: scale 0.2s ease;
+}
+
 .brand-logotype-footer {
   height: 34px;
 }
 
 .nav-links {
   display: none;
-  align-items: center;
+  align-items: left;
   gap: 1.65rem;
   list-style: none;
 }
@@ -570,6 +574,7 @@ main {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin-left: auto;
 }
 
 .cart-trigger-btn {
@@ -736,7 +741,7 @@ main {
     var(--bg-surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border-gold);
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: calc(40px + 1.25rem) 1.5rem 1.5rem;
   box-shadow: var(--shadow-elevation);
 }
 
@@ -3232,4 +3237,68 @@ to   { transform: scale(1.08); }
 .bess-sub-hero-img {
   animation: iniHeroSlowZoom 24s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+.btn-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-void);
+  background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.80rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.8rem 1.35rem;
+  height: 30px;
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cart:hover {
+  border-color: var(--gold);
+  background-color: var(--bg-void);
+  background-image: linear-gradient(155deg, var(--gold-dim) 0%, transparent 85%);
+  color: var(--gold);
+}
+
+.btn-cart.active {
+  border-color: var(--gold-dark);
+  background-color: var(--gold);
+  background-image: linear-gradient(155deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--text-main);
+}
+
+@media (max-width: 1139px) {
+  header.navbar,
+  header.navbar.is-scrolled,
+  header.navbar.is-scrolled-200,
+  .navbar .nav-inner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-void) 50%, transparent) 0%, transparent 100%);
+    border-bottom-color: transparent;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  .spa-view > section:first-child,
+  .spa-view > .monumental-hero:first-child,
+  .spa-view > .bess-sub-hero:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .spa-view > .monumental-hero:first-child .hero-content-layer,
+  .spa-view > .bess-sub-hero:first-child .hero-content-layer {
+    padding-top: 2.5rem;
+  }
 }

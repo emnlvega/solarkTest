@@ -67,14 +67,128 @@
           linear-gradient(155deg, #f8fbfd 0%, #edf4f7 52%, #f7f4eb 100%);
         color: #0f172a;
       }
-      .calc-band-light .calc-title {
+      .calc-band-light .title,
+      .calc-band-light .calc-title,
+      .calc-band-light h2,
+      .calc-band-light h3,
+      .calc-band-light strong {
         color: #0f172a;
       }
-      .calc-band-light .calc-lead {
+      .calc-band-light .lead,
+      .calc-band-light .calc-lead,
+      .calc-band-light p,
+      .calc-band-light label {
         color: #334155;
       }
       .calc-band-light .calc-kicker {
         color: #255263;
+      }
+      .calc-band-light .calc-panel.calc-surface {
+        background: linear-gradient(155deg, #fbf5e4 0%, #f4f8fa 55%, #ffffff 100%);
+        border: 1px solid #b47d00;
+      }
+      .calc-band-light .quote-panel.calc-summary-surface {
+        background: linear-gradient(155deg, #e8f2f6 0%, #f7fbfd 55%, #ffffff 100%);
+        border: 1px solid rgba(37, 82, 99, 0.22);
+      }
+      .calc-band-light .quote-panel.calc-summary-surface .card-title-md {
+        color: #0f172a;
+      }
+      .calc-band-light .calc-big-readout {
+        color: #9a6b00;
+      }
+      .calc-band-light input[type="range"] {
+        background: rgba(15, 23, 42, 0.18);
+      }
+      .calc-band-light input[type="range"]::-webkit-slider-thumb {
+        background: #b47d00;
+        border-color: #ffffff;
+      }
+      .calc-band-light input[type="range"]::-moz-range-thumb {
+        background: #b47d00;
+        border-color: #ffffff;
+      }
+      .calc-band-light .tariff-btn {
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.16);
+        color: #0f172a;
+      }
+      .calc-band-light .tariff-btn strong {
+        color: #0f172a;
+      }
+      .calc-band-light .tariff-btn span {
+        color: #475569;
+      }
+      .calc-band-light .tariff-btn:hover {
+        border-color: #255263;
+        background: #f1f6f9;
+      }
+      .calc-band-light .tariff-btn.active {
+        background: linear-gradient(135deg, #255263 0%, #1b3d4a 100%);
+        border-color: #255263;
+        color: #ffffff;
+      }
+      .calc-band-light .tariff-btn.active strong {
+        color: #ffffff;
+      }
+      .calc-band-light .tariff-btn.active span {
+        color: #f0d78c;
+      }
+      .calc-band-light .roi-stat-box {
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .calc-band-light .roi-stat-box .k {
+        color: #475569;
+      }
+      .calc-band-light .roi-stat-box .v {
+        color: #9a6b00;
+      }
+      .calc-band-light .roi-chart-container {
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+      }
+      .calc-band-light .roi-chart-header span:first-child {
+        color: #334155;
+      }
+      .calc-band-light #res25YrSavings {
+        color: #9a6b00 !important;
+      }
+      .calc-band-light #roiCurveSvg line {
+        stroke: rgba(15, 23, 42, 0.16);
+      }
+      .calc-band-light #roiLinePath {
+        stroke: #b47d00;
+      }
+      .calc-band-light #roiAreaGrad stop {
+        stop-color: #b47d00;
+      }
+      .calc-band-light #roiBreakevenDot {
+        fill: #255263;
+        stroke: #ffffff;
+      }
+      .calc-band-light #roiBreakevenLabel {
+        fill: #255263;
+      }
+      .calc-band-light #roiCurveSvg text:not(#roiBreakevenLabel) {
+        fill: #475569;
+      }
+      .calc-band-light .summary-section-head {
+        border-bottom-color: rgba(15, 23, 42, 0.14);
+        color: #255263;
+      }
+      .calc-band-light .summary-row {
+        border-bottom-color: rgba(15, 23, 42, 0.1);
+      }
+      .calc-band-light .summary-row span {
+        color: #334155;
+      }
+      .calc-band-light .summary-row strong {
+        color: #0f172a;
+      }
+      .calc-band-light .btn-primary,
+      .calc-band-light .btn-primary span {
+        color: #ffffff;
       }
       .calc-head {
         max-width: 740px;
@@ -106,10 +220,10 @@
         max-width: 64ch;
       }
       .calc-panel.calc-surface {
-  background:
-    radial-gradient(ellipse at top left, var(--gold-dim), transparent 62%),
-    linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-}
+        background:
+          radial-gradient(ellipse at top left, var(--gold-dim), transparent 62%),
+          linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      }
       .quote-panel.calc-summary-surface {
         background: linear-gradient(155deg, color-mix(in srgb, var(--grid-teal) 14%, var(--bg-elevated)) 0%, var(--bg-surface) 100%);
       }
