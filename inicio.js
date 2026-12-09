@@ -15,7 +15,7 @@
     nav.classList.toggle('is-scrolled-200', window.scrollY > 200);
   }
 
-function injectInicioStyles() {
+  function injectInicioStyles() {
     if (document.getElementById('inicioVariedStyles')) return;
     const style = document.createElement('style');
     style.id = 'inicioVariedStyles';
@@ -85,8 +85,6 @@ function injectInicioStyles() {
         background: transparent;
         border: none;
         box-shadow: none;
-        padding-top: 1.5rem;
-        padding-bottom: 4.5rem;
       }
       .schematic-card {
         margin-top: 1.5rem;
@@ -95,7 +93,6 @@ function injectInicioStyles() {
         margin-top: 1.5rem;
       }
       .ini-section {
-        padding: 4.5rem 0;
         border-bottom: 1px solid var(--border);
       }
       .ini-section-teal {
@@ -308,6 +305,8 @@ function injectInicioStyles() {
         height: 225px;
         overflow: hidden;
         background: var(--bg-void);
+        display: block;
+        text-decoration: none;
       }
       .ini-showcase-card img {
         width: 100%;
@@ -494,7 +493,6 @@ function injectInicioStyles() {
       }
 
       @media (max-width: 899px) {
-        @media (max-width: 899px) {
         #monumentalHeroBanner .hero-content-layer,
         .ini-section .container-2,
         .ini-preview-unboxed {
@@ -512,9 +510,6 @@ function injectInicioStyles() {
         }
         #monumentalHeroBanner .hero-strip-cell {
           padding: 0.85rem 0.9rem;
-        }
-        .ini-section {
-          padding: 3rem 0;
         }
         .ini-anim-canvas-box,
         .ini-anim-canvas-box .hero-banner-canvas {
@@ -605,282 +600,282 @@ function injectInicioStyles() {
   }
 
   function color(token, alpha) {
-  var v = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
-  var m = v.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
-  if (m) {
-    var a = alpha === undefined ? (v.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/) ? parseFloat(v.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/)[1]) : 1) : alpha;
-    return 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + a + ')';
+    var v = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+    var m = v.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
+    if (m) {
+      var a = alpha === undefined ? (v.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/) ? parseFloat(v.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/)[1]) : 1) : alpha;
+      return 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + a + ')';
+    }
+    if (v.charAt(0) === '#') {
+      var h = v.slice(1);
+      if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+      var n = parseInt(h, 16);
+      var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      return 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha === undefined ? 1 : alpha) + ')';
+    }
+    return alpha === undefined ? v : 'rgba(0,0,0,' + alpha + ')';
   }
-  if (v.charAt(0) === '#') {
-    var h = v.slice(1);
-    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
-    var n = parseInt(h, 16);
-    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-    return 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha === undefined ? 1 : alpha) + ')';
-  }
-  return alpha === undefined ? v : 'rgba(0,0,0,' + alpha + ')';
-}
 
   function resizeHeroCanvas() {
-  const box = document.getElementById('iniSolarCanvasBox');
-  heroCanvas = document.getElementById('heroSolarCanvas');
-  if (!box || !heroCanvas) return;
-  heroCtx = heroCanvas.getContext('2d');
-  if (!heroCtx) return;
-  const rect = box.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvasWidth = Math.max(320, Math.round(rect.width));
-  canvasHeight = Math.max(190, Math.round(rect.height));
-  heroCanvas.width = Math.round(canvasWidth * dpr);
-  heroCanvas.height = Math.round(canvasHeight * dpr);
-  heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
+    const box = document.getElementById('iniSolarCanvasBox');
+    heroCanvas = document.getElementById('heroSolarCanvas');
+    if (!box || !heroCanvas) return;
+    heroCtx = heroCanvas.getContext('2d');
+    if (!heroCtx) return;
+    const rect = box.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasWidth = Math.max(320, Math.round(rect.width));
+    canvasHeight = Math.max(190, Math.round(rect.height));
+    heroCanvas.width = Math.round(canvasWidth * dpr);
+    heroCanvas.height = Math.round(canvasHeight * dpr);
+    heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
-function renderSolarFrame(timeMs) {
-  const appState = window.state;
-  if (!appState || appState.activeRoute !== 'inicio') return;
+  function renderSolarFrame(timeMs) {
+    const appState = window.state;
+    if (!appState || appState.activeRoute !== 'inicio') return;
 
-  if (!heroCtx || canvasWidth === 0 || canvasHeight === 0) resizeHeroCanvas();
-  if (!heroCtx || canvasWidth <= 0 || canvasHeight <= 0) return;
+    if (!heroCtx || canvasWidth === 0 || canvasHeight === 0) resizeHeroCanvas();
+    if (!heroCtx || canvasWidth <= 0 || canvasHeight <= 0) return;
 
-  const ctx = heroCtx;
-  const W = canvasWidth;
-  const H = canvasHeight;
+    const ctx = heroCtx;
+    const W = canvasWidth;
+    const H = canvasHeight;
 
-  const t = Math.max(0.05, Math.min(0.95, (Number(appState.sunPercent) || 52) / 100));
-  const elevation = Math.sin(t * Math.PI);
-  const px = 0;
-  const py = 0;
+    const t = Math.max(0.05, Math.min(0.95, (Number(appState.sunPercent) || 52) / 100));
+    const elevation = Math.sin(t * Math.PI);
+    const px = 0;
+    const py = 0;
 
-  ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H);
 
-  const voidCol = color('--bg-void', 1);
-  const surfaceCol = color('--bg-surface', 1);
-  const elevatedCol = color('--bg-elevated', 1);
-  const goldCol = color('--gold', 1);
-  const goldBrightCol = color('--gold-bright', 1);
+    const voidCol = color('--bg-void', 1);
+    const surfaceCol = color('--bg-surface', 1);
+    const elevatedCol = color('--bg-elevated', 1);
+    const goldCol = color('--gold', 1);
+    const goldBrightCol = color('--gold-bright', 1);
 
-  const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, voidCol);
-  sky.addColorStop(0.55, surfaceCol);
-  sky.addColorStop(1, voidCol);
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, voidCol);
+    sky.addColorStop(0.55, surfaceCol);
+    sky.addColorStop(1, voidCol);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
 
-  const sunX = W * (0.15 + t * 0.7) + px * 24;
-  const sunY = H * (0.62 - elevation * 0.46) + py * 12;
-  const sunR = Math.max(14, Math.min(W, H) * 0.042);
+    const sunX = W * (0.15 + t * 0.7) + px * 24;
+    const sunY = H * (0.62 - elevation * 0.46) + py * 12;
+    const sunR = Math.max(14, Math.min(W, H) * 0.042);
 
-  const bloom = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, Math.max(W, H) * (0.26 + elevation * 0.16));
-  bloom.addColorStop(0, color('--gold-bright', 0.34 + elevation * 0.28));
-  bloom.addColorStop(0.4, color('--gold', 0.14 + elevation * 0.12));
-  bloom.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = bloom;
-  ctx.fillRect(0, 0, W, H);
+    const bloom = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, Math.max(W, H) * (0.26 + elevation * 0.16));
+    bloom.addColorStop(0, color('--gold-bright', 0.34 + elevation * 0.28));
+    bloom.addColorStop(0.4, color('--gold', 0.14 + elevation * 0.12));
+    bloom.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bloom;
+    ctx.fillRect(0, 0, W, H);
 
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
-  ctx.fillStyle = goldBrightCol;
-  ctx.fill();
-  ctx.strokeStyle = goldCol;
-  ctx.lineWidth = 1;
-  ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    ctx.fillStyle = goldBrightCol;
+    ctx.fill();
+    ctx.strokeStyle = goldCol;
+    ctx.lineWidth = 1;
+    ctx.stroke();
 
-  const pRows = 4;
-  const pCols = 4;
-  const panelSpan = 2;
-  const isoW = Math.min(W, H) * 0.135;
-  const isoH = isoW * 0.52;
+    const pRows = 4;
+    const pCols = 4;
+    const panelSpan = 2;
+    const isoW = Math.min(W, H) * 0.135;
+    const isoH = isoW * 0.52;
 
-  const pU = -pCols * panelSpan / 2;
-  const pV = -pRows * panelSpan / 2;
+    const pU = -pCols * panelSpan / 2;
+    const pV = -pRows * panelSpan / 2;
 
-  const roofCX = W * 0.5 + px * 6;
-  const roofCY = (H * 0.5) + (-(pU + pV) * isoH * 0.5) + py * 4;
+    const roofCX = W * 0.5 + px * 6;
+    const roofCY = (H * 0.5) + (-(pU + pV) * isoH * 0.5) + py * 4;
 
-  const lift = 5 + elevation * 3;
-  const sweep = isReducedMotion() ? 0.5 : ((timeMs * 0.0001) + t) % 1;
+    const lift = 5 + elevation * 3;
+    const sweep = isReducedMotion() ? 0.5 : ((timeMs * 0.0001) + t) % 1;
 
-  ctx.lineWidth = 1;
+    ctx.lineWidth = 1;
 
-  for (let r = 0; r < pRows; r++) {
-    for (let c = 0; c < pCols; c++) {
-      const u = pU + c * panelSpan;
-      const v = pV + r * panelSpan;
-      const inset = 0.16;
+    for (let r = 0; r < pRows; r++) {
+      for (let c = 0; c < pCols; c++) {
+        const u = pU + c * panelSpan;
+        const v = pV + r * panelSpan;
+        const inset = 0.16;
 
-      const u0 = u + inset, u1 = u + 2 - inset;
-      const v0 = v + inset, v1 = v + 2 - inset;
+        const u0 = u + inset, u1 = u + 2 - inset;
+        const v0 = v + inset, v1 = v + 2 - inset;
 
-      const pax = roofCX + (u0 - v0) * isoW;
-      const pay = roofCY + (u0 + v0) * isoH * 0.5 - lift;
-      const pbx = roofCX + (u1 - v0) * isoW;
-      const pby = roofCY + (u1 + v0) * isoH * 0.5 - lift;
-      const pcx = roofCX + (u1 - v1) * isoW;
-      const pcy = roofCY + (u1 + v1) * isoH * 0.5;
-      const pdx = roofCX + (u0 - v1) * isoW;
-      const pdy = roofCY + (u0 + v1) * isoH * 0.5;
+        const pax = roofCX + (u0 - v0) * isoW;
+        const pay = roofCY + (u0 + v0) * isoH * 0.5 - lift;
+        const pbx = roofCX + (u1 - v0) * isoW;
+        const pby = roofCY + (u1 + v0) * isoH * 0.5 - lift;
+        const pcx = roofCX + (u1 - v1) * isoW;
+        const pcy = roofCY + (u1 + v1) * isoH * 0.5;
+        const pdx = roofCX + (u0 - v1) * isoW;
+        const pdy = roofCY + (u0 + v1) * isoH * 0.5;
 
-      const g = ctx.createLinearGradient(pax, pay, pcx, pcy);
-      g.addColorStop(0, elevatedCol);
-      g.addColorStop(1, surfaceCol);
-      ctx.beginPath();
-      ctx.moveTo(pax, pay);
-      ctx.lineTo(pbx, pby);
-      ctx.lineTo(pcx, pcy);
-      ctx.lineTo(pdx, pdy);
-      ctx.closePath();
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.strokeStyle = color('--gold', 0.62);
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
-
-      ctx.strokeStyle = color('--border', 0.14);
-      ctx.lineWidth = 0.8;
-      for (let k = 1; k < 4; k++) {
-        const f = k / 4;
-        const hx0 = roofCX + (u0 - (v0 + (v1 - v0) * f)) * isoW;
-        const hy0 = roofCY + (u0 + (v0 + (v1 - v0) * f)) * isoH * 0.5;
-        const hx1 = roofCX + (u1 - (v0 + (v1 - v0) * f)) * isoW;
-        const hy1 = roofCY + (u1 + (v0 + (v1 - v0) * f)) * isoH * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(hx0, hy0);
-        ctx.lineTo(hx1, hy1);
-        ctx.stroke();
-
-        const vx0 = roofCX + ((u0 + (u1 - u0) * f) - v0) * isoW;
-        const vy0 = roofCY + ((u0 + (u1 - u0) * f) + v0) * isoH * 0.5 - lift;
-        const vx1 = roofCX + ((u0 + (u1 - u0) * f) - v1) * isoW;
-        const vy1 = roofCY + ((u0 + (u1 - u0) * f) + v1) * isoH * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(vx0, vy0);
-        ctx.lineTo(vx1, vy1);
-        ctx.stroke();
-      }
-
-      const pcxScreen = (pax + pcx) * 0.5;
-      const normX = pcxScreen / Math.max(1, W);
-      const dist = Math.abs(normX - sweep);
-      if (dist < 0.18) {
-        const a = (1 - dist / 0.18) * (0.10 + elevation * 0.16);
+        const g = ctx.createLinearGradient(pax, pay, pcx, pcy);
+        g.addColorStop(0, elevatedCol);
+        g.addColorStop(1, surfaceCol);
         ctx.beginPath();
         ctx.moveTo(pax, pay);
         ctx.lineTo(pbx, pby);
         ctx.lineTo(pcx, pcy);
         ctx.lineTo(pdx, pdy);
         ctx.closePath();
-        ctx.fillStyle = color('--gold-bright', a);
+        ctx.fillStyle = g;
         ctx.fill();
-      }
-
-      if ((r + c) % 2 === 0) {
-        ctx.strokeStyle = color('--gold-bright', 0.30 + elevation * 0.14);
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 5]);
-        const panelCenterX = (pax + pcx) * 0.5;
-        const panelCenterY = (pay + pcy) * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(sunX, sunY);
-        ctx.lineTo(panelCenterX, panelCenterY);
+        ctx.strokeStyle = color('--gold', 0.62);
+        ctx.lineWidth = 1.3;
         ctx.stroke();
-        ctx.setLineDash([]);
+
+        ctx.strokeStyle = color('--border', 0.14);
+        ctx.lineWidth = 0.8;
+        for (let k = 1; k < 4; k++) {
+          const f = k / 4;
+          const hx0 = roofCX + (u0 - (v0 + (v1 - v0) * f)) * isoW;
+          const hy0 = roofCY + (u0 + (v0 + (v1 - v0) * f)) * isoH * 0.5;
+          const hx1 = roofCX + (u1 - (v0 + (v1 - v0) * f)) * isoW;
+          const hy1 = roofCY + (u1 + (v0 + (v1 - v0) * f)) * isoH * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(hx0, hy0);
+          ctx.lineTo(hx1, hy1);
+          ctx.stroke();
+
+          const vx0 = roofCX + ((u0 + (u1 - u0) * f) - v0) * isoW;
+          const vy0 = roofCY + ((u0 + (u1 - u0) * f) + v0) * isoH * 0.5 - lift;
+          const vx1 = roofCX + ((u0 + (u1 - u0) * f) - v1) * isoW;
+          const vy1 = roofCY + ((u0 + (u1 - u0) * f) + v1) * isoH * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(vx0, vy0);
+          ctx.lineTo(vx1, vy1);
+          ctx.stroke();
+        }
+
+        const pcxScreen = (pax + pcx) * 0.5;
+        const normX = pcxScreen / Math.max(1, W);
+        const dist = Math.abs(normX - sweep);
+        if (dist < 0.18) {
+          const a = (1 - dist / 0.18) * (0.10 + elevation * 0.16);
+          ctx.beginPath();
+          ctx.moveTo(pax, pay);
+          ctx.lineTo(pbx, pby);
+          ctx.lineTo(pcx, pcy);
+          ctx.lineTo(pdx, pdy);
+          ctx.closePath();
+          ctx.fillStyle = color('--gold-bright', a);
+          ctx.fill();
+        }
+
+        if ((r + c) % 2 === 0) {
+          ctx.strokeStyle = color('--gold-bright', 0.30 + elevation * 0.14);
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 5]);
+          const panelCenterX = (pax + pcx) * 0.5;
+          const panelCenterY = (pay + pcy) * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(sunX, sunY);
+          ctx.lineTo(panelCenterX, panelCenterY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
       }
     }
   }
-}
 
-function drawSolarBannerScene(timeMs) {
-  renderSolarFrame(timeMs);
-  if (!isReducedMotion() && window.state && window.state.activeRoute === 'inicio') {
-    if (window.state.sunAuto) {
-      const now = performance.now();
-      const last = window.state.sunAutoLast || now;
-      const dt = Math.min(64, now - last);
-      window.state.sunAutoLast = now;
-      
-      let v = Number(window.state.sunPercent) || 52;
-      v += dt * 0.002;
-      if (v >= 92) v = 8;
-      window.state.sunPercent = v;
-      
-      if (!window.state.lastTelemetryUpdate || (now - window.state.lastTelemetryUpdate) >= 500) {
-        window.state.lastTelemetryUpdate = now;
-        updateSolarTelemetry(v);
+  function drawSolarBannerScene(timeMs) {
+    renderSolarFrame(timeMs);
+    if (!isReducedMotion() && window.state && window.state.activeRoute === 'inicio') {
+      if (window.state.sunAuto) {
+        const now = performance.now();
+        const last = window.state.sunAutoLast || now;
+        const dt = Math.min(64, now - last);
+        window.state.sunAutoLast = now;
+
+        let v = Number(window.state.sunPercent) || 52;
+        v += dt * 0.002;
+        if (v >= 92) v = 8;
+        window.state.sunPercent = v;
+
+        if (!window.state.lastTelemetryUpdate || (now - window.state.lastTelemetryUpdate) >= 500) {
+          window.state.lastTelemetryUpdate = now;
+          updateSolarTelemetry(v);
+        }
+      } else {
+        window.state.sunAutoLast = performance.now();
       }
+      animFrameId = requestAnimationFrame(drawSolarBannerScene);
     } else {
-      window.state.sunAutoLast = performance.now();
+      animFrameId = null;
     }
-    animFrameId = requestAnimationFrame(drawSolarBannerScene);
-  } else {
-    animFrameId = null;
-  }
-}
-
-function updateSolarTelemetry(percent) {
-  const appState = window.state;
-  if (!appState) return;
-  appState.sunPercent = Math.max(5, Math.min(95, Number(percent)));
-  const t = appState.sunPercent / 100;
-  const zenithProximity = Math.sin(t * Math.PI);
-  
-  const solarAngleDeg = Math.round(zenithProximity * 90);
-  const irradiance = Math.round(310 + zenithProximity * 725);
-  const cellEff = (20.4 + zenithProximity * 2.4).toFixed(1);
-  const liveKw = (1.85 + zenithProximity * 7.65).toFixed(2);
-
-  const hourFloat = 7 + t * 11;
-  const hrs = Math.floor(hourFloat);
-  const mins = Math.round((hourFloat - hrs) * 60);
-
-  const sliderEl = document.getElementById('sunAngleSlider');
-  const angleEl = document.getElementById('hudAngleVal');
-  const irrEl = document.getElementById('hudIrradianceVal');
-  const effEl = document.getElementById('hudEffVal');
-  const kwEl = document.getElementById('liveWattageOutput');
-  const timeEl = document.getElementById('hudTimeDisplay');
-  const azEl = document.getElementById('azimuthPercentLabel');
-
-  if (sliderEl && Number(sliderEl.value) !== appState.sunPercent) {
-    sliderEl.value = String(appState.sunPercent);
-  }
-  if (angleEl) angleEl.textContent = `${solarAngleDeg}°`;
-  if (irrEl) irrEl.textContent = `${irradiance} W/m²`;
-  if (effEl) effEl.textContent = `${cellEff}% eficiencia`;
-  if (kwEl) kwEl.textContent = `${liveKw} kW`;
-  if (timeEl) timeEl.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')} hrs`;
-  
-  if (azEl) {
-    const roundedPercent = Math.round(appState.sunPercent);
-    azEl.textContent = `${roundedPercent}% trayectoria`;
   }
 
-  const angleRad = Math.PI * (1 - t);
-  const sunX = 320 + 205 * Math.cos(angleRad);
-  const sunY = 205 - 140 * Math.sin(angleRad);
+  function updateSolarTelemetry(percent) {
+    const appState = window.state;
+    if (!appState) return;
+    appState.sunPercent = Math.max(5, Math.min(95, Number(percent)));
+    const t = appState.sunPercent / 100;
+    const zenithProximity = Math.sin(t * Math.PI);
 
-  const sunOrb = document.getElementById('sunOrbGroup');
-  if (sunOrb) {
-    sunOrb.setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
-  }
+    const solarAngleDeg = Math.round(zenithProximity * 90);
+    const irradiance = Math.round(310 + zenithProximity * 725);
+    const cellEff = (20.4 + zenithProximity * 2.4).toFixed(1);
+    const liveKw = (1.85 + zenithProximity * 7.65).toFixed(2);
 
-  const raysGroup = document.getElementById('solarRaysGroup');
-  if (raysGroup) {
-    const targets = [
-      { x: 249, y: 211 },
-      { x: 307, y: 233 },
-      { x: 347, y: 211 },
-      { x: 400, y: 231 }
-    ];
-    raysGroup.innerHTML = targets.map(pt =>
-      `<line x1="${sunX.toFixed(1)}" y1="${sunY.toFixed(1)}" x2="${pt.x}" y2="${pt.y}" stroke="url(#goldRayGrad)" stroke-width="1.5" stroke-dasharray="5 4" />`
-    ).join('');
-  }
+    const hourFloat = 7 + t * 11;
+    const hrs = Math.floor(hourFloat);
+    const mins = Math.round((hourFloat - hrs) * 60);
 
-  if (isReducedMotion()) {
-    renderSolarFrame(0);
+    const sliderEl = document.getElementById('sunAngleSlider');
+    const angleEl = document.getElementById('hudAngleVal');
+    const irrEl = document.getElementById('hudIrradianceVal');
+    const effEl = document.getElementById('hudEffVal');
+    const kwEl = document.getElementById('liveWattageOutput');
+    const timeEl = document.getElementById('hudTimeDisplay');
+    const azEl = document.getElementById('azimuthPercentLabel');
+
+    if (sliderEl && Number(sliderEl.value) !== appState.sunPercent) {
+      sliderEl.value = String(appState.sunPercent);
+    }
+    if (angleEl) angleEl.textContent = `${solarAngleDeg}°`;
+    if (irrEl) irrEl.textContent = `${irradiance} W/m²`;
+    if (effEl) effEl.textContent = `${cellEff}% eficiencia`;
+    if (kwEl) kwEl.textContent = `${liveKw} kW`;
+    if (timeEl) timeEl.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')} hrs`;
+
+    if (azEl) {
+      const roundedPercent = Math.round(appState.sunPercent);
+      azEl.textContent = `${roundedPercent}% trayectoria`;
+    }
+
+    const angleRad = Math.PI * (1 - t);
+    const sunX = 320 + 205 * Math.cos(angleRad);
+    const sunY = 205 - 140 * Math.sin(angleRad);
+
+    const sunOrb = document.getElementById('sunOrbGroup');
+    if (sunOrb) {
+      sunOrb.setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
+    }
+
+    const raysGroup = document.getElementById('solarRaysGroup');
+    if (raysGroup) {
+      const targets = [
+        { x: 249, y: 211 },
+        { x: 307, y: 233 },
+        { x: 347, y: 211 },
+        { x: 400, y: 231 }
+      ];
+      raysGroup.innerHTML = targets.map(pt =>
+        `<line x1="${sunX.toFixed(1)}" y1="${sunY.toFixed(1)}" x2="${pt.x}" y2="${pt.y}" stroke="url(#goldRayGrad)" stroke-width="1.5" stroke-dasharray="5 4" />`
+      ).join('');
+    }
+
+    if (isReducedMotion()) {
+      renderSolarFrame(0);
+    }
   }
-}
 
   window.resizeHeroCanvas = resizeHeroCanvas;
 
@@ -892,7 +887,7 @@ function updateSolarTelemetry(percent) {
         <section class="monumental-hero" id="monumentalHeroBanner">
           <img
             src="imgs/inic.jpg"
-            alt="Arreglo de paneles solares monocristalinos de alta eficiencia"
+            alt="Arreglo de paneles solares monocristalinos y almacenamiento BESS"
             class="ini-hero-photo"
           >
           <div class="ini-hero-photo-scrim"></div>
@@ -900,10 +895,10 @@ function updateSolarTelemetry(percent) {
           <div class="container hero-content-layer">
             <div class="hero-main-row">
               <div>
-                <h1 class="hero-title">Dominio solar en obra y potencia</h1>
+                <h1 class="hero-title">Dominio solar y almacenamiento BESS</h1>
 
                 <p class="hero-subtitle">
-                  Sistemas fotovoltaicos monocristalinos de grado arquitectónico, interconexión certificada ante CFE, limpieza con agua desionizada 000 PPM y termografía aérea para residencias e industria.
+                  Sistemas fotovoltaicos monocristalinos N-Type e integración de bancos de baterías BESS para respaldo residencial, arbitraje comercial en tarifa GDMTH y continuidad energética industrial.
                 </p>
 
                 <div class="hero-cta-row">
@@ -916,16 +911,15 @@ function updateSolarTelemetry(percent) {
                 </div>
               </div>
             </div>
-
           </div>
         </section>
 
         <section class="ini-section ini-section-light-teal">
           <div class="container-2 ini-preview-unboxed">
             <div class="section-header">
-              <h2 class="section-title-2">Ciclo técnico de obra</h2>
+              <h2 class="section-title-2">Captación solar y arquitectura BESS</h2>
               <p class="section-desc-2">
-                Cada proyecto sigue una secuencia verificable bajo norma NOM-001-SEDE y UVIE: desde la especificación del hardware hasta la inspección térmica periódica.
+                Integramos generación fotovoltaica de alta densidad con sistemas de almacenamiento LiFePO4 escalables desde 5 kWh residenciales hasta bancos industriales de escala MWh.
               </p>
             </div>
 
@@ -947,7 +941,7 @@ function updateSolarTelemetry(percent) {
                 <div>
                   <h3>Cómo responde el arreglo a la trayectoria</h3>
                   <p>
-                    A medida que el sol avanza hacia el cenit, aumenta la irradiación en W/m² y el ángulo de incidencia sobre las celdas N-Type, elevando la generación instantánea del sistema.
+                    A medida que el sol avanza hacia el cenit, aumenta la irradiación en W/m² y el ángulo de incidencia sobre las celdas N-Type, elevando la generación instantánea y la carga hacia los bancos BESS.
                   </p>
                 </div>
 
@@ -974,72 +968,72 @@ function updateSolarTelemetry(percent) {
 
                 <ul class="ini-anim-bullets">
                   <li><strong>01</strong> Mayor irradiación directa cerca del mediodía solar.</li>
-                  <li><strong>02</strong> Menor pérdida angular en cubiertas orientadas y calibradas.</li>
+                  <li><strong>02</strong> Carga optimizada hacia baterías LiFePO4 de ciclo profundo.</li>
                   <li><strong>03</strong> Ajuste en tiempo real desde el control de trayectoria.</li>
                 </ul>
               </div>
             </div>
 
             <div class="ini-showcase-grid">
-              <div class="ini-showcase-card">
+              <a href="#bess-residencial" data-route="bess-residencial" class="ini-showcase-card">
                 <img
-                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1100&q=80"
-                  alt="Arreglo fotovoltaico monocristalino en cubierta"
+                  src="/imgs/res.jpg"
+                  alt="Residencia moderna con respaldo energético BESS"
                 >
                 <div class="ini-showcase-scrim">
-                  <strong>Ingeniería FV</strong>
-                  <span>22.8% celda N-Type</span>
+                  <strong>BESS Residencial</strong>
+                  <span>5 a 30 kWh · Respaldo DAC</span>
                 </div>
-              </div>
-              <div class="ini-showcase-card">
+              </a>
+              <a href="#bess-comercial" data-route="bess-comercial" class="ini-showcase-card">
                 <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=80"
-                  alt="Edificios comerciales y corporativos con respaldo energético"
+                  src="/imgs/com.jpg"
+                  alt="Edificio corporativo con almacenamiento BESS comercial"
                 >
                 <div class="ini-showcase-scrim">
-                  <strong>Comercio e industria</strong>
-                  <span>Tarifa GDMTH y BESS</span>
+                  <strong>BESS Comercial</strong>
+                  <span>50 a 500 kWh · Tarifa GDMTH</span>
                 </div>
-              </div>
-              <div class="ini-showcase-card">
+              </a>
+              <a href="#bess-industrial" data-route="bess-industrial" class="ini-showcase-card">
                 <img
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80"
-                  alt="Residencia moderna con generación distribuida"
+                  src="/imgs/ind.jpg"
+                  alt="Planta industrial con bancos de baterías de alta capacidad"
                 >
                 <div class="ini-showcase-scrim">
-                  <strong>Residencial DAC</strong>
-                  <span>Retorno ~2.8 años</span>
+                  <strong>BESS Industrial</strong>
+                  <span>Desde 1 MWh · Peak Shaving</span>
                 </div>
-              </div>
+              </a>
             </div>
 
             <div class="ini-cycle-grid">
               <div class="ini-cycle-card">
-                <span class="ini-cycle-tag">Suministro</span>
-                <h3 class="ini-cycle-title">Venta directa</h3>
-                <p class="ini-cycle-text">Módulos N-Type bifaciales, inversores híbridos, baterías LiFePO4 y kits residenciales con disponibilidad en MXN.</p>
+                <span class="ini-cycle-tag">Hogar y DAC</span>
+                <h3 class="ini-cycle-title">BESS Residencial</h3>
+                <p class="ini-cycle-text">Respaldo automático ante cortes de red en menos de 10 ms y gestión nocturna con baterías LiFePO4 modulares de pared o rack.</p>
+                <a href="#bess-residencial" data-route="bess-residencial" class="lifecycle-link">Ver BESS Residencial</a>
+              </div>
+
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">Comercio y GDMTH</span>
+                <h3 class="ini-cycle-title">BESS Comercial</h3>
+                <p class="ini-cycle-text">Recorte de demanda máxima en horario punta y arbitraje tarifario para plazas, hoteles, clínicas y edificios corporativos.</p>
+                <a href="#bess-comercial" data-route="bess-comercial" class="lifecycle-link">Ver BESS Comercial</a>
+              </div>
+
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">Alta potencia</span>
+                <h3 class="ini-cycle-title">BESS Industrial</h3>
+                <p class="ini-cycle-text">Contenedores climatizados con refrigeración líquida, supresión contra incendios y acoplamiento en media tensión para manufactura.</p>
+                <a href="#bess-industrial" data-route="bess-industrial" class="lifecycle-link">Ver BESS Industrial</a>
+              </div>
+
+              <div class="ini-cycle-card">
+                <span class="ini-cycle-tag">Hardware FV</span>
+                <h3 class="ini-cycle-title">Catálogo en MXN</h3>
+                <p class="ini-cycle-text">Módulos N-Type bifaciales, inversores híbridos de alto voltaje y kits solares listos para integrar con almacenamiento.</p>
                 <a href="#productos" data-route="productos" class="lifecycle-link">Ir a productos</a>
-              </div>
-
-              <div class="ini-cycle-card">
-                <span class="ini-cycle-tag">Obra CFE</span>
-                <h3 class="ini-cycle-title">Instalación y CFE</h3>
-                <p class="ini-cycle-text">Montaje estructural en aluminio anodizado, protecciones AC/DC y gestión completa de interconexión bidireccional.</p>
-                <a href="#servicios" data-route="servicios" class="lifecycle-link">Ver instalación</a>
-              </div>
-
-              <div class="ini-cycle-card">
-                <span class="ini-cycle-tag">Mantenimiento</span>
-                <h3 class="ini-cycle-title">Limpieza 000 PPM</h3>
-                <p class="ini-cycle-text">Remoción de sarro y polvo mineral con agua desionizada de cero sólidos disueltos sin dañar el vidrio antirreflejante.</p>
-                <a href="#servicios" data-route="servicios" class="lifecycle-link">Agendar limpieza</a>
-              </div>
-
-              <div class="ini-cycle-card">
-                <span class="ini-cycle-tag">BESS y dron</span>
-                <h3 class="ini-cycle-title">Almacenamiento y monitoreo</h3>
-                <p class="ini-cycle-text">Bancos BESS para arbitraje horario en tarifa GDMTH, termografía aérea con dron y pólizas de mantenimiento.</p>
-                <a href="#bess" data-route="bess" class="lifecycle-link">Explorar BESS C&amp;I</a>
               </div>
             </div>
           </div>
@@ -1047,9 +1041,9 @@ function updateSolarTelemetry(percent) {
 
         <div class="container-2 ini-preview-unboxed">
           <div class="ini-preview-head">
-            <h2 class="ini-preview-title">Esquema de captación y equipos destacados</h2>
+            <h2 class="ini-preview-title">Esquema de captación y soluciones BESS</h2>
             <p class="ini-preview-desc">
-              Visualiza la trayectoria de captación hacia el inversor híbrido junto con nuestras opciones principales de hardware y expedientes técnicos.
+              Visualiza la conversión fotovoltaica hacia el inversor híbrido junto con nuestras líneas de almacenamiento energético y catálogo de hardware.
             </p>
           </div>
 
@@ -1078,15 +1072,15 @@ function updateSolarTelemetry(percent) {
                     <circle r="22" fill="var(--gold-dim)" />
                     <circle r="7" fill="var(--gold-bright)" />
                   </g>
-  <polygon points="155,222 320,162 485,222 320,282" fill="var(--bg-void)" stroke="var(--border-strong)" stroke-width="1.2" />
-  <polygon points="204,216 276,190 306,201 234,227" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
-  <polygon points="246,232 318,206 348,217 276,243" fill="url(#panelSurfaceGrad)" stroke="var(--gold-bright)" stroke-width="1.5" />
-  <polygon points="288,248 360,222 390,233 318,259" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
-<polygon points="308,175 430,218 400,229 278,186" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+                  <polygon points="155,222 320,162 485,222 320,282" fill="var(--bg-void)" stroke="var(--border-strong)" stroke-width="1.2" />
+                  <polygon points="204,216 276,190 306,201 234,227" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+                  <polygon points="246,232 318,206 348,217 276,243" fill="url(#panelSurfaceGrad)" stroke="var(--gold-bright)" stroke-width="1.5" />
+                  <polygon points="288,248 360,222 390,233 318,259" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
+                  <polygon points="308,175 430,218 400,229 278,186" fill="url(#panelSurfaceGrad)" stroke="var(--gold)" stroke-width="1.4" />
 
                   <polyline points="320,282 320,306 475,306" stroke="var(--grid-teal)" stroke-width="1.4" fill="none" />
                   <circle cx="475" cy="306" r="3.5" fill="var(--grid-teal)" />
-                  <text x="485" y="309" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Inversor híbrido DC/AC</text>
+                  <text x="485" y="309" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Inversor híbrido y banco BESS</text>
                 </svg>
               </div>
             </div>
@@ -1107,14 +1101,14 @@ function updateSolarTelemetry(percent) {
 
               <div class="featured-mini-row">
                 <div>
-                  <h3 class="card-title-md" style="margin-bottom: 0.45rem;">Portafolio residencial, comercial y agro</h3>
+                  <h3 class="card-title-md" style="margin-bottom: 0.45rem;">Almacenamiento BESS Residencial, Comercial e Industrial</h3>
                   <p style="color: var(--text-muted); font-size: 0.88rem;">
-                    Inspecciona elevaciones arquitectónicas, métricas de ahorro CFE y configuración eléctrica de obras instaladas.
+                    Configuraciones LiFePO4 desde respaldo doméstico hasta contenedores industriales de media tensión para tarifa GDMTH.
                   </p>
                 </div>
                 <div class="featured-mini-meta">
-                  <span style="color: var(--grid-teal); font-size: 0.86rem; font-weight: 600;">Expedientes técnicos</span>
-                  <a href="#proyectos" data-route="proyectos" class="lifecycle-link">Abrir proyectos</a>
+                  <span style="color: var(--grid-teal); font-size: 0.86rem; font-weight: 600;">5 kWh hasta MWh</span>
+                  <a href="#bess-comercial" data-route="bess-comercial" class="lifecycle-link">Explorar BESS</a>
                 </div>
               </div>
             </div>
@@ -1123,54 +1117,54 @@ function updateSolarTelemetry(percent) {
           <div class="ini-action-grid">
             <a href="#productos" data-route="productos" class="ini-img-btn">
               <img
-                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
-                alt="Catálogo de paneles N-Type y kits solares"
+                src="/imgs/prod.jpg"
+                alt="Catálogo de paneles solares, inversores y kits"
                 class="ini-img-btn-bg"
               >
               <div class="ini-img-btn-scrim"></div>
               <div class="ini-img-btn-content">
                 <span class="ini-img-btn-eyebrow">Catálogo en MXN</span>
-                <span class="ini-img-btn-title">Equipos y kits solares</span>
-                <span class="ini-img-btn-desc">Módulos N-Type bifaciales, inversores híbridos y kits DAC listos para cotizar.</span>
+                <span class="ini-img-btn-title">Productos</span>
+                <span class="ini-img-btn-desc">Módulos N-Type, inversores híbridos y kits solares listos para cotizar.</span>
                 <span class="ini-img-btn-cta">
                   <i class="fa-solid fa-arrow-right"></i>
-                  <span>Explorar productos</span>
+                  <span>Ver productos</span>
                 </span>
               </div>
             </a>
 
-            <a href="#bess" data-route="bess" class="ini-img-btn">
+            <a href="#calculadora" data-route="calculadora" class="ini-img-btn">
               <img
-                src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=1000&q=80"
-                alt="Sistemas de almacenamiento BESS para residencia y comercio"
+                src="/imgs/calc.jpg"
+                alt="Simulador de ahorro energético y tarifas CFE"
                 class="ini-img-btn-bg"
               >
               <div class="ini-img-btn-scrim"></div>
               <div class="ini-img-btn-content">
-                <span class="ini-img-btn-eyebrow">Respaldo y arbitraje</span>
-                <span class="ini-img-btn-title">Almacenamiento BESS</span>
-                <span class="ini-img-btn-desc">Bancos LiFePO4 residenciales y comerciales para tarifa GDMTH y respaldo continuo.</span>
+                <span class="ini-img-btn-eyebrow">Diagnóstico CFE</span>
+                <span class="ini-img-btn-title">Simulador CFE</span>
+                <span class="ini-img-btn-desc">Calcula capacidad recomendada, ahorro estimado y retorno de inversión.</span>
                 <span class="ini-img-btn-cta">
                   <i class="fa-solid fa-arrow-right"></i>
-                  <span>Ver soluciones BESS</span>
+                  <span>Abrir simulador</span>
                 </span>
               </div>
             </a>
 
             <a href="#cotizar" data-route="cotizar" class="ini-img-btn">
               <img
-                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80"
-                alt="Cotización personalizada y análisis de recibos CFE"
+                src="/imgs/cot.jpg"
+                alt="Solicitud de cotización personalizada"
                 class="ini-img-btn-bg"
               >
               <div class="ini-img-btn-scrim"></div>
               <div class="ini-img-btn-content">
-                <span class="ini-img-btn-eyebrow">Diagnóstico CFE</span>
-                <span class="ini-img-btn-title">Cotizar proyecto</span>
-                <span class="ini-img-btn-desc">Evalúa tu consumo, interconexión y retorno de inversión sin costo inicial.</span>
+                <span class="ini-img-btn-eyebrow">Propuesta técnica</span>
+                <span class="ini-img-btn-title">Cotizar</span>
+                <span class="ini-img-btn-desc">Envía tu lista de selección o requerimientos para recibir una cotización.</span>
                 <span class="ini-img-btn-cta">
                   <i class="fa-solid fa-arrow-right"></i>
-                  <span>Solicitar propuesta</span>
+                  <span>Ir a cotizar</span>
                 </span>
               </div>
             </a>
@@ -1193,7 +1187,7 @@ function updateSolarTelemetry(percent) {
         const handleSliderChange = (e) => {
           if (appState) appState.sunAuto = false;
           updateSolarTelemetry(e.target.value);
-          
+
           clearTimeout(autoResumeTimer);
           autoResumeTimer = setTimeout(() => {
             if (appState) {
