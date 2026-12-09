@@ -3355,3 +3355,44 @@ to   { transform: scale(1.08); }
   color: var(--gold-bright);
   border-bottom-color: var(--border-gold);
 }
+
+@media (max-width: 1139px) {
+  header.navbar,
+  header.navbar.is-scrolled,
+  header.navbar.is-scrolled-200,
+  .navbar .nav-inner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-void) 50%, transparent) 0%, transparent 100%);
+    border-bottom-color: transparent;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  .spa-view > section:first-child,
+  .spa-view > .monumental-hero:first-child,
+  .spa-view > .bess-sub-hero:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .spa-view > .monumental-hero:first-child .hero-content-layer,
+  .spa-view > .bess-sub-hero:first-child .hero-content-layer,
+  .monumental-hero .hero-content-layer,
+  .bess-sub-hero .hero-content-layer {
+    padding-top: calc(2.5rem + 65px);
+  }
+  .bess-sub-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--color-hero-overlay);
+    opacity: .8;
+  }
+}
